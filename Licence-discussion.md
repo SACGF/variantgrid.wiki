@@ -16,7 +16,7 @@ Commercial solutions have money to hire lots of software developers, so are usua
 
 As labs place many years worth of data into a variant database, moving off that system becomes more and more difficult. Commercial vendors have an incentive to lock their customers in, and so may not always provide an easy way to export the lab's curation effort out of the system so they can move. 
 
-They may be protective of their technology, and so don't allow a lab access to the code, or even be able to run queries on their own database. This also limits the amount of data mining a lab is able to do.
+They may be protective of their technology, and so don't allow a lab access to the code, or even be able to run queries on their own database. This limits the amount of data mining a lab is able to do, and the kinds of research questions possible to be asked.
 
 ## VariantGrid
 
