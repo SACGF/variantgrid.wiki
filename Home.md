@@ -46,7 +46,7 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 ## Installation
 
 * Contact us and we can setup and manage a cloud instance for you
-* [Install from source](install_source)
+* [[Install]] from source/scratch
 * [Clone a VM](install_clone_vm) (AWS, VirtualBox, NECTAR, NCBI instances)
 
 ## Overview
