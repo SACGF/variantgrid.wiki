@@ -6,7 +6,7 @@ Instead of being fully open source, we restrict non-research use to fund develop
 
 ## Bifurcated bioinformatics software
 
-In our opinion the market for bioinformatics software has split in two into small open source tools and large proprietary ones.
+In our opinion the market for bioinformatics software has split into small open source tools and large proprietary ones.
 
 Open source tools are free and flexible, but due to how science is funded, are usually smaller in scope and sometimes abandoned once a paper is published or key personnel leave a lab.
 
