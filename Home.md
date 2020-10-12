@@ -34,11 +34,13 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 
 * [Installation](#installation)
 * [Technical Overview](#overview)
+* [System Design](#system-design)
 * [VCF and data](#vcf-data)
 * [Annotation](#annotation)
 * [Genes and Variants](#genes-and-variants)
 * [Analysis](#analysis)
 * [Classification](#classification)
+* [Configuration](#configuration)
 * [Development](#development)
 
 ## Installation
@@ -53,25 +55,54 @@ VariantGrid is written in Python3 using Django and PostgreSQL.
 
 The project aims to sit between existing mapping & variant calling pipelines, Laboratory information management (LIMS) and patient record systems. That is, we are keen to integrate with them, but the border between these tools seems like a natural limit to our scope.
 
-We make a number of technical tradeoffs:
+We make a number of technical trade-offs:
 
 * System designed for 10-100k samples, mostly exomes
 * Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
 * Optimise for bioinformatician productivity vs raw performance
 
+## System design
+
+* [[Technical Design]] - full list of technical topics
+
+* Django webapp
+* Redis - cache
+* Celery tasks
+
 ## VCF data
 
+Variants from different VCFs are decomposed and [normalised with VT](https://genome.sph.umich.edu/wiki/Vt#Normalization), then linked to a single database record (only 1 Variant per Locus/alt per database). 
 
+VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table partitioned by VCF. We pack multiple samples together in the same row, similar to [Gemini](https://github.com/arq5x/gemini), to avoid joins when performing multi-sample queries. We extend their technique to use [Postgres arrays](https://www.postgresql.org/docs/13/arrays.html), which allows us to perform all queries in SQL and eliminate the post processing step.
+
+* [[Variants and Alleles]] - database design, how we liftover between builds
+* [[VCF import]]
 
 ## Annotation
 
+* [[Annotation]]
+
 ## Genes and variants
+
+* [[Genes and transcripts]]
+* [[View Gene]]
+* [[View Variant]]
 
 ## Analysis
 
+* [[Custom Columns]]
+
 ## Classification
 
-https://shariant.readthedocs.io
+See https://shariant.readthedocs.io
+
+## Configuration
+
+* [[Settings]]
+* [[settings_config.json]] - /etc/variantgrid/settings_config.json - keep passwords/tokens out of source control
+* [[Customising appearance]] - how to change the appearance across different deployments
 
 ## Development
 
+* [[Troubleshooting]]
+* [[Style guides]] - 
