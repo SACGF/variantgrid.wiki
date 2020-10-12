@@ -9,9 +9,9 @@ Upload VCFs to:
 * Classify variants using customisable ACMG form
 * Manage and curate data, including patient phenotypes
 
-## Use cases
-
 Research use is free, while commercial use requires a [licence](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md), before code becomes fully free/open source in 4 years. This is our attempt to obtain sustainable funding to for future development. See [[Licence discussion]]
+
+## Use cases
 
 VariantGrid has been used for private servers:
 
