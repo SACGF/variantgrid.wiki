@@ -1,0 +1,115 @@
+# Installing VEP
+
+### Requirements
+
+```bash
+sudo apt-get install -y tabix mysql-server mysql-client libmysqlclient-dev perlbrew git curl libdb-dev libgd-dev pkg-config
+```
+
+If you don't plan on using PerlBrew - and want to use system Perl (not reccomended) then:
+
+```
+apt-get install cpanminus
+```
+
+### Perlbrew
+
+Perlbrew installs Perl modules into your home directory rather than the system. I recommend it as it reduces conflicts and is easier to blow away your installation and start again.
+
+See [PerlBrew section of VEP install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#macos) 
+
+```
+su variantgrid # or whatever user you run VG as
+perlbrew init # Need for next line's install to work otherwise we get 'Failed to download'
+perlbrew install -j 5 --as 5.30.2 --thread --64all -Duseshrplib perl-5.30.2 --notest
+perlbrew switch 5.30.2
+perlbrew install-cpanm
+```
+
+If you use Perlbrew, set ```settings.ANNOTATION_VEP_PERLBREW_RUNNER_SCRIPT``` which will run a script to switch to appropriate perlbrew before calling VEP.
+
+### Perl dependencies
+
+```
+# Run after switching in Perlbrew or running as root to use system Perl
+
+export PERL_MM_USE_DEFAULT=1 # CPAN automatic yes
+cpanm Archive::Zip DBD::mysql DBI Set::IntervalTree PerlIO::gzip Try::Tiny Role::Tiny::With GD Bio::Perl
+```
+
+**DO NOT** install any other Perl libraries by hand. Use the versions provided by VEP.
+
+### VEP
+
+See [VEP Download/Install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html)
+We use Ensembl at the moment (SA Path will use RefSeq) in research.
+
+```bash
+cd /data/annotation/VEP
+git clone https://github.com/Ensembl/ensembl-vep.git
+cd ensembl-vep
+git checkout release/100 # Annotation inserter code requires v100
+# Install program/libraries
+export VEP_CACHE=/data/annotation/VEP/vep_cache
+export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
+perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
+```
+[Follow these instructions for BigWig support](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#bigfile)
+
+```
+# download and build kent library as per instructions above
+cpanm Bio::DB::BigFile # Enter kent src here
+```
+
+### VEP Plugins
+
+Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
+```
+cp ${VARIANTGRID_DIR}/annotation/annotation_data/vep_install/Grantham.pm ${VEP_CACHE}/Plugins
+```
+
+Get LoFtool scores
+
+```
+cd ${VEP_CACHE}/Plugins
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/release/100/LoFtool_scores.txt
+```
+
+### Downloading Annotation Data
+
+If you have access to the servers, copy from:
+
+```sacgf.ersa.edu.au:/data/sacgf/reference/VEP``` or a server ```/data/annotation/VEP```
+
+There are some scripts in VariantGrid git repo: ```annotation/annotation_data/vep_install``` to download the data for a particular genome build. The minimum you need is:
+
+```
+# GRCh37
+wget --quiet -O - ftp://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz | gzip -d | bgzip > Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz
+samtools faidx Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz
+
+echo "VEP Cache"
+wget ftp://ftp.ensembl.org/pub/release-97/variation/indexed_vep_cache/homo_sapiens_vep_97_GRCh37.tar.gz
+# tar xvfz homo_sapiens_vep_97_GRCh37.tar.gz
+```
+
+The data files for gnomAD are very large (500G GRCh37 and 800G for GRCh38) so we download them per-chromosome, pre-process them to shrink them down to around 4G each. See the ```gnomad_data.py``` script.
+
+Plugin data is created as per instructions on [VEP Plugin page](https://asia.ensembl.org/info/docs/tools/vep/script/vep_plugins.html).
+
+The scripts I ran are stored in ```plugin_data.sh```
+
+### Setup Annotation Data
+
+The annotation data has to be laid out to match ```default_settings.ANNOTATION``` variable.
+
+The easiest way is to get it going is to preserve the structure on our existing servers and the config, and then overwrite the ```ANNOTATION_VEP_BASE_DIR``` variable, as all VEP annotations are relative to this dir.
+
+### Testing
+
+```
+python3 manage.py vep_version --genome-build=GRCh37
+```
+
+See also [[VEP troubleshooting]]
+
