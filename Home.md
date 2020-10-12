@@ -51,20 +51,16 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 
 VariantGrid is written in Python3 using Django and PostgreSQL. 
 
-The project aims at integrating with existing mapping & variant calling pipelines and patient record systems 
+The project aims to sit between existing mapping & variant calling pipelines, Laboratory information management (LIMS) and patient record systems. That is, we are keen to integrate with them, but the border between these tools seems like a natural limit to our scope.
 
-10-100k samples, mostly exomes
-Multi-sample analysis is done on samples from same VCF
-Run on a reasonably beefy server (4-16 cores, 10G RAM, SSD preferred)
-Optimise for bioinformatician productivity vs raw performance
+We make a number of technical tradeoffs:
 
-
-
-* Samples are stored in 
-
-10-100k 
+* System designed for 10-100k samples, mostly exomes
+* Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
+* Optimise for bioinformatician productivity vs raw performance
 
 ## VCF data
+
 
 
 ## Annotation
