@@ -22,7 +22,7 @@ They may be protective of their technology, and so don't allow a lab access to t
 
 VariantGrid is licenced under the [Business Source License](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md)
 
-We allow free research use, while commercial use requires a licence. 4 years after a commit, that code reverts to the GNU Affero General Public License v3. See the [BSL FAQ - why the BSL?](https://mariadb.com/bsl-faq-adopting/#whatis)
+We allow free research use, and trial/evaluation, but production commercial users need a licence. 4 years after a commit, that code reverts to the GNU Affero General Public License v3. See the [BSL FAQ - why the BSL?](https://mariadb.com/bsl-faq-adopting/#whatis)
 
 ## Advantages for your lab using us over proprietary software
 
@@ -31,3 +31,24 @@ We allow free research use, while commercial use requires a licence. 4 years aft
 * High privacy and security - Audit the code, install it on your own private server yourself
 * No lock-in. After 4 years, manage your system yourself, or pay someone other than us to do so.
 * Fund the development of free research tools
+
+
+
+## Free / Research use
+
+Please contact us if you are unsure whether you meet the free / academic research criteria. 
+
+RESEARCH USE
+
+* Private server containing patient exomes for which the goal is to publish a new gene/disease link.
+* A public server where researchers can upload data for free
+
+NOT RESEARCH USE (requires licence)
+
+* Private server containing patient exomes for which the goal is to deliver a private diagnosis or develop a drug
+* A public server for non-research users
+* A public server where researchers can upload data for free, but you mine the data for propensity to consume snack foods in order to send targetted ads.
+
+## Partnering
+
+We are interested in partnering with biomedical companies to distribute and/or provide commercial support to customers (especially outside of Australia)
