@@ -22,9 +22,7 @@ They may be protective of their technology, and so don't allow a lab access to t
 
 VariantGrid is licenced under the [Business Source License](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md)
 
-We allow free research use, while commercial requires a licence. After 4 years it reverts to the GNU Affero General Public License v3.
-
-See the [BSL FAQ - why the BSL?](https://mariadb.com/bsl-faq-adopting/#whatis)
+We allow free research use, while commercial use requires a licence. 4 years after a commit, that code reverts to the GNU Affero General Public License v3. See the [BSL FAQ - why the BSL?](https://mariadb.com/bsl-faq-adopting/#whatis)
 
 ## Advantages for your lab using us over other commercial software
 
