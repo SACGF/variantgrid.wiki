@@ -2,14 +2,16 @@
 
 VariantGrid is a database and web application for storing, analysing and classifying variants.
 
-Users upload VCFs and can:
+Upload VCFs to:
 
 * See all samples that share a variant
 * Analyse and filter samples, including real time drag & drop interactive analyses
-* Classify variants using customisable ACMG 
-* Curate data including tags and patient phenotypes
+* Classify variants using customisable ACMG form
+* Manage and curate data, including patient phenotypes
 
 ## Use cases
+
+Research use is free, while commercial use requires a [licence](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md), before code becomes fully free/open source in 4 years. This is our attempt to obtain sustainable funding to for future development. See [[Licence discussion]]
 
 VariantGrid has been used for private servers:
 
