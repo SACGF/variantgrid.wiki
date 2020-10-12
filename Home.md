@@ -2,7 +2,7 @@
 
 VariantGrid is a database and web application for storing, analysing and classifying variants.
 
-Users upload existing VCFs to the site and can:
+Users upload VCFs and can:
 
 * See all samples that share a variant
 * Analyse and filter samples, including real time drag & drop interactive analyses
@@ -37,19 +37,33 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 * [Genes and Variants](#genes-and-variants)
 * [Analysis](#analysis)
 * [Classification](#classification)
-* [Reporting](#reporting)
 * [Development](#development)
-
 
 ## Installation
 
-* contact us and we can setup a cloud VM for you
-* Clone a VM
-* Install from source
+* Contact us and we can setup and manage a cloud instance for you
+* [Install from source](install_source)
+* [Clone a VM](install_clone_vm) (AWS, VirtualBox, NECTAR, NCBI instances)
 
 ## Overview
 
+VariantGrid is written in Python3 using Django and PostgreSQL. 
+
+The project aims at integrating with existing mapping & variant calling pipelines and patient record systems 
+
+10-100k samples, mostly exomes
+Multi-sample analysis is done on samples from same VCF
+Run on a reasonably beefy server (4-16 cores, 10G RAM, SSD preferred)
+Optimise for bioinformatician productivity vs raw performance
+
+
+
+* Samples are stored in 
+
+10-100k 
+
 ## VCF data
+
 
 ## Annotation
 
@@ -59,7 +73,7 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 
 ## Classification
 
-## Reporting
+https://shariant.readthedocs.io
 
 ## Development
 
