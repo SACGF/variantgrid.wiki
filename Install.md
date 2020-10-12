@@ -6,5 +6,5 @@
 
 ### Optional Components
 
-* [[Install Madeline2]] - Pedigree graph generation
+* [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
