@@ -43,8 +43,7 @@
 
 ## Maintenance
 
-* [[Upgrading]]
-* [[Upgrade Tool]]
+* [[Upgrading]] - how to upgrade a server
 * [[Troubleshooting]]
 
 ## Database
