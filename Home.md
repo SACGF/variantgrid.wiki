@@ -27,8 +27,8 @@ The technology is also used on public data sharing sites:
 
 This wiki is for a technical audience looking to install/modify VariantGrid code. For users of the software, please see:
 
-[User guide at read the docs](https://variantgrid.readthedocs.io/en/latest/)
-[VariantGrid.com](https://variantgrid.com) main site, and research cloud server
+* [User guide at read the docs](https://variantgrid.readthedocs.io/en/latest/)
+* [VariantGrid.com](https://variantgrid.com) main site, and research cloud server
 
 # Table of Contents
 
