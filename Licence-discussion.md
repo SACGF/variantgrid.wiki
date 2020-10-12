@@ -1,0 +1,35 @@
+## Our Goal
+
+We want to build the best variant database in the world, work in the open, and keep pushing technology forward.
+
+Paid commercial contracts fund development and improving what's available to research for free.
+
+## Bifurcated bioinformatics software
+
+In our opinion the market for bioinformatics software has split in two into small open source tools and large proprietary ones.
+
+Open source tools are free and flexible, but due to how science is funded, are usually smaller in scope and sometimes abandoned once a paper is published or key personnel leave a lab.
+
+Commercial solutions have money to hire lots of software developers, so are usually much larger in scope, high quality, and easy to use. But as proprietary software, any knowledge and techniques developed are not shared with the community, users are unable to extend them, and cash poor researchers are often not able to afford them.
+
+## Vendor lock in
+
+As labs place many years worth of data into a variant database, moving off that system becomes more and more difficult. Commercial vendors have an incentive to lock their customers in, and so may not always provide an easy way to export the lab's curation effort out of the system so they can move. 
+
+They may be protective of their technology, and so don't allow a lab access to the code, or even be able to run queries on their own database. This also limits the amount of data mining a lab is able to do.
+
+## VariantGrid
+
+VariantGrid is licenced under the [Business Source License](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md)
+
+We allow free research use, while commercial requires a licence. After 4 years it reverts to the GNU Affero General Public License v3.
+
+See the [BSL FAQ - why the BSL?](https://mariadb.com/bsl-faq-adopting/#whatis)
+
+## Advantages for your lab using us over other commercial software
+
+* Extensibility - full access to source code, write your own tools or features and send us pull requests
+* Mine your own data - full access to the SQL database
+* High privacy and security - Audit the code, install it on your own private server yourself
+* No lock-in. After 4 years, manage your system yourself, or pay someone other than us to do so.
+* Fund the development of free research tools
