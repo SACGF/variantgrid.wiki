@@ -1,4 +1,4 @@
-### Pedigree Visualisations
+### Optional install for Pedigree graphs
 
 ```python3 -m pip install ped_parser```
 
