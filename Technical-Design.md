@@ -37,7 +37,6 @@
 
 
 * [[Settings]]
-* [[settings_config.json]] - /etc/variantgrid/settings_config.json - keep passwords/tokens out of source control
 * [[Customising appearance]] - how to change the appearance across different deployments
 * [[URL / Menu configuration]]
 
