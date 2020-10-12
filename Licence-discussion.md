@@ -2,7 +2,7 @@
 
 We want to build the best variant database in the world, work in the open, and keep pushing technology forward.
 
-Paid commercial contracts fund development and improving what's available to research for free.
+Instead of being fully open source, we restrict non-research use to fund development, and improve what's available to research for free.
 
 ## Bifurcated bioinformatics software
 
