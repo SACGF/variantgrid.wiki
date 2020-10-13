@@ -77,3 +77,7 @@ All other groups under `/variantgrid/` will be mapped to django groups and creat
 
 Note that any user in the system will be considered a valid Keycloak user who will automatically belong to "public" group.
 If need be this behaviour can be changed in `auth/backend.py`
+
+## See also
+
+[[Keycloak Integration]]
