@@ -60,9 +60,8 @@ See https://shariant.readthedocs.io
 ## Authentication
 
 * [[Users]] - adding / managing etc
-* [[Keycloak Integration]]
 * [[Keycloak Setup]]
-
+* [[Keycloak Integration]]
 
 ## Configuration
 
