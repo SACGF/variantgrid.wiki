@@ -5,7 +5,7 @@
 * [Patients](#patients)
 * [Annotation](#annotation)
 * [Genes](#genes)
-* [Analysis](#analyiss)
+* [Analysis](#analyis)
 * [Classification](#classification)
 * [Sequencing Data](#sequencing-data)
 * [Authentication](#authentication)
