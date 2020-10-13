@@ -54,7 +54,7 @@ See https://shariant.readthedocs.io
 
 * [[Classification Import]]
 
-## SeqAuto
+## Sequencing Data
 
 
 ## Authentication
