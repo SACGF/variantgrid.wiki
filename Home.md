@@ -42,4 +42,10 @@ This wiki is for a technical audience looking to install/modify VariantGrid code
 
 VariantGrid is written in Python3 using Django and PostgreSQL. See [[Technical Design]] for a full list of technical topics.
 
+We make a number of technical trade-offs:
+
+* System designed for 10-100k samples, mostly exomes
+* Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
+* Optimise for bioinformatician productivity vs raw performance
+
 ![Technical design](https://user-images.githubusercontent.com/763201/95711116-a60fed00-0ca9-11eb-84d7-8a9a397d69a3.png)
