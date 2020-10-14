@@ -22,13 +22,12 @@ We aim to integrate with existing mapping & variant calling pipelines, LIMS and 
 
 ## Variants
 
-Variants from different VCFs are decomposed and [normalised with VT](https://genome.sph.umich.edu/wiki/Vt#Normalization), then linked to a single database record (only 1 Variant per Locus/alt per database). 
+Variants from different VCFs are linked to a single database record. VCF sample data (zygosity/allele depth etc) are stored in partitioned tables, and packed into a single row (to reduce joins on multi-sample queries)
 
-VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table partitioned by VCF. We pack multiple samples together in the same row, similar to [Gemini](https://github.com/arq5x/gemini), to avoid joins when performing multi-sample queries. We extend their technique to use [Postgres arrays](https://www.postgresql.org/docs/13/arrays.html), which allows us to perform all queries in SQL and eliminate the post processing step.
-
-* [[Variants and Alleles]] - database design, how we liftover between builds
+* [[Variants and Alleles]] - database design
+* [[Genotype Queries]]
 * [[VCF import]]
-* [[Liftover]]
+* [[Liftover]] - converting between genome builds
 
 ## Patients
 
@@ -43,8 +42,6 @@ VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table
 
 ## Genes
 
-* [[Genes and transcripts]]
-* [[View Gene]]
 * [[Genes and Transcripts]] - How to work across RefSeq/Ensembl, multiple genome builds etc
 * [[HGVS and historical transcript versions]]
 
