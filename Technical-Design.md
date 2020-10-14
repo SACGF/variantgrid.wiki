@@ -52,7 +52,7 @@ VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table
 
 Users can make custom variant filters graphically by constructing a directed acyclic graph of [[Analysis Nodes]] which represent sources or filters of variants. 
 
-These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time (see [ASMR Poster](https://variantgrid.com/static/pdf/VariantGrid_Australian_Bioinformatics_Conference_poster.pdf))
+These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
 
 * [[Columns]]
 * [[Analysis Nodes]]
