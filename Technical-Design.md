@@ -10,9 +10,9 @@
 * [Sequencing Data](#sequencing-data)
 * [Authentication](#authentication)
 * [Configuration](#configuration)
-* [Maintenance](#maintenance)
 * [Database](#database)
 * [Front End](#front-end)
+* [Maintenance](#maintenance)
 
 ## Scope
 
