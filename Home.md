@@ -26,14 +26,16 @@ We aim to integrate with existing mapping & variant calling pipelines, LIMS and 
 
 * Django
 * Postgres
-* Celery
-* Redis
+* Celery - for async worker jobs
+* Redis - cache and distributed key/value store
 
 We make a number of technical trade-offs:
 
 * System designed for 10-100k samples, mostly exomes
 * Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
 * Optimise for bioinformatician productivity vs raw performance
+
+See also:
 
 * [[System Overview]]
 
