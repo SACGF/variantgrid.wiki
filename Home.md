@@ -1,51 +1,111 @@
-# VariantGrid
+## Table of Contents
 
-VariantGrid is a database and web application for storing, analysing and classifying variants.
+* [Scope](#scope)
+* [System Overview](#system-overview)
+* [Variants](#variants)
+* [Patients](#patients)
+* [Annotation](#annotation)
+* [Genes](#genes)
+* [Analysis](#analysis)
+* [Classification](#classification)
+* [Sequencing Data](#sequencing-data)
+* [Authentication](#authentication)
+* [Configuration](#configuration)
+* [Database](#database)
+* [Front End](#front-end)
+* [Maintenance](#maintenance)
 
-Upload VCFs to:
+## Scope
 
-* See all samples that share a variant
-* Analyse and filter samples, including real time drag & drop interactive analyses
-* Classify variants using customisable ACMG form
-* Manage and curate data, including patient phenotypes
+VariantGrid aims to allow biologists and medical scientists to perform filtering, visualisation and curation of variant (ie VCF derived) data themselves via a graphical interface.
 
-Research use is free, while commercial use requires a [licence](https://github.com/SACGF/variantgrid/blob/master/LICENCE.md), before code becomes fully free/open source in 4 years. This is our attempt to obtain sustainable funding to for future development. See [[Licence discussion]]
+We aim to integrate with existing mapping & variant calling pipelines, LIMS and patient record systems in labs.
 
-![VG screenshots](https://user-images.githubusercontent.com/763201/95926363-a0c6b580-0e03-11eb-9a5b-1d48e0e46722.png)
+## System Overview
 
-## Use cases
+* Django
+* Postgres
+* Celery
+* Redis
 
-Private servers:
+## Variants
 
-* Clinical/diagnostic use by [SA Pathology](https://www.sapathology.sa.gov.au), the South Australian public pathology service. 
-* Research exomes by labs at the [Centre for Cancer Biology](https://www.centreforcancerbiology.org.au)
+Variants from different VCFs are linked to a single database record. VCF sample data (zygosity/allele depth etc) are stored in partitioned tables, and packed into a single row (to reduce joins on multi-sample queries)
 
-Public data sharing sites:
+* [[Variants and Alleles]] - database design
+* [[Genotype Queries]]
+* [[VCF import]]
+* [[Liftover]] - converting between genome builds
 
-* https://shariant.org.au - Australian Genomics variant classification sharing server
-* https://runx1db.runx1-fpd.org - Rare blood disease data sharing
+## Patients
 
-## Other resources
+* [[Patients]]
+* [[Patient Phenotypes]]
 
-This wiki is for a technical audience looking to install/modify VariantGrid code. For users of the software, please see:
+## Annotation
 
-* [User guide at read the docs](https://variantgrid.readthedocs.io/en/latest/)
-* [VariantGrid.com](https://variantgrid.com) main site, and research cloud server
+* [[VEP]] - Ensembl Variant Effect Predictor (used for variant annotation)
+* [[Variant Annotation]]
+* [[Annotation Versions]]
 
-## Installation
+## Genes
 
-* Contact us and we can setup and manage a cloud instance for you
-* [[Install]] from source/scratch
-* [Clone a VM](install_clone_vm) (AWS, VirtualBox, NECTAR, NCBI instances)
+* [[Genes and Transcripts]] - How to work across RefSeq/Ensembl, multiple genome builds etc
+* [[HGVS and historical transcript versions]]
 
-## System design
+## Analysis
 
-VariantGrid is written in Python3 using Django and PostgreSQL. See [[Technical Design]] for a full list of technical topics.
+Users can make custom variant filters graphically by constructing a directed acyclic graph of [[Analysis Nodes]] which represent sources or filters of variants. 
 
-We make a number of technical trade-offs:
+These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
 
-* System designed for 10-100k samples, mostly exomes
-* Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
-* Optimise for bioinformatician productivity vs raw performance
+* [[Columns]]
+* [[Analysis Nodes]]
+* [[Node Editors]]
 
-![Technical design](https://user-images.githubusercontent.com/763201/95711116-a60fed00-0ca9-11eb-84d7-8a9a397d69a3.png)
+## Classification
+
+See https://shariant.readthedocs.io
+
+* [[Classification Import]]
+
+Future work:
+
+* [Issue #75: Somatic classification](https://github.com/SACGF/variantgrid/issues/75)
+
+## Sequencing Data
+
+Sequencing and QC is handled in the "seqauto" app.
+
+Future work:
+
+[Issue #76: SeqAuto API](https://github.com/SACGF/variantgrid/issues/76) - Code was written for a diagnostic intranet, runs jobs to crawl disks to load QC files and import VCFs. Move this code into scripts which call APIs.
+
+## Authentication
+
+* [[Users]] - adding / managing etc
+* [[Users, permissions and groups]] - Per object permissions (via Django Guardian)
+* [[Keycloak Setup]]
+* [[Keycloak Integration]]
+
+## Configuration
+
+* [[Settings]]
+* [[URL / Menu configuration]]
+
+## Database
+
+* [[Data partitioning]]
+
+## Front End
+
+* [[HTML/Template Style guide]]
+* [[Web CSS Style Guide]]
+* [[Customising appearance]] - how to change the appearance across different deployments
+
+## Maintenance
+
+* [[Upgrading]] - how to upgrade a server
+* [[Database backup and restore]]
+* [[Developer Setup and Tips]]
+* [[Troubleshooting]]
