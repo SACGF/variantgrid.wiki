@@ -4,7 +4,7 @@ The difficult part is doing this at speed while ensuring each variant has a sing
 
 The image below shows an exome import. Colors represent different steps, with lines from start/end time of each task, with a new vertical row started if there is any overlap (to show parallel processing).
 
-https://user-images.githubusercontent.com/763201/95710936-47e30a00-0ca9-11eb-85ee-b1b3126d8a28.png
+![VCF import task times](https://user-images.githubusercontent.com/763201/95710936-47e30a00-0ca9-11eb-85ee-b1b3126d8a28.png)
 
 Everything is not perfectly parallel, we need to finish some stages before others can start. 
 
