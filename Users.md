@@ -13,4 +13,5 @@ In the "Authentication and Authorization" section, there's a line with "Users" -
 * You may want to add people to different groups so they can share data between themselves.
 * Everyone is automatically added to the "public" group
 
+* [[Users, permissions and groups]]
 * [[User / Lab Assignment]] 
