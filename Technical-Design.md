@@ -80,18 +80,17 @@ The code was written for a diagnostic intranet, so it runs jobs to crawl disks t
 * [[Settings]]
 * [[URL / Menu configuration]]
 
-## Maintenance
-
-* [[Upgrading]] - how to upgrade a server
-* [[Troubleshooting]]
-
 ## Database
 
-* [[Database backup and restore]]
+* [[Data partitioning]]
 
 ## Front End
 
 * [[Web CSS Style Guide]]
 * [[Customising appearance]] - how to change the appearance across different deployments
 
+## Maintenance
 
+* [[Upgrading]] - how to upgrade a server
+* [[Database backup and restore]]
+* [[Troubleshooting]]
