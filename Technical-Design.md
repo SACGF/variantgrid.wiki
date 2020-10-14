@@ -32,6 +32,9 @@ VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table
 
 ## Patients
 
+* [[Patients]]
+* [[Patient Phenotypes]]
+
 ## Annotation
 
 * [[VEP]]
@@ -46,7 +49,13 @@ VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table
 
 ## Analysis
 
+Users can make custom variant filters graphically by constructing a directed acyclic graph of [[Analysis Node]]s which represent sources or filters of variants. 
+
+These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
+
 * [[Columns]]
+* [[Analysis Nodes]]
+* [[Node Editors]]
 
 ## Classification
 
@@ -56,6 +65,9 @@ See https://shariant.readthedocs.io
 
 ## Sequencing Data
 
+Sequencing and QC is handled in the "seqauto" app.
+
+The code was written for a diagnostic intranet, so it runs jobs to crawl disks to look for and load sequencing runs, QC files and import VCFs. This of course relies on the server being able to access network disks (and so doesn't work on a cloud server), we plan on moving this code out into scripts which call APIs.
 
 ## Authentication
 
