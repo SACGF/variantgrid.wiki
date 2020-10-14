@@ -101,4 +101,5 @@ Future work:
 
 * [[Upgrading]] - how to upgrade a server
 * [[Database backup and restore]]
+* [[Developer Setup and Tips]]
 * [[Troubleshooting]]
