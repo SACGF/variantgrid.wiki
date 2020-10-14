@@ -1,8 +1,16 @@
 Django uses a [settings file](https://docs.djangoproject.com/en/3.1/topics/settings/) for configuration, which is plain Python code. VariantGrid uses this to configure optional features, eg:
 
 ```
-VIEW_GENE_SHOW_HOTSPOT_GRAPH = True
-VIEW_GENE_SHOW_WIKI = True
+USE_FEATURE_ONE = True
+```
+
+then in code:
+
+```
+from django.conf import settings
+
+if settings.USE_FEATURE_ONE:
+    # feature_one(data)
 ```
 
 ### Host specific config
