@@ -36,16 +36,23 @@ VariantGridColumn.objects.create(grid_column_name='exon',
                                  queryset_field=True)
 ```
 
+Users can add this column to their custom columns via the settings page, or if you'd like it added to default columns, create ```CustomColumn``` records in the data migration.
+
 ### VariantGrid VEP pipeline
 
-The command line for VEP is generated in ```annotation.vep_annotation.get_vep_command```
+The command line for VEP is generated in ```annotation.vep_annotation.get_vep_command``` and is driven by the database records ```annotation.ColumnVEPField```
+
+If you're adding a Plugin or new custom VCF for the first time, you'll need to modify ```VEPPlugin``` or ```VEPCustom``` and then run an annotation model migration. If the plugin requires annotation data, you'll need to add a record to [[settings]] eg ```settings.ANNOTATION["GRCh37"]["vep_config"]``` and then reference that via PLUGINS mapping in ```get_vep_command()```
+
+Add a new data migration:
 
 ```
-settings.ANNOTATION["GRCh37"]["vep_config"]
+python3 manage.py makemigrations annotation --empty --name "annotation_vep_new_exon_field"
 ```
 
+See ```annotation/migrations/0003_initial_data.populate_column_vep_fields``` for examples.
 
-
+If you want the new column to be exported via VCF (save a grid as VCF in an analysis) then you can also add to the annotation migration a ColumnVCFInfo record (see ```annotation/migrations/0003_initial_data.populate_column_vcf_info``` for examples)
 
 ### Loading code
 
