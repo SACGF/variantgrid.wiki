@@ -1,4 +1,4 @@
-NOTE: These are notes, and is not yet implemented.
+**NOTE:** These are notes, and is not yet implemented.
 
 ### Overview
 
