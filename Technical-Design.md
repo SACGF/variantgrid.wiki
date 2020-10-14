@@ -18,7 +18,7 @@
 
 VariantGrid aims to allow biologists and medical scientists to perform filtering, visualisation and curation of variant (ie VCF derived) data themselves via a graphical interface.
 
-We aim to integrate with existing mapping & variant calling pipelines, LIMS and patient record systems in labs and avoid re-implementing the wheel in those areas.
+We aim to integrate with existing mapping & variant calling pipelines, LIMS and patient record systems in labs.
 
 ## Variants
 
