@@ -62,6 +62,7 @@ These filters work entirely in SQL (abstracted via [Django Q objects](https://do
 See https://shariant.readthedocs.io
 
 * [[Classification Import]]
+* [[Somatic classification notes]]
 
 ## Sequencing Data
 
