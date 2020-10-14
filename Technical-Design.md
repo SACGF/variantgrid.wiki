@@ -37,7 +37,8 @@ VCF genotypes are stored in the ```snpdb.CohortGenotype``` model, with the table
 
 ## Annotation
 
-* [[VEP]]
+* [[VEP]] - Ensembl Variant Effect Predictor (used for variant annotation)
+* [[Variant Annotation]]
 * [[Annotation Versions]]
 
 ## Genes
