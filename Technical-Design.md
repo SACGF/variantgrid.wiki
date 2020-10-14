@@ -93,6 +93,7 @@ Future work:
 
 ## Front End
 
+* [[HTML/Template Style guide]]
 * [[Web CSS Style Guide]]
 * [[Customising appearance]] - how to change the appearance across different deployments
 
