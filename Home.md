@@ -102,8 +102,8 @@ Future work:
 
 ## Install
 
-* [Install](https://github.com/SACGF/variantgrid/wiki/Install) from source/scratch
-* [Clone a VM](install_clone_vm) (AWS, VirtualBox, NECTAR, NCBI instances)
+* [[Install]] from source/scratch
+* [[Clone a VM]] (AWS, VirtualBox, NECTAR, NCBI instances)
 
 ## Configuration
 
