@@ -6,6 +6,21 @@ We use the technique from [Gemini](https://gemini.readthedocs.io/en/latest/conte
 
 Zygosity is stored in a string which we can filter using Postgres regex extensions. We benchmarked storing zygosity as a bit field (2 bits to store ref/het/hom/unknown) but the gain was negligable. 
 
-### Paritions
+```CohortGenotype``` uses [[Data Partitioning]] (constrained by ```CohortGenotypeCollection```)
 
-[[Data Partitioning]]
+### Cohort and VCF
+
+Cohorts and VCFs use the same underlying ```CohortGenotypeCollection``` data structure so we can run the same code on both. 
+
+You can create cohorts using samples from different VCFs (see ```snpdb.tasks.cohort_genotype_tasks.cohort_genotype_task```) but this is done purely at the SQL level and if a sample has no data for a variant will fill in the data with NULL or "." (ie we do not store bams and re-call variants at those positions)
+
+### Code
+
+There are utility methods on ```CohortGenotypeCollection``` and other useful ones are:
+
+```
+# These use FilteredRelation to make a JOIN ON to the table partition
+# then inner join to restrict query to those records
+sample.get_variant_qs()
+vcf.get_variant_qs()
+```
