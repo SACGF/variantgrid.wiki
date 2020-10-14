@@ -10,9 +10,10 @@
 * [Classification](#classification)
 * [Sequencing Data](#sequencing-data)
 * [Authentication](#authentication)
-* [Configuration](#configuration)
 * [Database](#database)
 * [Front End](#front-end)
+* [Install](#install)
+* [Configuration](#configuration)
 * [Maintenance](#maintenance)
 
 ## Scope
@@ -88,11 +89,6 @@ Future work:
 * [[Keycloak Setup]]
 * [[Keycloak Integration]]
 
-## Configuration
-
-* [[Settings]]
-* [[URL / Menu configuration]]
-
 ## Database
 
 * [[Data partitioning]]
@@ -102,6 +98,17 @@ Future work:
 * [[HTML/Template Style guide]]
 * [[Web CSS Style Guide]]
 * [[Customising appearance]] - how to change the appearance across different deployments
+
+
+## Install
+
+* [Install](https://github.com/SACGF/variantgrid/wiki/Install) from source/scratch
+* [Clone a VM](install_clone_vm) (AWS, VirtualBox, NECTAR, NCBI instances)
+
+## Configuration
+
+* [[Settings]]
+* [[URL / Menu configuration]]
 
 ## Maintenance
 
