@@ -62,13 +62,18 @@ These filters work entirely in SQL (abstracted via [Django Q objects](https://do
 See https://shariant.readthedocs.io
 
 * [[Classification Import]]
-* [[Somatic classification notes]] (not yet implemented)
+
+Future work:
+
+* [Issue #75: Somatic classification](https://github.com/SACGF/variantgrid/issues/75)
 
 ## Sequencing Data
 
 Sequencing and QC is handled in the "seqauto" app.
 
-The code was written for a diagnostic intranet, so it runs jobs to crawl disks to look for and load sequencing runs, QC files and import VCFs. This of course relies on the server being able to access network disks (and so doesn't work on a cloud server), we plan on moving this code out into scripts which call APIs.
+Future work:
+
+[Issue #76: SeqAuto API](https://github.com/SACGF/variantgrid/issues/76) - Code was written for a diagnostic intranet, runs jobs to crawl disks to load QC files and import VCFs. Move this code into scripts which call APIs.
 
 ## Authentication
 
