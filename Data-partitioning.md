@@ -1,4 +1,6 @@
-Partitioning is a database scaling technique, that divides tables based on a constraint. Eg all of the genotype calls for a VCF go into a separate partition, so that they are quicker to retrieve (compared to checking every row in a billion row table) and delete (by dropping the whole partition in a single operation)
+Partitioning is a database scaling technique, that divides tables based on a constraint (Eg all of the genotype calls for a VCF go into a separate partition)
+
+This makes queries much faster (the optimiser jumpst to the partition instead of checking every row in a billion row table) and delete (by dropping the whole partition in a single operation)
 
 ### Postgres implementation
 
