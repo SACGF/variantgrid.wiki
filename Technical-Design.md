@@ -79,6 +79,7 @@ Future work:
 ## Authentication
 
 * [[Users]] - adding / managing etc
+* [[Users, permissions and groups]] - Per object permissions (via Django Guardian)
 * [[Keycloak Setup]]
 * [[Keycloak Integration]]
 
