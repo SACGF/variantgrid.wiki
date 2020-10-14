@@ -6,9 +6,9 @@ A GenomeBuild (eg GRCh37) has Contigs representing it's version of chromosome 1,
 
 ### Variant 
 
-![Variant / Allele schema](https://user-images.githubusercontent.com/763201/95948846-f073a400-0e38-11eb-9dd3-7f09a05ff174.png)
-
 Each Locus (contig/position/ref) and Variant (locus/alt) is unique in the database, so we can link records from different VCFs together.
+
+![Variant / Allele schema](https://user-images.githubusercontent.com/763201/95948846-f073a400-0e38-11eb-9dd3-7f09a05ff174.png)
 
 ### Sequence
 
