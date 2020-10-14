@@ -1,0 +1,1 @@
+[[LRG]] - (Not implemented yet) Locus Reference Genomic is a manually curated record that contains stable and thus, un-versioned reference sequences designed specifically for reporting sequence variants with clinical implications.
