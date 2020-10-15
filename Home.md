@@ -70,7 +70,7 @@ Users can make custom variant filters graphically by constructing a directed acy
 
 These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
 
-* [[Columns]]
+* [[Analysis Grid Columns]]
 * [[Analysis Nodes]]
 * [[Node Editors]]
 
