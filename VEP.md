@@ -32,4 +32,5 @@ The implementation is difficult as:
 
 ## See also
 
+* [[Install VEP]]
 * [[VEP Troubleshooting]]
