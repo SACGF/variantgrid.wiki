@@ -22,3 +22,36 @@ python3.8 -m pip install django-auth-ldap
 
 Ideally, talk to your IT and have them provide you with the details. Otherwise if you have access to a Unix machine, check out the settings in ```/etc/sssd/sssd.conf```
 
+You need **auth_server** (looks like "auth/ldap/ad.yourcompany.com") and  **ldap_search_base** (looks like "DC=whatever,DC=yourcompany,DC=com")
+
+Once you have that, try the command line program to examine your own account:
+
+```
+ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(sAMAccountName=${USERNAME})"
+```
+
+This should display information about your user and groups. Be sure to note **distinguishedName** (```| grep distinguishedName```) - this is what you ultimately want to login with.
+
+## How Django LDAP works ## 
+
+* I've found in some systems that you can login with your sAMAccountName, but it won't correctly populate your Django user objects with name/email etc. To get the population to work, you need to login using your distinguished name.
+* If your username is in your distinguished name, you can use direct bind (AUTH_LDAP_USER_DN_TEMPLATE)
+* Otherwise, you will need to run a search to get the distinguished name, then login with that.
+
+Most auth servers require a login to do a search. You can hard code this in AUTH_LDAP_BIND_DN/AUTH_LDAP_BIND_PASSWORD but I didn't want to do this, so modified the backend to run the search using a modification to the login, as follows: 
+
+```
+class CustomLDAPBackend(LDAPBackend):
+    def authenticate_ldap_user(self, ldap_user, password):
+        self.settings.BIND_DN = f"AD\\{ldap_user._username}"
+        self.settings.BIND_PASSWORD = password
+
+        try:
+            ret = super().authenticate_ldap_user(ldap_user, password)
+        finally:
+            # Clear settings so no stack traces etc ever list them
+            self.settings.BIND_DN = None
+            self.settings.BIND_PASSWORD = None
+        return ret
+```
+
