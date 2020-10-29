@@ -32,7 +32,11 @@ ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${USERNAME} -w ${PASSWORD} -b"${LDAP_SEA
 
 This should display information about your user and groups. Be sure to note **distinguishedName** (```| grep distinguishedName```) - this is what you ultimately want to login with.
 
+The "(key=value)" at the end is a search term - for Django Auth LDAP you want a search to return a single result via the distinguished name.
+
 ## How Django LDAP works ## 
+
+The [Django Auth LDAP Docs](https://django-auth-ldap.readthedocs.io/en/latest/authentication.html) are quite good, I only needed to 
 
 * I've found in some systems that you can login with your sAMAccountName, but it won't correctly populate your Django user objects with name/email etc. To get the population to work, you need to login using your distinguished name.
 * If your username is in your distinguished name, you can use direct bind (AUTH_LDAP_USER_DN_TEMPLATE)
