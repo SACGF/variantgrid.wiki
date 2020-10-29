@@ -96,6 +96,7 @@ Future work:
 
 * [[Users]] - adding / managing etc
 * [[Users, permissions and groups]] - Per object permissions (via Django Guardian)
+* [[LDAP Setup]] - Use Windows Active Directory logins on an intranet
 * [[Keycloak Setup]]
 * [[Keycloak Integration]]
 
