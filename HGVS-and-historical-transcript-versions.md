@@ -35,6 +35,11 @@ Here's how to get a huge list of historical transcripts:
 
 ### GRCh37
 
+After re-arrangement, new data is here:
+
+ftp://ftp.ncbi.nlm.nih.gov/genomes/archive/old_refseq/Homo_sapiens/ARCHIVE/
+
+
 ```
 # NCBI have recently rearranged their FTP site and I don't know where this is anymore
 wget ftp://ftp.ncbi.nlm.nih.gov/genomes/Homo_sapiens/ARCHIVE/BUILD.37.3/GFF/ref_GRCh37.p5_top_level.gff3.gz \
