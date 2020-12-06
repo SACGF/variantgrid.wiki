@@ -37,3 +37,7 @@ Please contact us if you are unsure whether you meet the free / academic researc
 ## Partnering
 
 We are interested in partnering with biomedical companies to distribute and/or provide commercial support to customers (especially outside of Australia)
+
+## Source code reuse
+
+If you're interested in extracting some code out into a library or another (non-competing) project, let us know and we may be able to extract & re-licence it.
