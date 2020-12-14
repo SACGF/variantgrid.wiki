@@ -92,6 +92,10 @@ Future work:
 
 [Issue #76: SeqAuto API](https://github.com/SACGF/variantgrid/issues/76) - Code was written for a diagnostic intranet, runs jobs to crawl disks to load QC files and import VCFs. Move this code into scripts which call APIs.
 
+## Misc
+
+* [[Lab Maps]]
+
 ## Authentication
 
 * [[Users]] - adding / managing etc
