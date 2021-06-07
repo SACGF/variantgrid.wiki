@@ -6,7 +6,7 @@ This describes how to install VariantGrid on a server using services, a way for 
 
 ## Settings ##
 
-In your settings files, be sure to set ```DEBUG=False```. [See Django docs why to never deploy a site into production with DEBUG turned on](https://docs.djangoproject.com/en/2.1/ref/settings/#std:setting-DEBUG)
+In your settings files, be sure to set ```DEBUG=False```. [See Django docs why to never deploy a site into production with DEBUG turned on](https://docs.djangoproject.com/en/3.2/ref/settings/#std:setting-DEBUG)
 
 ### NGINX ###
 
