@@ -34,7 +34,7 @@ If you use Perlbrew, set ```settings.ANNOTATION_VEP_PERLBREW_RUNNER_SCRIPT``` wh
 # Run after switching in Perlbrew or running as root to use system Perl
 
 export PERL_MM_USE_DEFAULT=1 # CPAN automatic yes
-cpanm Archive::Zip DBD::mysql DBI Set::IntervalTree PerlIO::gzip Try::Tiny Role::Tiny::With GD Bio::Perl
+cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzip Try::Tiny Role::Tiny::With GD Bio::Perl
 ```
 
 **DO NOT** install any other Perl libraries by hand. Use the versions provided by VEP.
