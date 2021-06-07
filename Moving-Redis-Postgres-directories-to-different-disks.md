@@ -1,10 +1,9 @@
+Redis and Postgres can get very large, so you probably need to move it off the root partition on servers (especially VMs)
+
+The easiest way is to softlink the redis dir to the real location, so the config file doesn't change (and get wiped out during upgrades)
+
 # Redis
 
-The Redis database can be over 2G so you may need to run it somewhere off the root partition in VMs.
-
-I originally did this by changing the redis config file, but had troubles whenever it was upgraded as the new config file didn't provide read/write access to the dir I needed.
-
-The best way is to softlink the redis dir to the real location, so the config file doesn't change:
 
 ```
 # as root user
