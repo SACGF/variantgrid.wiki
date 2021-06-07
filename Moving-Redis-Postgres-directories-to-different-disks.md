@@ -1,6 +1,6 @@
 Redis and Postgres can get very large, so you probably need to move it off the root partition on servers (especially VMs)
 
-The easiest way is to softlink the data dirs on a different partition to the standard location, so the config file doesn't change (and get wiped out during upgrades)
+The easiest way is to softlink the data dirs on a different partition to the standard location, so the config file doesn't need to change (and get wiped out during upgrades)
 
 # Redis
 
