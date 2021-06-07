@@ -52,6 +52,7 @@ python3 manage createsuperuser
 
 * [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
+* [[Install system services]] - for a server, so components come up with the system
 
 ### See also
 
