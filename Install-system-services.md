@@ -58,14 +58,14 @@ ps -p1 | grep systemd && echo systemd || echo upstart
 
 ### SystemD (Ubuntu >=15) ###
 
-You need to edit the services, edit each service file in config/variantgrid.com/systemd/*.service so that
+You need to edit the services, edit each service file in config/systemd/*.service so that
 ```
 WorkingDirectory=/mnt/variantgrid # Needs to match ${VG_INSTALL_DIR}
 ```
 then to install them
 ```
-cp config/variantgrid.com/systemd/*.service /lib/systemd/system
-for i in config/variantgrid.com/systemd/*.service;
+cp config/systemd/*.service /lib/systemd/system
+for i in config/systemd/*.service;
     do systemctl enable $(basename ${i});
 done;
 ```
