@@ -37,7 +37,7 @@ Especially for production use, you'll need to adjust the [[settings]]
 
 ```
 # Create database
-su postgres -c "psql < variantgrid/dbscripts/pgsql_database_create.sql"
+su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
 python3 manage.py migrate
 python3 manage createsuperuser
 ```
