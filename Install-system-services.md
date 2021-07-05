@@ -68,13 +68,15 @@ cp config/systemd/*.service /lib/systemd/system
 for i in config/systemd/*.service;
     do systemctl enable $(basename ${i});
 done;
+
+# Then start them
+./scripts/start_services.sh
 ```
 
 If you have to change them once they've been installed, make sure to 
 ```
 sudo systemctl daemon-reload
-sudo systemctl restart gunicorn
-etc
+./scripts/restart_services.sh
 ```
 for the changes to be picked up
 
