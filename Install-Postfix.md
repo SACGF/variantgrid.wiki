@@ -41,3 +41,23 @@ To then test sending
 echo "This is the body" | mail -s "This is the subject" destinationemail@gmail.com
 ```
 and check your spam folder.
+
+## Issues / Fixes
+
+To check errors:
+```
+tail /var/log/mail.err
+```
+
+Missing DB:
+
+```
+error: open database /etc/postfix/virtual.db: No such file or directory
+```
+
+Can be fixed via:
+
+```
+postmap /etc/postfix/virtual
+service postfix restart
+```
