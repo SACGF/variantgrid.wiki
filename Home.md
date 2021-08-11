@@ -15,7 +15,7 @@
 * [Install](#install)
 * [Configuration](#configuration)
 * [Maintenance](#maintenance)
-* [Coding Style](#Coding-Style)
+* [[Coding Style]]
 
 ## Scope
 
