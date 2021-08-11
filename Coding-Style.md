@@ -1,0 +1,27 @@
+## Admin Pages
+
+See clinvar_export_admin.py for some good examples
+Using standard @admin.register(Model) decoration to mark a class as admin instead of admin.site.register
+
+Defining has_add_permission, has_change_permission, has_delete_permission there’s a lot of models where it makes no sense for a user to manually create one, and removing unnecessary permissions tidies up the admin UI a little.
+
+Providing standard filters without needing to create a whole filter class, e.g. list_filter = (('status', AllValuesChoicesFieldListFilter), ('clinvar_key', admin.RelatedFieldListFilter))
+
+Making all the admin classes extend ModelAdminBasics which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor
+
+Use of TabularInline to show child objects on the view from a parent object
+
+Use of a decorator I included @short_description("Description goes here")  which I find a lot neater than assigning a short description to a method after you’ve defined in (required for custom actions).
+
+Overriding get_form to mark some fields as AdminTextInputWidget (stops them from being a. full text area).
+Note that the model ClinVarExportBatch has
+```
+    class Meta:
+        verbose_name = "ClinVar export batch"
+```
+So the admin screen gives “ClinVar” the right capitalisation
+
+I never noticed before, but if you provide a model with get_absolute_url the view page in admin will have a “View On Site” link at the top right that will take you to the regular webpage for the object.
+
+If you look at ClassificationAdmin you’ll see some of the columns in list_display which aren’t on the model, e.g. created_detailed
+you can also see the definition of created_detailed where it’s given a short description and an admin_order_field (so you can still order by the column)
