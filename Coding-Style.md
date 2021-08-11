@@ -5,7 +5,10 @@ Using standard @admin.register(Model) decoration to mark a class as admin instea
 
 Defining has_add_permission, has_change_permission, has_delete_permission there’s a lot of models where it makes no sense for a user to manually create one, and removing unnecessary permissions tidies up the admin UI a little.
 
-Providing standard filters without needing to create a whole filter class, e.g. list_filter = (('status', AllValuesChoicesFieldListFilter), ('clinvar_key', admin.RelatedFieldListFilter))
+Providing standard filters without needing to create a whole filter class, e.g.
+```
+list_filter = (('status', AllValuesChoicesFieldListFilter), ('clinvar_key', admin.RelatedFieldListFilter))
+```
 
 Making all the admin classes extend ModelAdminBasics which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor
 
