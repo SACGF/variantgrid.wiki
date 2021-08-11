@@ -49,6 +49,14 @@ sudo nginx -s reload
 
 ## Services ##
 
+Create the dir for services to log to: 
+
+```
+sudo mkdir /var/log/variantgrid
+sudo chown variantgrid /var/log/variantgrid
+```
+
+
 There are two types of services on Linux, Upstart and SystemD.
 
 ```
