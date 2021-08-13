@@ -21,9 +21,11 @@ where the action will:
 * Be assigned the short description of "Validate It" or whatever value was passed there.
 * Provide an info message of how many records were selected to have that method called on it.
 
-Use of TabularInline to show child objects on the view from a parent object
+In addition, if you want to display a non-standard list column, there's a decorator for that too - BUT you will still have to include the name in the list "list_display", this is because the order of these columns is visually important.
 
-Use of a decorator I included @short_description("Description goes here")  which I find a lot neater than assigning a short description to a method after you’ve defined in (required for custom actions).
+See ClassificationAdmin for an example where created_detailed and modified_detailed change how those columns are rendered.
+
+Use of TabularInline to show child objects on the view from a parent object
 
 Overriding get_form to mark some fields as AdminTextInputWidget (stops them from being a. full text area).
 Note that the model ClinVarExportBatch has
