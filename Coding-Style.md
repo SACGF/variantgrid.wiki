@@ -10,7 +10,16 @@ Providing standard filters without needing to create a whole filter class, e.g.
 list_filter = (('status', AllValuesChoicesFieldListFilter), ('clinvar_key', admin.RelatedFieldListFilter))
 ```
 
-Making all the admin classes extend ModelAdminBasics which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor
+Making all the admin classes extend ModelAdminBasics which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor. In addition extending this class will allow you to use the decorator
+```
+@admin_action("Validate It")
+def validate_it(self, request, queryset):
+    ....
+```
+where the action will:
+* Automatically be added to the list of actions (no need to define actions=["method1","method2"] in the Admin class)
+* Be assigned the short description of "Validate It" or whatever value was passed there.
+* Provide an info message of how many records were selected to have that method called on it.
 
 Use of TabularInline to show child objects on the view from a parent object
 
