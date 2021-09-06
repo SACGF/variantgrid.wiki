@@ -1,3 +1,26 @@
+## General Views
+
+If performing an action via a POST, redirect back to the GET version as per https://en.ryte.com/wiki/Post-Redirect-Get
+e.g. at the end of the if POST code `return HttpResponseRedirect(reverse("classification_import_upload"))`
+Note you can still communicate the results of the POST via `messages`.
+
+## General Forms
+
+If a form has a single field, wrap the input with
+```
+<div class="input-group">
+    <input class="form-control" />
+    <span class="input-group-append">
+        <input class="btn" ... etc />
+    </span>
+</div>
+```
+As well as making it obvious that the button applies to that input field, hitting enter in the field will cause the button to fire (thanks to global.js).
+
+## General Text
+
+If there's static text on a page that the user could learn, put in in `<p class="text-info">Text goes here</p>`
+
 ## Admin Pages
 
 See clinvar_export_admin.py for some good examples
