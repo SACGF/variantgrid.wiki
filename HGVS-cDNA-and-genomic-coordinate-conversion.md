@@ -4,7 +4,11 @@ These sequences "may be created in part or entirely from genomic accessions" (as
 
 This means their sequence won't always match a build, (or all builds/patch versions)
 
+### Transcript genome coordinates
+
 RefSeq and Ensembl regularly release gene annotation GFF/GTFs which contain transcript exon/CDS etc coordinates for a particular genome build. These are made by aligning cDNA sequences to the genome using a mapping tool like "spline".
+
+Some variant databases / curation systems align transcripts to genome builds themselves, so there are HGVSs out there using transcripts that have never appeared in official GTF/GFF releases.
 
 ### Alignment gaps
 
@@ -14,14 +18,17 @@ In RefSeq GFF/GTFs, there are "cDNA_match" records with "gap_count" attributes. 
 
 ## Transcript versions and genome builds
 
+Transcript versions are build independent sequences - VariantGrid stores these sequences (from Fasta or API) and length in the TranscriptVersionSequenceInfo record (genome build independent)
 
+A VariantGrid TranscriptVersion is from a RefSeq/Ensembl GFF/GTF and thus is tied to a genome build (there may be a copy per build). We should probably rename TranscriptVersionSequenceInfo to TranscriptVersion and make the current TranscriptVersion TranscriptVersionCoordinate
 
-RefSeq and Ensembl 
+### Python HGVS libraries
 
-
-### HGVS / genomic coordinate libraries
-
+For local (ie Python library) HGVS conversion, we need the genome coordinates, which means we can only locally convert transcript versions that have appeared in RefSeq/Ensembl GTF/GFFs (unless we align them ourselves). We use previous releases to obtain [historical transcript versions](https://github.com/SACGF/variantgrid/wiki/HGVS-and-historical-transcript-versions)
+ 
 Python has 2 HGVS libraries, [pyhgvs](https://github.com/counsyl/hgvs) and [biocommons HGVS](https://github.com/biocommons/hgvs)
+
+Both of these don't work across alignment gaps [See BioCommons UTA issue](https://github.com/biocommons/uta/issues/198) - our solution is to call a web service to obtain the coordinates in that case.
 
 ### Web services
 
@@ -30,5 +37,4 @@ Python has 2 HGVS libraries, [pyhgvs](https://github.com/counsyl/hgvs) and [bioc
 
 ### Other conversion programs
 
-VEP can also do HGVS conversion.
-
+VEP converts genome coordinates to HGVS correctly, but appears to have the gap issue when converting from HGVS to coordinates.
