@@ -38,4 +38,4 @@ Both of these don't work across alignment gaps [See BioCommons UTA issue](https:
 ### Other conversion programs
 
 VEP can convert genome coordinates to HGVS correctly locally (though only with transcript/versions in the VEP annotation release)
-VEP can only perform HGVS to coordinates calculations online (ie via API) and that appears to have the gap issue.
+VEP can only perform HGVS to coordinates calculations online (ie via API) and that appears to have the [gap issue](https://github.com/Ensembl/ensembl-vep/issues/1053).
