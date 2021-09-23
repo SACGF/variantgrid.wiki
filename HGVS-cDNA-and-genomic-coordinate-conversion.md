@@ -1,4 +1,4 @@
-Ensembl transcripts completely match the reference genome they are annotated against. Where the underlying reference sequence changed in the move from GRCh37 to GRCh38, we incremented the transcript version.
+Ensembl transcripts completely match the reference genome they are annotated against. Where the underlying reference sequence changed in the move from GRCh37 to GRCh38, they incremented the transcript version.
 
 RefSeq transcripts exists independently of a genome build, that is, it's just a sequence.
 
