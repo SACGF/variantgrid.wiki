@@ -1,4 +1,6 @@
-A transcript version exists independently of a genome build, that is, it's just a sequence.
+Ensembl transcripts completely match the reference genome they are annotated against. Where the underlying reference sequence changed in the move from GRCh37 to GRCh38, we incremented the transcript version.
+
+RefSeq transcripts exists independently of a genome build, that is, it's just a sequence.
 
 These sequences "may be created in part or entirely from genomic accessions" (as well as transcripts) see [FAQ: Why not transcript?](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.why_is_a_transcript_refseq_rec) and [FAQ: What sequence?](https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_sequence_is_used_to_defin)
 
@@ -10,9 +12,9 @@ RefSeq and Ensembl regularly release gene annotation GFF/GTFs which contain tran
 
 Some variant databases / curation systems align transcripts to genome builds themselves, so there are HGVSs out there using transcripts that have never appeared in official GTF/GFF releases.
 
-### Alignment gaps
+### RefSeq Alignment gaps
 
-Because of sequence differences, the alignment may have gaps. 
+Because refseq has sequence differences, the alignment may have gaps. 
 
 In RefSeq GFF/GTFs, there are "cDNA_match" records with "gap_count" attributes. We can also detect them by comparing the transcript sequence length (from Fasta or API) and the sum of exons lengths in build coordinates. Comparing lengths won't be able to find alignment gaps with an equal number of insertions and deletions.
 
