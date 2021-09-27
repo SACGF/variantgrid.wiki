@@ -30,7 +30,13 @@ For local (ie Python library) HGVS conversion, we need the genome coordinates, w
  
 Python has 2 HGVS libraries, [pyhgvs](https://github.com/counsyl/hgvs) and [biocommons HGVS](https://github.com/biocommons/hgvs)
 
-Both of these don't work across alignment gaps [See BioCommons UTA issue](https://github.com/biocommons/uta/issues/198) - our solution is to call a web service to obtain the coordinates in that case.
+BioCommons HGVS explains the gapped problem:
+
+https://hgvs.readthedocs.io/en/stable/examples/using-hgvs.html?highlight=gap#projecting-in-the-presence-of-a-genome-transcript-gap
+
+PyHGVS doesn't handle gaps, I can't get UTA to load due to Docker issues and firewalls preventing direct SQL access.
+
+BioCommons UTA has a slightly different issue with unaligned regions (slightly different than gaps) [See issue](https://github.com/biocommons/uta/issues/198)
 
 ### Web services
 
