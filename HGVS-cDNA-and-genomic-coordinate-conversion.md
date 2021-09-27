@@ -30,9 +30,7 @@ For local (ie Python library) HGVS conversion, we need the genome coordinates, w
  
 Python has 2 HGVS libraries, [pyhgvs](https://github.com/counsyl/hgvs) and [biocommons HGVS](https://github.com/biocommons/hgvs)
 
-BioCommons HGVS explains the gapped problem:
-
-https://hgvs.readthedocs.io/en/stable/examples/using-hgvs.html?highlight=gap#projecting-in-the-presence-of-a-genome-transcript-gap
+BioCommons HGVS [explains the gap problem](https://hgvs.readthedocs.io/en/stable/examples/using-hgvs.html?highlight=gap#projecting-in-the-presence-of-a-genome-transcript-gap):
 
 PyHGVS doesn't handle gaps, I can't get UTA to load due to Docker issues and firewalls preventing direct SQL access.
 
