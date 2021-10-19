@@ -29,6 +29,8 @@ python3 -m nltk.downloader averaged_perceptron_tagger
 # Create settings file for this machine
 cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname).py
 
+sudo mkdir /etc/variantgrid
+sudo cp config/settings_config.json /etc/variantgrid
 ```
 
 Especially for production use, you'll need to adjust the [[settings]]
