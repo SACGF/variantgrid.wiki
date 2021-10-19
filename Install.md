@@ -26,8 +26,8 @@ As user running variantgrid:
 python3 -m nltk.downloader punkt
 python3 -m nltk.downloader averaged_perceptron_tagger
 
-# Create settings file for this machine
-cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname).py
+# Create settings file for this machine (lowercase hostname with dashes removed)
+cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 
 sudo mkdir /etc/variantgrid
 sudo cp config/settings_config.json /etc/variantgrid
