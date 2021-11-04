@@ -39,6 +39,13 @@ cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzi
 
 **DO NOT** install any other Perl libraries by hand. Use the versions provided by VEP.
 
+[Follow these instructions for BigWig support](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#bigfile)
+
+```
+# download and build kent library as per instructions above
+cpanm Bio::DB::BigFile # Enter kent src here
+```
+
 ### VEP
 
 See [VEP Download/Install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html)
@@ -53,12 +60,6 @@ git checkout release/100 # Annotation inserter code requires v100
 export VEP_CACHE=/data/annotation/VEP/vep_cache
 export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
 perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
-```
-[Follow these instructions for BigWig support](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#bigfile)
-
-```
-# download and build kent library as per instructions above
-cpanm Bio::DB::BigFile # Enter kent src here
 ```
 
 ### VEP Plugins
