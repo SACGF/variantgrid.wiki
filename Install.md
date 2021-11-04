@@ -48,13 +48,16 @@ python3 manage createsuperuser
 
 * [[Install VEP]] - variant annotation
 * [[Install VT]] - need a patched version
-* [[Setup Annotation]] - Download / install annotation data
 
 ### Optional Components
 
 * [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
-* [[Install system services]] - for a server, so components come up with the system
+
+### Final Setup
+
+* [[Run VariantGrid]]] - Start the services and connect
+* [[Setup Annotation]] - Download / install annotation data
 
 ### See also
 
