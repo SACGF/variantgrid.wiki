@@ -46,9 +46,9 @@ python3 manage createsuperuser
 
 ### Required Components
 
-* [[Install initial data]]
 * [[Install VEP]] - variant annotation
 * [[Install VT]] - need a patched version
+* [[Setup Annotation]] - Download / install annotation data
 
 ### Optional Components
 
