@@ -56,7 +56,7 @@ python3 manage createsuperuser
 
 ### Final Setup
 
-* [[Run VariantGrid]]] - Start the services and connect
+* [[Run VariantGrid]] - Start the services and connect
 * [[Setup Annotation]] - Download / install annotation data
 
 ### See also
