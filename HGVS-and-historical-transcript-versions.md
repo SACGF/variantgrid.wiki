@@ -18,13 +18,9 @@ Ensembl transcripts always match the reference sequence, but some RefSeq transcr
 
 We can adjust for these gaps if we have "cDNA_match" alignment information, but cannot currently handle partial alignments.
 
-You need the [SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
-
 ### How to produce these data files
 
 Ensembl and RefSeq GFFs only contain the latest transcript versions - to be able to resolve historical HGVSs, we need copies of every transcript version we can find. We thus download all the GFFs, then keep the most recent copy of each transcript version, and store the URL it was produced with.
-
-[PyReference](https://bitbucket.org/sacgf/pyreference/) - Python lib to convert GFF3/GTF to JSON for easier processing.
 
 PyHGVS contains a script that will download all known GFF files, then create PyHGVS data for all of the latest transcript versions.
 
@@ -36,3 +32,8 @@ git clone https://github.com/SACGF/pyhgvs
 ./hgvs/generate_transcript_data/refseq_gene_annotation_grch37.sh
 ./hgvs/generate_transcript_data/refseq_gene_annotation_grch38.sh
 ```
+
+### See also
+
+[SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
+[PyReference](https://bitbucket.org/sacgf/pyreference/) - Python lib to convert GFF3/GTF to JSON for easier processing.
