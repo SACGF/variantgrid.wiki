@@ -6,16 +6,21 @@ An example is the transcript NM_000124 (ERCC6) changed from NM_000124.2 in GRCh3
 
 Using versions is critical for resolving HGVS back to variant coordinates, as the exon boundaries may have changed with versions. 
 
-### RefSeq gaps
+### Alignment gaps
 
-TODO
+Genomic coordinates for transcript exons/CDS etc are made by aligning cDNA sequences to the genome.
+
+Ensembl transcripts always match the reference sequence, but some RefSeq transcript sequences differ from the reference genome, so the alignment can have gaps.
+
+We can adjust for these gaps if we have "cDNA_match" alignment information, but cannot currently handle partial alignments.
+
+You need the [SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
 
 ### How to produce these data files
 
 Ensembl and RefSeq GFFs only contain the latest transcript versions - to be able to resolve historical HGVSs, we need copies of every transcript version we can find. We thus download all the GFFs, then keep the most recent copy of each transcript version, and store the URL it was produced with.
 
 [PyReference](https://bitbucket.org/sacgf/pyreference/) - Python lib to convert GFF3/GTF to JSON for easier processing.
-[SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) - 
 
 PyHGVS contains a script that will download all known GFF files, then create PyHGVS data for all of the latest transcript versions.
 
