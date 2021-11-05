@@ -36,4 +36,5 @@ git clone https://github.com/SACGF/pyhgvs
 ### See also
 
 [SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
+
 [PyReference](https://bitbucket.org/sacgf/pyreference/) - Python lib to convert GFF3/GTF to JSON for easier processing.
