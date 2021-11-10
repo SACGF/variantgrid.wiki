@@ -1,7 +1,7 @@
 ### Previously Required Steps
 
 * [[Install]]
-* [[Run VarinatGrid]]
+* [[Run VariantGrid]]
 
 ### Annotation install steps
 
