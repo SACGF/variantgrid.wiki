@@ -4,7 +4,7 @@ It's fine to use your normal user for development, but for a server, we recommen
 
 ```
 export SYSTEM_VARIANTGRID_USER=variantgrid
-sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIANTGRID_USER} --create-home
+sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIANTGRID_USER} --create-home --shell /bin/bash
 ```
 
 then su to this user when performing non-root actions below.
