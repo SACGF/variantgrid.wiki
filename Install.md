@@ -12,7 +12,7 @@ For local development, you probably just want to use your normal account:
 
 ```
 # Wherever you want to install repo, eg cd ~/localwork
-git clone http://github.com/SACGF/variantgrid
+git clone https://github.com/SACGF/variantgrid
 ```
 
 ### Server
@@ -27,7 +27,7 @@ sudo mkdir /opt/variantgrid  # Or /mnt/variantgrid
 sudo chown variantgrid /opt/variantgrid
 sudo su variantgrid
 cd /opt/variantgrid
-git clone http://github.com/SACGF/variantgrid .
+git clone https://github.com/SACGF/variantgrid .
 ```
 
 ### Code
