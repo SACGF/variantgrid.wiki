@@ -6,9 +6,16 @@ You need Git to download the repo
 sudo apt-get install git
 ```
 
-### Server
+### Development
 
-For local development, you probably just want to use your normal account and can skip the step below.
+For local development, you probably just want to use your normal account:
+
+```
+# Wherever you want to install repo, eg cd ~/localwork
+git clone http://github.com/SACGF/variantgrid .
+```
+
+### Server
 
 For a server, create a "variantgrid" user to run the services:
 
@@ -20,18 +27,17 @@ sudo mkdir /opt/variantgrid  # Or /mnt/variantgrid
 sudo chown variantgrid /opt/variantgrid
 sudo su variantgrid
 cd /opt/variantgrid
+git clone http://github.com/SACGF/variantgrid .
 ```
 
 ### Code
 
 ```
-git clone http://github.com/SACGF/variantgrid
-
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
 ```
 
-As user running variantgrid:
+As the user who will run variantgrid:
 
 ```
 # As Variantgrid user
