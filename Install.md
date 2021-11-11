@@ -51,7 +51,7 @@ python3 -m nltk.downloader averaged_perceptron_tagger
 
 cd variantgrid
 # Create settings file for this machine (lowercase hostname with dashes removed)
-cp variantgrid/variantgrid/settings/env/_settings_template.py variantgrid/variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
+cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 
 python3 manage.py migrate
 python3 manage createsuperuser
