@@ -35,6 +35,11 @@ git clone https://github.com/SACGF/variantgrid variantgrid
 ```
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
+# Create DB
+sudo su postgres -c "psql < scripts/dbscripts/pgsql_database_create.sql"
+# Copy secret settings file
+sudo mkdir /etc/variantgrid
+sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
 As the user who will run variantgrid:
@@ -44,23 +49,17 @@ As the user who will run variantgrid:
 python3 -m nltk.downloader punkt
 python3 -m nltk.downloader averaged_perceptron_tagger
 
+cd variantgrid
 # Create settings file for this machine (lowercase hostname with dashes removed)
 cp variantgrid/variantgrid/settings/env/_settings_template.py variantgrid/variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 
-sudo mkdir /etc/variantgrid
-sudo cp variantgrid/config/settings_config.json /etc/variantgrid
+python3 manage.py migrate
+python3 manage createsuperuser
+
 ```
 
 Especially for production use, you'll need to adjust the [[settings]]
 
-### Database
-
-```
-# Create database
-su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
-python3 manage.py migrate
-python3 manage createsuperuser
-```
 
 ### Required Components
 
