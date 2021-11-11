@@ -5,6 +5,8 @@
 
 ### Download VEP data
 
+You need ~200Gb per genome build (ie 400Gb for both 37/38)
+
 ```
 mkdir -p /data/annotation
 # If on server - sudo chown variantgrid /data/annotation
