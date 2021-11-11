@@ -26,8 +26,8 @@ sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIA
 sudo mkdir /opt/variantgrid  # Or /mnt/variantgrid
 sudo chown variantgrid /opt/variantgrid
 sudo su variantgrid
-cd /opt/variantgrid
-git clone https://github.com/SACGF/variantgrid .
+cd /opt/
+git clone https://github.com/SACGF/variantgrid variantgrid
 ```
 
 ### Code
