@@ -14,10 +14,9 @@ cd /data/annotation
 
 ### Optional data
 
-This is behind a registration link - Download COSMIC VCFs (and put in the ```${annotation}/annotation_data/<genome_build>``` directory)
+[COSMIC (somatic mutations)](https://cancer.sanger.ac.uk/cosmic/download)
 
-https://cancer.sanger.ac.uk/cosmic/download
-
+This is behind a registration link so cannot be automated - VCFs for your build (and put in the ```${annotation}/annotation_data/<genome_build>``` directory)
 
 ### Annotation install steps
 
