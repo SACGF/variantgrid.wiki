@@ -1,22 +1,32 @@
-### Users
-
-It's fine to use your normal user for development, but for a server, we recommend creating a "variantgrid" user to run the services:
-
-```
-export SYSTEM_VARIANTGRID_USER=variantgrid
-sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIANTGRID_USER} --create-home --shell /bin/bash
-```
-
-then su to this user when performing non-root actions below.
-
-### Code
-
 Tested on [Ubuntu 20.04 VM](https://www.linuxvmimages.com/images/ubuntu-2004/) and Ubuntu 21.10
+
+You need Git to download the repo
 
 ```
 sudo apt-get install git
-# Run this as variantgrid user
+```
+
+### Server
+
+For local development, you probably just want to use your normal account and can skip the step below.
+
+For a server, create a "variantgrid" user to run the services:
+
+```
+# Server only
+export SYSTEM_VARIANTGRID_USER=variantgrid
+sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIANTGRID_USER} --create-home --shell /bin/bash
+sudo mkdir /opt/variantgrid  # Or /mnt/variantgrid
+sudo chown variantgrid /opt/variantgrid
+sudo su variantgrid
+cd /opt/variantgrid
+```
+
+### Code
+
+```
 git clone http://github.com/SACGF/variantgrid
+
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
 ```
