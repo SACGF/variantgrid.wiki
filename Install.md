@@ -9,6 +9,10 @@ sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIA
 
 then su to this user when performing non-root actions below.
 
+```
+sudo su variantgrid
+```
+
 ### Code
 
 Tested on [Ubuntu 20.04 VM](https://www.linuxvmimages.com/images/ubuntu-2004/) and Ubuntu 21.10
