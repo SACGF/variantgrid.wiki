@@ -48,7 +48,7 @@ python3 -m nltk.downloader averaged_perceptron_tagger
 cp variantgrid/variantgrid/settings/env/_settings_template.py variantgrid/variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 
 sudo mkdir /etc/variantgrid
-sudo cp config/settings_config.json /etc/variantgrid
+sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
 Especially for production use, you'll need to adjust the [[settings]]
