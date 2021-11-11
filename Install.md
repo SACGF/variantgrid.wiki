@@ -9,16 +9,13 @@ sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIA
 
 then su to this user when performing non-root actions below.
 
-```
-sudo su variantgrid
-```
-
 ### Code
 
 Tested on [Ubuntu 20.04 VM](https://www.linuxvmimages.com/images/ubuntu-2004/) and Ubuntu 21.10
 
 ```
 sudo apt-get install git
+# Run this as variantgrid user
 git clone http://github.com/SACGF/variantgrid
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
@@ -27,6 +24,7 @@ sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
 As user running variantgrid:
 
 ```
+# As Variantgrid user
 python3 -m nltk.downloader punkt
 python3 -m nltk.downloader averaged_perceptron_tagger
 
