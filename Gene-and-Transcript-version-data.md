@@ -4,7 +4,7 @@ We need as many transcript versions we can find to be able to resolve historical
 
 ### Obtaining premade data
 
-We put the latest pyhgvs transcripts on variantgrid, see annotation page for details.
+We put the latest pyhgvs transcripts on variantgrid, see the annotation page within VariantGrid for details.
 
 ### Background
 
