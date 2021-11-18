@@ -63,7 +63,7 @@ Variants from different VCFs are linked to a single database record. VCF sample 
 ## Genes
 
 * [[Genes and Transcripts]] - How to work across RefSeq/Ensembl, multiple genome builds etc
-* [[HGVS and historical transcript versions]]
+* [[Gene and Transcript version data]]
 
 ## Analysis
 
