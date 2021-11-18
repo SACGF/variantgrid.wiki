@@ -41,7 +41,24 @@ The gene symbol associated with a transcript can change over time. We need to be
 
 So - you will need to create a Gene Annotation Release for each VEP annotation version.
 
+To find the GTF used for your VEP release see [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) or [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
 
+## VEP 100
+
+These are the GTFs used in VEP v100
+
+```
+# RefSeq GRCh37
+python3 ~/localwork/third_party/hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json GCF_000001405.25_GRCh37.p13_genomic.105.20190906.gff.gz.json.gz --output pyhgvs_transcripts_refseq_grch37_v105.20190906.json.gz
+
+# RefSeq GRCh38
+python3 ~/localwork/third_party/hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json GCF_000001405.39_GRCh38.p13_genomic.109.20190607.gff.gz.json.gz --output pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz
+
+# Ensembl GRCh37 (VEP 100 uses latest GRCh37 release v87)
+python3 ~/localwork/third_party/hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json Homo_sapiens.GRCh37.87.gff3.gz.json.gz --output pyhgvs_transcripts_ensembl_grch37_v87.json.gz
+# Ensembl GRCh38 (VEP 100)
+python3 ~/localwork/third_party/hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json Homo_sapiens.GRCh38.100.gff3.gz.json.gz --output pyhgvs_transcripts_ensembl_grch38_v100.json.gz
+```
 
 ### See also
 
