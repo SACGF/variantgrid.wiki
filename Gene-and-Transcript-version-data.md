@@ -2,6 +2,10 @@
 
 We need as many transcript versions we can find to be able to resolve historical HGVS names that have old transcript versions.
 
+### Obtaining premade data
+
+We put the latest pyhgvs transcripts on variantgrid, see annotation page for details.
+
 ### Background
 
 Both Ensembl and RefSeq transcripts are versioned - this is the dot after the transcript ID, eg "NM_000124.2"
