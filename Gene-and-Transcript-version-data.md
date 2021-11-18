@@ -33,6 +33,16 @@ git clone https://github.com/SACGF/pyhgvs
 ./hgvs/generate_transcript_data/refseq_gene_annotation_grch38.sh
 ```
 
+The merged multi GTF/GFF files look like: "pyhgvs_transcripts_refseq_grch38.json.gz"
+
+### Gene Annotation Release
+
+The gene symbol associated with a transcript can change over time. We need to be able to freeze this so that eg an analysis that filters to a gene list will return the same results, even if later the gene/transcript link changes.
+
+So - you will need to create a Gene Annotation Release for each VEP annotation version.
+
+
+
 ### See also
 
 [SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
