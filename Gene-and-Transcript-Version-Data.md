@@ -47,7 +47,7 @@ RefSeq:
 
 * See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache" for latest version 
 
-** Step 2: Download the release data
+**Step 2: Download the release data**
 
 ```
 # Ensembl GRCh37 - v87
@@ -63,7 +63,7 @@ wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_gr
 wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz
 ```
 
-** Step 3: Run management command 
+**Step 3: Run management command **
 
 You need to do this AFTER the gene annotation install (ie the transcript versions should already be in the DB)
 
@@ -78,7 +78,7 @@ python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genom
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file=pyhgvs_transcripts_refseq_grch37_v105.20190906.json.gz --release=refseq_grch37_v105.20190906
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file=pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz --release=refseq_grch38_v109.20190607
 
-**Step 4: Django Admin **
+**Step 4: Django Admin:**
 
 In Django Admin, open "variant_annotation_version" then set "gene_annotation_release" to what was uploaded in the previous step.
 
