@@ -1,6 +1,6 @@
 ### Background
 
-We use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution - see [[Python HGVS library discussion]]
+See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution
 
 ### How to produce these data files
 
