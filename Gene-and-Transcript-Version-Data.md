@@ -7,6 +7,7 @@ We create this data and put it up on variantgrid.com for easier installation. To
 ### Gene Annotation - install
 
 
+
 ### Gene Annotation Release - install
 
 The gene symbol associated with a transcript can change over time. We need to be able to freeze this so that eg an analysis that filters to a gene list will return the same results, even if later the gene/transcript link changes.
@@ -29,3 +30,7 @@ So we need to create a *Gene Annotation Release* that contains the exact symbol/
 So - you will need to create a Gene Annotation Release for each VEP annotation version. You need to do this AFTER the normal annotations have been imported (eg the merged file that also contains the individual release)
 
 To find the GTF used for your VEP release see [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) or [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
+
+### See Also
+
+[[Transcript Versions and Python HGVS library discussion]]
