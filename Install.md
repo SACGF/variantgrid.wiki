@@ -74,7 +74,7 @@ Especially for production use, you'll need to adjust the [[settings]]
 ### Final Setup
 
 * [[Run VariantGrid]] - Start the services and connect
-* [[Setup Annotation]] - Download / install annotation data
+* [[Install Annotation]] - Download / install annotation data
 
 ### See also
 
