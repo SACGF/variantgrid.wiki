@@ -63,7 +63,7 @@ wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_gr
 wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz
 ```
 
-**Step 3: Run management command **
+**Step 3: Run management command**
 
 You need to do this AFTER the gene annotation install (ie the transcript versions should already be in the DB)
 
