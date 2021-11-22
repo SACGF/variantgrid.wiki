@@ -15,3 +15,15 @@ Genomic coordinates for transcript exons/CDS etc are made by aligning cDNA seque
 Ensembl transcripts always match the reference sequence, but some RefSeq transcript sequences differ from the reference genome, so the alignment can have gaps.
 
 We can adjust for these gaps if we have "cDNA_match" alignment information, but cannot currently handle partial alignments.
+
+## Python HGVS library comparison
+
+### BioCommons HGVS
+
+https://github.com/biocommons/hgvs/
+
+[Universal Transcript Archive](https://github.com/biocommons/uta/)
+
+### Counsyl PyHGVS
+
+https://github.com/counsyl/hgvs/
