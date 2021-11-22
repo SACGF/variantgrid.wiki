@@ -1,3 +1,7 @@
+### Background
+
+We use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution - see [[Python HGVS library discussion]]
+
 ### How to produce these data files
 
 Ensembl and RefSeq GFFs only contain the latest transcript versions - to be able to resolve historical HGVSs, we need copies of every transcript version we can find. We thus download all the GFFs, then keep the most recent copy of each transcript version, and store the URL it was produced with.
