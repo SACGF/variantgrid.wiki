@@ -77,6 +77,7 @@ python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genom
 # RefSeq
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file=pyhgvs_transcripts_refseq_grch37_v105.20190906.json.gz --release=refseq_grch37_v105.20190906
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file=pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz --release=refseq_grch38_v109.20190607
+```
 
 **Step 4: Django Admin:**
 
