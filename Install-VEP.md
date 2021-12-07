@@ -66,7 +66,7 @@ perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${P
 
 Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
 ```
-cp ${VARIANTGRID_DIR}/annotation/annotation_data/vep_install/Grantham.pm ${VEP_CACHE}/Plugins
+cp ${VARIANTGRID_DIR}/annotation/annotation_data/generate_annotation/Grantham.pm ${VEP_CACHE}/Plugins
 ```
 
 Get LoFtool scores
