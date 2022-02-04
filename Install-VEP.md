@@ -59,6 +59,7 @@ git checkout release/100 # Annotation inserter code requires v100
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
 export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
+mkdir -p ${PLUGINS_DIR}
 perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
 
