@@ -1,8 +1,6 @@
+You need to have completed [[Install]] first
+
 This describes how to install VariantGrid on a server using services, a way for Unix to run programs all the time (ie not by a user logged in on a shell)
-
-## Install ##
-
-* Follow the steps from [INSTALL section of the project Readme](https://bitbucket.org/sacgf/variantgrid) 
 
 ## Settings ##
 
