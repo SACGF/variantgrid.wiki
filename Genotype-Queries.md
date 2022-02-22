@@ -24,3 +24,9 @@ There are utility methods on ```CohortGenotypeCollection``` and other useful one
 sample.get_variant_qs()
 vcf.get_variant_qs()
 ```
+
+### Cohort Genotype Common Filters
+
+We split up VCF/Cohort genotype calls into common (>5% gnomAD frequency) - see [[Cohort Genotype Common Filters]]
+
+
