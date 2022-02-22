@@ -14,10 +14,16 @@ So, to perform a population filter on a VCF, you must join all of those variants
 
 We can get a 30% performance improvement in a typical analysis by splitting VCF variants into 2 partitions, a "common" one, ie >5% gnomAD frequency and everything else. We join to both partitions when we want all variants, or just the "uncommon" one when a population frequency of <= 5% is applied.
 
-### Classifying important common variants
+### Important common variants
 
 There are a small number of common variants for recessive disorders like Cystic Fibrosis, Sickle cell etc that we want to be aware of. We can flag these by classifying them as (Likely) Pathogenic, and the population node has an option to always allow through these variants.
 
 These are extremely rare, ie only a handful in >20k classifications on our systems
 
+### (Likely) Pathogenic Classified variants are uncommon
 
+We can handle these rare cases by shifting variants classified as pathogenic out of "common" into the "uncommon" partition.
+
+This is easily done as you perform the import, but is slightly difficult when you classify a variant afterwards. In that case, you have to move the genotype info for that variant from the "common" partition to the "uncommon" one for each VCF that contains it.
+
+We don't have to worry about moving a variant from "uncommon" back to common if the classification is withdrawn, as the population filters are still applied, and the overhead will be tiny.
