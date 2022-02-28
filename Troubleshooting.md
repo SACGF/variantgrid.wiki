@@ -1,3 +1,8 @@
+## General debugging ##
+
+Handy to see all of Django's output in the console, with
+`python3 manage.py runserver`
+
 ## VCF import hanging ##
 
 It should usually only take <2 hours for a VCF import and running the annotation pipeline on any new variants. You'll see a hanging import via:
