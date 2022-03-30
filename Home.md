@@ -1,3 +1,7 @@
+## Wiki
+
+The wiki is for technical documentation. See also [user guide](https://variantgrid.readthedocs.io/en/latest/)
+
 ## Table of Contents
 
 * [Scope](#scope)
