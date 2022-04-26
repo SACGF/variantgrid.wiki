@@ -60,6 +60,24 @@ python3 manage createsuperuser
 
 Especially for production use, you'll need to adjust the [[settings]]
 
+### MacOS Tips
+
+Best bet is to use homebrew to install many of the binary dependencies:
+```
+brew install numpy
+brew install samtools
+```
+
+Some tricks, for bgzip:
+```
+brew install libomp
+CPPFLAGS="-I/opt/homebrew/include" pip install bgzip
+```
+You'll also need this (or something like this with different versions in the appropriate environment.py file)
+```
+GDAL_LIBRARY_PATH="/opt/homebrew/Cellar/gdal/3.4.2_2/lib/libgdal.30.dylib"
+GEOS_LIBRARY_PATH="/opt/homebrew/Cellar/geos/3.10.2/lib/libgeos_c.dylib"
+```
 
 ### Required Components
 
