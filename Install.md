@@ -66,6 +66,7 @@ Best bet is to use homebrew to install many of the binary dependencies:
 ```
 brew install numpy
 brew install samtools
+# probably more brew install binaries that I did historically that should be mentioned here
 ```
 
 Some tricks, for bgzip:
