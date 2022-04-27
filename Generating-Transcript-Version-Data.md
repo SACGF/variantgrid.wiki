@@ -52,4 +52,4 @@ python3 ./hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyrefere
 
 [SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
 
-[PyReference](https://bitbucket.org/sacgf/pyreference/) - Python lib to convert GFF3/GTF to JSON for easier processing.
+[cdot](https://github.com/SACGF/cdot) - Generate JSON.gz from GTF files, and provide loaders for each HGVS library
