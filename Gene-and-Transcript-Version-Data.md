@@ -1,42 +1,40 @@
-### Intro
+### Background
 
-We create this data and put it up on variantgrid.com for easier installation. To generate the files used below from scratch see [[Generating Transcript Version Data]]
+See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution and have a spin-off project https://github.com/SACGF/cdot/ which collects transcripts in a JSON.gz format, and has loaders for both Python HGVS libraries
+
+### Obtaining annotation files
+
+[[Download Transcript Version Data]] - quicker install from pre-generated files
+[[Generating Transcript Version Data]] - generate from public data
 
 ### Gene Annotation - install
 
-Used to resolve HGVS to genomic coordinates - contains as many transcript versions as we can find.
+
+The gene/transcript and gene/symbol or symbol for HGNC changes over time. When we merge data from historical files, we always keep the latest one. See [cdot instructions for creating transcript JSON.gz files](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch)
+
+This will produce a lot of data, you need the final files for each build/annotation consortium combination, then load them into VariantGrid:
 
 ```
-# GRCh37
-wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_ensembl_grch37.json.gz
-wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_grch37.json.gz
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch37.json.gz --annotation-consortium=RefSeq --genome-build=GRCh37 --clear-obsolete
 
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file ${gene_annotation_dir}/pyhgvs_transcripts_ensembl_grch37.json.gz
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch38.json.gz --annotation-consortium=RefSeq --genome-build=GRCh38 --clear-obsolete
 
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file ${gene_annotation_dir}/pyhgvs_transcripts_refseq_grch37.json.gz
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch37.json.gz --annotation-consortium=Ensembl --genome-build=GRCh37 --clear-obsolete
+
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch38.json.gz --annotation-consortium=Ensembl --genome-build=GRCh38 --clear-obsolete
 ```
 
-```
-# GRCh38
-wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_ensembl_grch38.json.gz
-wget https://variantgrid.com/static/gene_annotation/pyhgvs_transcripts_refseq_grch38.json.gz
+# Gene Annotation Release
 
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file ${gene_annotation_dir}/pyhgvs_transcripts_ensembl_grch38.json.gz
+In the step above, we keep the latest versions after merging many GTFs, eg the final transcript/gene/symbol relationship will be from the most recent file containing the transcript.
 
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file ${gene_annotation_dir}/pyhgvs_transcripts_refseq_grch38.json.gz
-```
+For consistent analyses, we need to keep a snapshot of a certain state, eg the gene/symbol mappings for Ensembl release 100 (the release used by a GRCh38 Ensembl variant annotation) so a gene list filter always returns the same results.
 
-### Gene Annotation Release - install
+To do this, we create a **GeneAnnotationRelease** which is loaded from a single RefSeq/Ensembl GTF for each Variant Annotation Version. You need to do this AFTER the normal annotations have been imported (eg the merged file that also contains the individual release)
 
-The gene symbol associated with a transcript can change over time. We need to be able to freeze this so that eg an analysis that filters to a gene list will return the same results, even if later the gene/transcript link changes.
+### Gene Annotation Release - find version
 
-So we need to create a *Gene Annotation Release* that contains the exact symbol/gene/transcript versions used in a VEP annotation version.
-
-**Step 1: Find the number of your VEP release (eg 100, 103)**
-
-Go to the Annotation -> Version page.
-
-At the bottom, there is a grid, the 2nd column "VEP" will be eg 100, 103 etc and 3rd column "Annotation Consortium" will be Ensembl or RefSeq. You only need to do the following for each VEP annotation version you use (if you are using both 37/38 you will need to do 2 gene annotation releases)
+In VariantGrid, go to the annotation page, then version. In the grid at the bottom, the 2nd column "VEP" will be eg 100, 103 etc and 3rd column "Annotation Consortium" will be Ensembl or RefSeq. You only need to do the following for each VEP annotation version you use (if you are using both 37/38 you will need to do 2 gene annotation releases)
 
 ENSEMBL:
 
@@ -45,7 +43,25 @@ ENSEMBL:
 
 RefSeq:
 
-* See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache" for latest version 
+* See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache" for latest version, or  [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
+
+### Gene Annotation Release - install
+
+```
+# RefSeq GRCh37
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file cdot-0.2.5.refseq.grch37.release_105.20190906.json.gz
+
+# RefSeq GRCh38
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file cdot-0.2.5.refseq.grch38.109.20190607.json.gz
+
+# Ensembl GRCh37 - 37 has been staying on release 87
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file cdot-0.2.5.ensembl.grch37.release_87.json.gz
+
+# Ensembl GRCh38 - 38 updates with each Ensembl Release
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file 
+cdot-0.2.5.ensembl.grch38.release_100.json.gz
+```
+
 
 **Step 2: Download the release data**
 
