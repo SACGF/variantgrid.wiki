@@ -58,3 +58,7 @@ Critically, we needed Ensembl transcripts, so had to go with PyHGVS.
 We fixed a number of bugs, added features and have generated as many transcripts as we can
 
 We intend to push our fixes and generated transcripts back out to the community (both Python libraries above)
+
+### cdot
+
+Later, we decided to create a way to distribute transcripts as gzipped JSON, and made loader programs for both libraries - see the https://github.com/SACGF/cdot/ project
