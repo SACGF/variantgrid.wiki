@@ -65,7 +65,3 @@ cdot-0.2.5.ensembl.grch38.release_100.json.gz
 **Django Admin**
 
 In Django Admin, open "variant_annotation_version" then set "gene_annotation_release" to what was uploaded in the previous step, then save.
-
-### See Also
-
-[[Transcript Versions and Python HGVS library discussion]]
