@@ -18,9 +18,9 @@ python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ense
 python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch38.json.gz --annotation-consortium=Ensembl --genome-build=GRCh38 --clear-obsolete
 ```
 
-### Gene Annotation Release - creating data
+### Gene Annotation Release
 
-In the step above, we keep the latest versions after merging many GTFs.
+In the step above, we keep the latest versions after merging many GTFs, eg the final transcript/gene/symbol relationship will be from the most recent file containing the transcript.
 
 For consistent analyses, we need to keep a snapshot of a certain state, eg the gene/symbol mappings for Ensembl release 100 (the release used by GRCh38 Ensembl variant annotation) so a gene list filter always returns the same results.
 
@@ -30,23 +30,40 @@ To find the GTF used for your VEP release see [VEP Cache](https://m.ensembl.org/
 
 To get the single GTF into the right format, you need to run "cdot_json.py merge_historical" on a single file.
 
-## VEP 100
+## VEP 100 data files
 
-These are the GTFs used in VEP v100
+These are the GTFs used in VEP v100. This expects the default files from cdot have already been generated (eg ```all_transcripts.sh```)
 
 ```
 # RefSeq GRCh37
-python3 ./hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json GCF_000001405.25_GRCh37.p13_genomic.105.20190906.gff.gz.json.gz --output pyhgvs_transcripts_refseq_grch37_v105.20190906.json.gz
+${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh37 --output cdot-0.2.5.refseq.grch37.release_105.20190906.json.gz GCF_000001405.25_GRCh37.p13_genomic.105.20190906.gff.json.gz
 
 # RefSeq GRCh38
-python3 ./hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json GCF_000001405.39_GRCh38.p13_genomic.109.20190607.gff.gz.json.gz --output pyhgvs_transcripts_refseq_grch38_v109.20190607.json.gz
+${CDOT_DIR}/cdot/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh38 --output cdot-0.2.5.refseq.grch38.109.20190607.json.gz GCF_000001405.39_GRCh38.p13_genomic.109.20190607.gff.json.gz
 
-# Ensembl GRCh37 (VEP 100 uses latest GRCh37 release v87)
-python3 ./hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json Homo_sapiens.GRCh37.87.gff3.gz.json.gz --output pyhgvs_transcripts_ensembl_grch37_v87.json.gz
-# Ensembl GRCh38 (VEP 100)
-python3 ./hgvs/generate_transcript_data/pyreference_to_pyhgvs_json.py --pyreference-json Homo_sapiens.GRCh38.100.gff3.gz.json.gz --output pyhgvs_transcripts_ensembl_grch38_v100.json.gz
+# Ensembl GRCh37 - 37 has been staying on release 87
+${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh37 --output cdot-0.2.5.ensembl.grch37.release_87.json.gz Homo_sapiens.GRCh37.87.gff3.json.gz
+
+# Ensembl GRCh38 - 38 updates with each Ensembl Release
+${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh38 --output cdot-0.2.5.ensembl.grch38.release_100.json.gz Homo_sapiens.GRCh38.100.gff3.json.gz
 ```
 
+## Inserting Gene Annotation Releases
+
+```
+# RefSeq GRCh37
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file cdot-0.2.5.refseq.grch37.release_105.20190906.json.gz
+
+# RefSeq GRCh38
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file cdot-0.2.5.refseq.grch38.109.20190607.json.gz
+
+# Ensembl GRCh37 - 37 has been staying on release 87
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file cdot-0.2.5.ensembl.grch37.release_87.json.gz
+
+# Ensembl GRCh38 - 38 updates with each Ensembl Release
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file 
+cdot-0.2.5.ensembl.grch38.release_100.json.gz
+```
 
 ### See also
 
