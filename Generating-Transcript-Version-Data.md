@@ -1,31 +1,34 @@
 ### Background
 
-See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution
+See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution and have a spin-off project https://github.com/SACGF/cdot/ which collects transcripts in a JSON.gz format, and has loaders for both Python HGVS libraries
 
-### How to produce these data files
+### How to produce transcript files
 
-Ensembl and RefSeq GFFs only contain the latest transcript versions - to be able to resolve historical HGVSs, we need copies of every transcript version we can find. We thus download all the GFFs, then keep the most recent copy of each transcript version, and store the URL it was produced with.
+The gene/transcript and gene/symbol or symbol for HGNC changes over time. When we merge data from historical files, we always keep the latest one. See [cdot instructions for creating transcript JSON.gz files](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch)
 
-PyHGVS contains a script that will download all known GFF files, then create PyHGVS data for all of the latest transcript versions.
+This will produce a lot of data, you need the final files for each build/annotation consortium combination, then load them into VariantGrid:
 
 ```
-python3 -m pip install pyreference
-git clone https://github.com/SACGF/pyhgvs
-./hgvs/generate_transcript_data/ensembl_gene_annotation_grch37.sh
-./hgvs/generate_transcript_data/ensembl_gene_annotation_grch38.sh
-./hgvs/generate_transcript_data/refseq_gene_annotation_grch37.sh
-./hgvs/generate_transcript_data/refseq_gene_annotation_grch38.sh
-```
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch37.json.gz --annotation-consortium=RefSeq --genome-build=GRCh37 --clear-obsolete
 
-The merged multi GTF/GFF files look like: "pyhgvs_transcripts_refseq_grch38.json.gz"
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch38.json.gz --annotation-consortium=RefSeq --genome-build=GRCh38 --clear-obsolete
+
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch37.json.gz --annotation-consortium=Ensembl --genome-build=GRCh37 --clear-obsolete
+
+python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch38.json.gz --annotation-consortium=Ensembl --genome-build=GRCh38 --clear-obsolete
+```
 
 ### Gene Annotation Release - creating data
 
-The gene symbol associated with a transcript can change over time. We need to be able to freeze this so that eg an analysis that filters to a gene list will return the same results, even if later the gene/transcript link changes.
+In the step above, we keep the latest versions after merging many GTFs.
 
-So - you will need to create a Gene Annotation Release for each VEP annotation version. You need to do this AFTER the normal annotations have been imported (eg the merged file that also contains the individual release)
+For consistent analyses, we need to keep a snapshot of a certain state, eg the gene/symbol mappings for Ensembl release 100 (the release used by GRCh38 Ensembl variant annotation) so a gene list filter always returns the same results.
+
+To do this, we create a **GeneAnnotationRelease** which is loaded from a single RefSeq/Ensembl GTF for each Variant Annotation Version. You need to do this AFTER the normal annotations have been imported (eg the merged file that also contains the individual release)
 
 To find the GTF used for your VEP release see [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) or [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
+
+To get the single GTF into the right format, you need to run "cdot_json.py merge_historical" on a single file.
 
 ## VEP 100
 
