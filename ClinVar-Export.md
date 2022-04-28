@@ -45,7 +45,7 @@ This is a snapshot of a ClinVarSubmission, specifically focused around the ClinV
 A combination of ClinVarExportSubmissions (though only from ClinVarExport's that share the same ClinVarKey, e.g. you can't submit to multiple keys in the one batch). The batch generates the one large blob of JSON that will be sent to ClinVar.
 status - The status of the export batch. Typically, Ready to Send, Polling, Submitted, Error.
 
-### Functions
+## Functions
 
 * Command Line:
 There's a command line function `clinvar_export --prepare` which will create new ClinVarExport records and update old ones for all labs that are configured with a ClinVarKey.
