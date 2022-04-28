@@ -12,6 +12,7 @@ The wiki is for technical documentation. See also [user guide](https://variantgr
 * [Genes](#genes)
 * [Analysis](#analysis)
 * [Classification](#classification)
+* [ClinVar Export]
 * [Sequencing Data](#sequencing-data)
 * [Authentication](#authentication)
 * [Database](#database)
