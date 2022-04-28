@@ -84,15 +84,15 @@ These filters work entirely in SQL (abstracted via [Django Q objects](https://do
 
 See https://shariant.readthedocs.io
 
-## ClinVar-Export
-
-* [[ClinVar Export]]
-
 * [[Classification Import]]
 
 Future work:
 
 * [Issue #75: Somatic classification](https://github.com/SACGF/variantgrid/issues/75)
+
+## ClinVar-Export
+
+* [[ClinVar Export]]
 
 ## Sequencing Data
 
