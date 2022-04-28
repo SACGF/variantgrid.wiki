@@ -10,8 +10,8 @@ Settings per VariantGrid environment.
 
 ## ClinVar Key
 One or more labs can be assigned a ClinVar Key - this will represent an org within ClinVar.
-# api_key - required, the API key we'll submit records using.
-# org_id - not actually used but nice to have, the org-id in ClinVar of the submitting lab.
+* api_key - required, the API key we'll submit records using.
+* org_id - not actually used but nice to have, the org-id in ClinVar of the submitting lab.
 
 ## ClinVar Allele
 Glue to tie an allele and a ClinVar key together, can effectively be ignored.
@@ -47,11 +47,11 @@ status - The status of the export batch. Typically, Ready to Send, Polling, Subm
 
 ### Functions
 
-Command Line
+* Command Line:
 There's a command line function `clinvar_export --prepare` which will create new ClinVarExport records and update old ones for all labs that are configured with a ClinVarKey.
 
-Admin page - Allele
+* Admin page - Allele:
 The same as above but only applies to one allele at a time.
 
-Admin page - ClinVarExport
+* Admin page - ClinVarExport:
 update(), leaving the same classification candidate in place, update the status (based on a change to any flags, or admin level data that's changed, e.g. default affected status)
