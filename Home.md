@@ -12,7 +12,7 @@ The wiki is for technical documentation. See also [user guide](https://variantgr
 * [Genes](#genes)
 * [Analysis](#analysis)
 * [Classification](#classification)
-* [ClinVar Export]
+* [ClinVar Export](#clinvar-export)
 * [Sequencing Data](#sequencing-data)
 * [Authentication](#authentication)
 * [Database](#database)
@@ -83,6 +83,10 @@ These filters work entirely in SQL (abstracted via [Django Q objects](https://do
 ## Classification
 
 See https://shariant.readthedocs.io
+
+## ClinVar-Export
+
+* [[ClinVar Export]]
 
 * [[Classification Import]]
 
