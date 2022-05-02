@@ -85,16 +85,17 @@ GEOS_LIBRARY_PATH="/opt/homebrew/Cellar/geos/3.10.2/lib/libgeos_c.dylib"
 * [[Install VEP]] - variant annotation
 * [[Install VT]] - need a patched version
 
+### Final Setup
+
+* [[Install from database dump]] - Optionally download a 1.2G database dump and restore to save setup time
+* [[Install system services]] - On a server
+* [[Run VariantGrid]] - Start the services and connect
+* [[Install Annotation]] - Download / install annotation data
+
 ### Optional Components
 
 * [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
-
-### Final Setup
-
-* [[Install system services]] - On a server
-* [[Run VariantGrid]] - Start the services and connect
-* [[Install Annotation]] - Download / install annotation data
 
 ### See also
 
