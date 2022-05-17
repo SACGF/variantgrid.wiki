@@ -45,7 +45,7 @@ RefSeq:
 
 * See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache" for latest version, or  [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
 
-### Gene Annotation Release - install
+### Gene Annotation Release - install for VEP 100
 
 ```
 # RefSeq GRCh37
@@ -60,6 +60,15 @@ python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genom
 # Ensembl GRCh38 - 38 updates with each Ensembl Release
 python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file 
 cdot-0.2.5.ensembl.grch38.release_100.json.gz
+```
+
+### VEP 106
+
+```
+# Can just re-use GRCh37 above
+
+# Ensembl GRCh38 - 38 updates with each Ensembl Release
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file /data/annotation/variantgrid_setup_data/gene_annotation/ensembl/GRCh38/cdot-0.2.5.ensembl.grch38.release_106.json.gz --release=ensembl_grch38_106
 ```
 
 **Django Admin**
