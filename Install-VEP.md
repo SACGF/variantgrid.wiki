@@ -77,6 +77,14 @@ cd ${PLUGINS_DIR}
 wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/release/100/LoFtool_scores.txt
 ```
 
+Install [LOFTEE](https://github.com/konradjk/loftee)
+
+```
+cd /tmp
+git clone https://github.com/konradjk/loftee
+cp -r loftee/* ${PLUGINS_DIR}
+```
+
 ### Downloading Annotation Data
 
 If you have access to the servers, copy from:
