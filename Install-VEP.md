@@ -55,7 +55,7 @@ We use Ensembl at the moment (SA Path will use RefSeq) in research.
 cd /data/annotation/VEP
 git clone https://github.com/Ensembl/ensembl-vep.git
 cd ensembl-vep
-git checkout release/100 # Annotation inserter code requires v100
+git checkout release/106
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
 export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
