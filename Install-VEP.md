@@ -70,13 +70,6 @@ Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-
 cp ${VARIANTGRID_DIR}/annotation/annotation_data/generate_annotation/Grantham.pm ${PLUGINS_DIR}
 ```
 
-Get LoFtool scores
-
-```
-cd ${PLUGINS_DIR}
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/release/100/LoFtool_scores.txt
-```
-
 ### Downloading Annotation Data
 
 If you have access to the servers, copy from:
