@@ -64,14 +64,14 @@ ps -p1 | grep systemd && echo systemd || echo upstart
 
 ### SystemD (Ubuntu >=15) ###
 
-You need to edit the services, edit each service file in config/systemd/*.service so that
+We've included service files for /opt and /mnt - to install them
+
+
 ```
-WorkingDirectory=/mnt/variantgrid # Needs to match ${VG_INSTALL_DIR}
-```
-then to install them
-```
-cp config/systemd/*.service /lib/systemd/system
-for i in config/systemd/*.service;
+cd config/systemd
+# Now either go into 'mnt' or 'opt'
+cp *.service /lib/systemd/system
+for i in *.service;
     do systemctl enable $(basename ${i});
 done;
 
@@ -85,6 +85,12 @@ sudo systemctl daemon-reload
 ./scripts/restart_services.sh
 ```
 for the changes to be picked up
+
+If you installed VG somewhere else you'll need to edit the service files in config/systemd/*.service and change so that
+
+```
+WorkingDirectory=/mnt/variantgrid # Needs to match ${VG_INSTALL_DIR}
+```
 
 ## Mail Server ##
 
