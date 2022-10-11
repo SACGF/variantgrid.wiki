@@ -10,13 +10,13 @@ In our opinion the market for bioinformatics software has split into small open 
 
 Open source tools are free and flexible, but due to how science is funded, are usually smaller in scope and sometimes abandoned once a paper is published or key personnel leave a lab.
 
-Commercial solutions have money to hire lots of software developers, so are usually much larger in scope, high quality, and easy to use. But as proprietary software, any knowledge and techniques developed are not shared with the community, users are unable to extend them, and cash poor researchers are often not able to afford them.
+Commercial solutions are usually much larger in scope, high quality, and easy to use. But as proprietary software, any knowledge and techniques developed are not shared with the community, users are unable to extend them, and cash poor researchers are often not able to afford them.
 
 ## Vendor lock in
 
-As labs place many years worth of data into a variant database, moving off that system becomes more and more difficult. Commercial vendors have an incentive to lock their customers in, and so may not always provide an easy way to export the lab's curation effort out of the system so they can move. 
+As labs place many years worth of data into a variant database, moving off that system becomes more and more difficult. Commercial vendors may not always provide an easy way to export the lab's curation effort out of the system so they can move. 
 
-They may be protective of their technology, and so don't allow a lab access to the code, or even be able to run queries on their own database. This limits the amount of data mining a lab is able to do, and the kinds of research questions possible to be asked.
+Many commerical products don't allow, or can't facilitate, users running queries on their own database. This limits the amount of data mining a lab is able to do, and the kinds of research questions that can be asked.
 
 ## VariantGrid
 
