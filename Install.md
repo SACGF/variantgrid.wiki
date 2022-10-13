@@ -36,7 +36,7 @@ git clone https://github.com/SACGF/variantgrid variantgrid
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
 # Create DB
-sudo su postgres -c "psql < scripts/dbscripts/pgsql_database_create.sql"
+sudo su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
 # Copy secret settings file
 sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
