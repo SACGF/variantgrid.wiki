@@ -55,7 +55,7 @@ cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hos
 
 # Only do these steps if you're building your own DB from scratch (otherwise download/restore dump see below)
 python3 manage.py migrate
-python3 manage createsuperuser
+python3 manage.py createsuperuser
 
 ```
 
