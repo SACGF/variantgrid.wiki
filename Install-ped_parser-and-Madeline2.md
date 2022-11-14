@@ -11,7 +11,7 @@ git clone https://github.com/piratical/Madeline_2.0_PDE.git
 cd Madeline_2.0_PDE/
 cmake . # dot is important
 make
-make install # Optional step, otherwise need absolute path in settings
+sudo make install # Optional step, otherwise need absolute path in settings
 ```
 
 Then change settings:
