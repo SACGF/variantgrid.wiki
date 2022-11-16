@@ -38,8 +38,8 @@ In VariantGrid, go to the annotation page, then version. In the grid at the bott
 
 ENSEMBL:
 
-* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 release 104](http://ftp.ensembl.org/pub/grch37/release-104/gff3/homo_sapiens/)
-* GRCh38, the release equals the VEP version [GRCh38 release 104](http://ftp.ensembl.org/pub/release-104/gff3/homo_sapiens/)
+* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 release 108](http://ftp.ensembl.org/pub/grch37/release-108/gff3/homo_sapiens/)
+* GRCh38, the release equals the VEP version [GRCh38 release 108](http://ftp.ensembl.org/pub/release-108/gff3/homo_sapiens/)
 
 RefSeq:
 
