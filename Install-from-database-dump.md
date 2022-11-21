@@ -1,10 +1,12 @@
-A database dump with migrations, annotations and ClinVar is available so you don't have to install from scratch
+VG master, 2022-11-21 GRCh37/GRCh38 VEP version 108
 
-(I will upload a new one with VEP 106 soon)
+[Download dump](https://variantgrid.com/download/vg-dump-2022-11-21.sql.gz)
+
+Data has been installed, migrations run and annotation performed (on ClinVar variants), which reduces the amount of work needed to install
 
 ```
-wget http://test.variantgrid.com/static/download/vg_clinvar_annotated_vep_100_db.sql.gz
-zcat vg_clinvar_annotated_vep_100_db.sql.gz | psql -d snpdb
+wget https://variantgrid.com/download/vg-dump-2022-11-21.sql.gz
+zcat vg-dump-2022-11-21.sql.gz | psql -d snpdb
 ```
 
 
