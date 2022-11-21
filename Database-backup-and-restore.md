@@ -9,7 +9,7 @@ To backup, or move between versions:
 ```
 sudo su postgres
 # Use the appropriate pg_dump for your database if you are upgrading versions
-pg_dump snpdb | gzip > /mnt/database_dumps/181023_vg_dot_com_dump.gz
+pg_dump snpdb | gzip > /mnt/database_dumps/vg-dump-$(date --iso).sql.gz
 ```
 
 #Restore
