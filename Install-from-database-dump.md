@@ -6,7 +6,7 @@ Data has been installed, migrations run and annotation performed (on ClinVar var
 
 ```
 wget https://variantgrid.com/download/vg-dump-2022-11-21.sql.gz
-zcat vg-dump-2022-11-21.sql.gz | psql -d snpdb
+zcat vg-dump-2022-12-09.sql.gz | psql -d snpdb
 ```
 
 
