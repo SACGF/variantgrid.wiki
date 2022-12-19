@@ -9,20 +9,14 @@ See [[Transcript Versions and Python HGVS library discussion]] - we use a [modif
 
 ### Gene Annotation - install
 
-
 The gene/transcript and gene/symbol or symbol for HGNC changes over time. When we merge data from historical files, we always keep the latest one. See [cdot instructions for creating transcript JSON.gz files](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch)
 
-This will produce a lot of data, you need the final files for each build/annotation consortium combination, then load them into VariantGrid:
+Run the following to download the latest cdot data and insert into the database:
 
 ```
-python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch37.json.gz --annotation-consortium=RefSeq --genome-build=GRCh37 --clear-obsolete
-
-python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.refseq.grch38.json.gz --annotation-consortium=RefSeq --genome-build=GRCh38 --clear-obsolete
-
-python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch37.json.gz --annotation-consortium=Ensembl --genome-build=GRCh37 --clear-obsolete
-
-python3 manage.py import_gene_annotation --json-file ${DATA_DIR}/cdot-0.2.5.ensembl.grch38.json.gz --annotation-consortium=Ensembl --genome-build=GRCh38 --clear-obsolete
+./annotation/annotation_data/cdot_update.sh 
 ```
+
 
 # Gene Annotation Release
 
