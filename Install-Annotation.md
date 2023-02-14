@@ -21,6 +21,8 @@ ${VARIANTGRID_DIR}/annotation/annotation_data/vep_download_37_and_38.sh
 
 See also [[VEP annotation data manual download]]
 
+You can verify this with ```python3 manage.py vep_data_check```
+
 ### Genes / Transcripts
 
 Run the following to get the latest version of cdot transcripts
