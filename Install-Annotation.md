@@ -21,6 +21,14 @@ ${VARIANTGRID_DIR}/annotation/annotation_data/vep_download_37_and_38.sh
 
 See also [[VEP annotation data manual download]]
 
+### Genes / Transcripts
+
+Run the following to get the latest version of cdot transcripts
+
+```
+${VARIANTGRID_DIR}/annotation/annotation_data/cdot_update.sh
+```
+
 ### Annotation install steps
 
 View the "annotation" page, this will be "/annotation" from the server path, eg for a local connection https://localhost:8000/annotation
