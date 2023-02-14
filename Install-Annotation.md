@@ -3,28 +3,23 @@
 * [[Install]]
 * [[Run VariantGrid]]
 
-### Download VEP data
+### Download VEP cache
 
-You need ~200Gb per genome build (ie 400Gb for both 37/38)
+Download your choice of [refseq or ensembl vep cache](https://asia.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache) 
+
+Extract to /data/annotation/VEP/vep_cache (should make a Homo_Sapiens dir)
+
+### Download VEP annotation data
+
+This is the extra data for the plugins
+
+The script below downloads data from the internet if it is public, or variantgrid.com if it is not
 
 ```
-mkdir -p /data/annotation
-# If on server - sudo chown variantgrid /data/annotation
-cd /data/annotation
+${VARIANTGRID_DIR}/annotation/annotation_data/vep_download_37_and_38.sh
 ```
 
-
-### Manually download data
-
-These require registration
-
-[COSMIC (somatic mutations)](https://cancer.sanger.ac.uk/cosmic/download)
-
-This is behind a registration link so cannot be automated - VCFs for your build (and put in the ```${annotation}/annotation_data/<genome_build>``` directory)
-
-[Mastermind](https://www.genomenon.com/cvr/ ) 
-
-[SpliceAI](https://basespace.illumina.com/s/otSPW8hnhaZR)
+See also [[VEP annotation data manual download]]
 
 ### Annotation install steps
 
