@@ -1,19 +1,20 @@
 ## Process
 
+* Email affected users (2 days in advance)
+* Add a site message with countdown
 * Inform users of fixes and new features via changelog.html
-* Give at least 1 days notice, (preferably 2)
 * Server should be upgraded out of hours (and check that nobody is using system during upgrade)
 * Post upgrade - use site messages to inform users of any information they need to know
 
 ## Site messages for User Notification
 
-Before upgrading a live site, it's best to warn the users. You can do this via:
+Before upgrading a live site, it's best to warn the users. You can do this via admin (prob easiest to set date) or command line:
 
 ```
 python3 manage.py site_messages --shutdown=1440  # 24 hours notice
 ```
 
-This will add a message "The system will soon be shut down soon (4 minutes and 59 seconds from now)" to the top of logged in screens.
+This will add a message like "The system will soon be shut down soon (4 minutes and 59 seconds from now)" to the top of logged in screens.
 
 After the upgrade, you can then run:
 
