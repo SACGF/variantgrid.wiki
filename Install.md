@@ -85,6 +85,7 @@ GEOS_LIBRARY_PATH="/opt/homebrew/Cellar/geos/3.10.2/lib/libgeos_c.dylib"
 
 * [[Install VEP]] - variant annotation
 * [[Install VT]] - need a patched version
+* [[Install NCBI liftover]]
 
 ### Final Setup
 
