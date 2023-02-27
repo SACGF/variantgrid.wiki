@@ -14,8 +14,6 @@ Sometimes a variant can't be given an identifier, or coordinates are not availab
 
 ## NCBI Remap
 
-Requires ```settings.LIFTOVER_NCBI_REMAP_ENABLED = True```
-
 See [[Install NCBI liftover]]
 
 ## Liftover process
