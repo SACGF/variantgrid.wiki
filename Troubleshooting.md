@@ -169,7 +169,7 @@ OK
 2) "900 1 300 10 60 10000"
 ```
 
-### Celery
+## Celery
 
 ```Value: 'int' object has no attribute 'signature'.```
 
@@ -183,6 +183,20 @@ This is caused by not registering the Celery Task class, you need to do eg:
 
 ```
 ClassificationImportLinkVariantsTask = app.register_task(ClassificationImportLinkVariantsTask())
+```
+
+### Clearing Celery Queues
+
+You need to stop the workers first or you can't purge properly
+
+To clear just 1 queue:
+
+```celery -A variantgrid amqp queue.purge seqauto_single_worker```
+
+To clear all the queues:
+
+```
+celery --app variantgrid purge
 ```
 
 
