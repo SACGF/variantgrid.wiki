@@ -27,6 +27,12 @@ from variantgrid.settings.components.seqauto_settings import *
 
 Further lines can be used to add or alter any settings you need.
 
+### Developer settings
+
+Only use settings "env" dir for server deployments
+
+For developer settings - you can keep these out of source control by putting them in ```variantgrid/settings/env_developers``` rather than ```env``` (this is hidden via Git ignore)
+
 ## Secret settings
 
 It is strongly encouraged to keep secret settings (user/passwords etc) out of source control, and load them via environment variable or in 
