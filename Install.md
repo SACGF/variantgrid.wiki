@@ -51,7 +51,8 @@ python3 -m nltk.downloader averaged_perceptron_tagger
 
 cd variantgrid
 # Create settings file for this machine (lowercase hostname with dashes removed)
-cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
+mkdir -p variantgrid/settings/env_developers
+cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env_developers/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 
 # Only do these steps if you're building your own DB from scratch (otherwise download/restore dump see below)
 python3 manage.py migrate
