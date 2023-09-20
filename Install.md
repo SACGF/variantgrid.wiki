@@ -48,13 +48,29 @@ As the user who will run variantgrid:
 # As Variantgrid user
 python3 -m nltk.downloader punkt
 python3 -m nltk.downloader averaged_perceptron_tagger
+```
 
+If you are deploying to a server, create settings in "env" directory:
+
+```
+cd variantgrid
+# Create settings file for this machine (lowercase hostname with dashes removed)
+cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
+```
+
+For developers, keep your config out of source control by putting it in "env_developers"
+
+```
 cd variantgrid
 # Create settings file for this machine (lowercase hostname with dashes removed)
 mkdir -p variantgrid/settings/env_developers
 cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env_developers/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
+```
 
-# Only do these steps if you're building your own DB from scratch (otherwise download/restore dump see below)
+Only do these steps if you're building your own DB from scratch (otherwise download/restore dump see below)
+
+
+```
 python3 manage.py migrate
 python3 manage.py createsuperuser
 
