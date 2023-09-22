@@ -1,12 +1,17 @@
-VG master, 2022-11-21 GRCh37/GRCh38 VEP version 108
+VG GRCh37/GRCh38 VEP version 108 (RefSeq)
 
-[Download dump](https://variantgrid.com/download/vg-dump-2022-12-09.sql.gz)
+[Download dump](https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz)
 
 Data has been installed, migrations run and annotation performed (on ClinVar variants), which reduces the amount of work needed to install
 
 ```
-wget https://variantgrid.com/download/vg-dump-2022-11-21.sql.gz
-zcat vg-dump-2022-12-09.sql.gz | psql -d snpdb
+wget https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz
+zcat vg-dump-2023-09-22.sql.gz | psql -d snpdb
 ```
 
+### Annotation Versions
 
+Annotations used correspond to:
+
+https://ftp.ensembl.org/pub/release-108/variation/indexed_vep_cache/homo_sapiens_refseq_vep_108_GRCh37.tar.gz
+https://ftp.ensembl.org/pub/release-108/variation/indexed_vep_cache/homo_sapiens_refseq_vep_108_GRCh38.tar.gz
