@@ -1,5 +1,11 @@
 # Installing VEP
 
+### NOTE:
+
+VEP is regularly upgraded, and the versions used below are just an example.
+
+If you used a DB dump - see [[Install-from-database-dump]] - make sure you use the VEP version of the dump, otherwise you will have to re-annotate all of the variants.
+
 ### Requirements
 
 ```bash
