@@ -67,13 +67,12 @@ mkdir -p variantgrid/settings/env_developers
 cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env_developers/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 ```
 
-Only do these steps if you're building your own DB from scratch (otherwise download/restore dump see below)
+At this point, you should ideally restore a DB from a dump (see below) then run:
 
 
 ```
-python3 manage.py migrate
 python3 manage.py createsuperuser
-
+./scripts/upgrade.sh # Then run "auto", then afterwards any manual jobs
 ```
 
 Especially for production use, you'll need to adjust the [[settings]]
