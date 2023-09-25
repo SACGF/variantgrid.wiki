@@ -7,6 +7,7 @@ Data has been installed, migrations run and annotation performed (on ClinVar var
 You need to have created a database - see [Install](https://github.com/SACGF/variantgrid/wiki/Install#code) step "Create DB"  ie ```psql < scripts/dbscripts/pgsql_database_create.sql```
 
 ```
+# You need to run this as postgres user to have permissions
 wget https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz
 zcat vg-dump-2023-09-22.sql.gz | psql -d snpdb
 ```
