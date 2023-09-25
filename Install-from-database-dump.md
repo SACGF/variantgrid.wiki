@@ -4,6 +4,8 @@ VG GRCh37/GRCh38 VEP version 108 (RefSeq)
 
 Data has been installed, migrations run and annotation performed (on ClinVar variants), which reduces the amount of work needed to install
 
+You need to have created a database - see [Install](https://github.com/SACGF/variantgrid/wiki/Install#code) step "Create DB"  ie ```psql < scripts/dbscripts/pgsql_database_create.sql```
+
 ```
 wget https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz
 zcat vg-dump-2023-09-22.sql.gz | psql -d snpdb
