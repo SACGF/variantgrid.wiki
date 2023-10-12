@@ -62,9 +62,39 @@ There are two types of services on Linux, Upstart and SystemD.
 ps -p1 | grep systemd && echo systemd || echo upstart
 ```
 
+### Service /etc/variantgrid .env files 
+
+Gunicorn and Celery rely on .env files to set various things. Copy the defaults into ```/etc/variantgrid```:
+
+```
+cd ${VARIANTGRID_DIR} # Wherever this is
+sudo cp -r config/celery/ config/gunicorn /etc/variantgrid/
+```
+
+If you want to install and use a virtual environment, this is where you change the paths of celery/gunicorn so that they run the version you want. Eg I setup the virtualenv in the VG "env" directory and hardcoded the paths to that:
+
+```
+# grep GUNICORN_BIN gunicorn/gunicorn.env
+GUNICORN_BIN="/opt/variantgrid/env/bin/gunicorn"
+
+# grep CELERY_BIN celery/*.env
+celery/celeryd_analysis_workers.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_annotation_workers.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_beat.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_beat_opt.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_db_workers.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_scheduling_single_worker.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_variant_id_single_worker.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+celery/celeryd_web_workers.env:CELERY_BIN="/opt/variantgrid/env/bin/celery"
+```
+
 ### SystemD (Ubuntu >=15) ###
 
+
+
+
 We've included service files for /opt and /mnt - to install them
+
 
 
 ```
