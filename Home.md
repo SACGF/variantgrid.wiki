@@ -21,6 +21,7 @@ The wiki is for technical documentation. See also [user guide](https://variantgr
 * [Configuration](#configuration)
 * [Maintenance](#maintenance)
 * [[Coding Style]]
+* [[Testing]]
 
 ## Scope
 
