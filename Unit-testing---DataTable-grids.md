@@ -1,10 +1,10 @@
-Call the file "test_urls.py", have the test class inherit from ```URLTestCase```
-
 Go through the "urls.py" and look for ```DatabaseTableView```, copy/paste the URL names.
 
 ```_test_datatable_urls``` - Hits the URLS and ```?dataTableDefinition=1```
 
 ```_test_datatables_grid_list_urls``` - If you grid uses permissions, you can add some objects with a user permission, then verify the object appears on the grid for the user, and doesn't appear on the grid for a different user
+
+Call the file "test_urls.py", have the test class inherit from ```URLTestCase```
 
 ```
 class Test(URLTestCase):
