@@ -12,7 +12,7 @@ you can generate the mapping files (converting to contig accession) via running 
 from snpdb.models import GenomeBuild
 
 def write_chrom_mapping_file(genome_build):
-   with open(f"chrom_mapping_{genome_build}.map", "w"):
+   with open(f"chrom_mapping_{genome_build}.map", "w") as f:
        for contig in genome_build.contigs.filter(role='AM'):
            f.write("\t".join([contig.name, contig.refseq_accession]) + "\n")
 
