@@ -22,7 +22,7 @@ For instance you need to normalize variants and insert previously unknown varian
 
 5 sub-steps running in a pipeline:
 
-* vcf_filter_unknown_contigs - only keeps known contigs, tracks what's discarded
+* vcf_clean_and_filter - handle [Contigs](https://github.com/SACGF/variantgrid/wiki/VCF-chromosome---contig-names), clean file, tracks what's discarded
 * [vt decompose](https://genome.sph.umich.edu/wiki/Vt#Decompose) - converts rows with multiple alts into multiple rows of ref/alt
 * [vt normalize](https://genome.sph.umich.edu/wiki/Vt#Normalization) - Ensure variant has a standard representation so variants from multiple files "match up"
 * [vt uniq](https://genome.sph.umich.edu/wiki/Vt#Drop_duplicate_variants) - Drop duplicate variants (eg after normalisation)
