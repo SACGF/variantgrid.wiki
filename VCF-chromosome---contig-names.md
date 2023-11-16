@@ -19,3 +19,10 @@ def write_chrom_mapping_file(genome_build):
 write_chrom_mapping_file(GenomeBuild.grch37())
 write_chrom_mapping_file(GenomeBuild.grch38())
 ```
+
+I have also added these files in:
+
+```
+snpdb/genome/chrom_mapping_GRCh37.map
+snpdb/genome/chrom_mapping_GRCh38.map
+```
