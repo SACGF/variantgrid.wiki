@@ -64,7 +64,7 @@ Variants from different VCFs are linked to a single database record. VCF sample 
 
 * [[VEP]] - Ensembl Variant Effect Predictor (used for variant annotation)
 * [[Variant Annotation]]
-* [[Annotation Versions]]
+* [[Annotation Column Versions]]
 
 ## Genes
 
