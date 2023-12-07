@@ -20,6 +20,16 @@ wget https://github.com/SACGF/cdot/releases/download/data_v0.2.22/cdot-0.2.22.GC
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --release refseq_110_grch38 –json-file /tmp/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
 ```
 
+New ontology
+
+```
+python3 manage.py ontology_import --hgnc_sync --mondo ${OD}/mondo.json --hpo ${OD}/hp.owl --biomart ${OD}/mart_export.txt --phenotype_to_genes ${OD}/phenotype_to_genes.txt --gencc ${OD}/gencc-submissions.csv
+```
+
+dbnsfp gene annotation
+
+
+
 —---------
 In settings files:
 
