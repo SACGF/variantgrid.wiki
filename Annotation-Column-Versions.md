@@ -1,10 +1,26 @@
+# Background
+
+We need to change how annotation works, to be able to upgrade it on different systems.
+
+This is driven by:
+
+```
+settings.ANNOTATION["GRCh37"][""columns_version"] = 3
+```
+
+This affects how the VEP command line is built via ```ColumnVEPField.min_vep_columns_version``` and ```ColumnVEPField.max_vep_columns_version```(and a few if statements)
+
 ### Columns Version 1
+
+This was the initial version (VG3)
 
 ### Columns Version 2
 
-VG3 
+May 2022, for new pathogenicity prediction tools.
 
 # Columns Version 3
+
+December 2023
 
 This added new fields: ```alphamissense_rankscore, gnomad_faf95, gnomad_faf99, gnomad_fafmax_faf95_max, gnomad_fafmax_faf99_max, gnomad_mid_af, gnomad_non_par, gnomad_xy_ac, gnomad_xy_af, gnomad_xy_an, gnomad_hemi_count, mavedb_score, mavedb_urn```
 
