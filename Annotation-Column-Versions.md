@@ -12,7 +12,7 @@ This affects how the VEP command line is built via ```ColumnVEPField.min_vep_col
 
 ### Columns Version 1
 
-This was the initial version (VG3)
+This is for legacy versions before columns_version 2, ie what VG3 is using
 
 ### Columns Version 2
 
