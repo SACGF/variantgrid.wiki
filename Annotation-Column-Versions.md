@@ -57,12 +57,21 @@ Upgrade steps:
 * Pull / migrate
 ```./annotation/annotation_data/cdot_update.sh```
 
-# Make a release to VEP 110
+# Gene Annotation Release to match VEP 110
+
+### RefSeq
 
 ```
 cd /tmp
 wget https://github.com/SACGF/cdot/releases/download/data_v0.2.22/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
 python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --release refseq_110_grch38 --json-file /tmp/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
+```
+
+### Ensembl
+
+```
+
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --release ensembl_110_grch38 --json-file /tmp/cdot-0.2.22.ensembl.Homo_sapiens.GRCh38.110.gff3.json.gz
 ```
 
 New ontology
