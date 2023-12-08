@@ -98,3 +98,10 @@ Edit the
 ```
 ANNOTATION[BUILD_GRCH37]["vep_config"].update({
 ```
+
+Kick off new annotation, via django management shell:
+
+```
+from annotation.tasks.annotation_scheduler_task import annotation_scheduler
+annotation_scheduler()
+```
