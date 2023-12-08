@@ -80,9 +80,15 @@ New ontology
 python3 manage.py ontology_import --hgnc_sync --mondo ${OD}/mondo.json --hpo ${OD}/hp.owl --biomart ${OD}/mart_export.txt --phenotype_to_genes ${OD}/phenotype_to_genes.txt --gencc ${OD}/gencc-submissions.csv
 ```
 
-dbnsfp gene annotation
+Gene Annotation
 
+```
+python3 manage.py import_dbnsfp_gene_annotation --dbnsfp-version=4.5 /data/annotation/incoming/dbNSFP4.5_gene.complete.gz
+```
 
+In Admin, create a new gene annotation version using latest stuff for 37/38 (remember to match gene annotation release)
+
+Then in admin go and double check the latest annotation version - it should have been auto linked with gene annotation version
 
 —---------
 In settings files:
