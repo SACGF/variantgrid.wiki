@@ -11,9 +11,10 @@ This added new fields: ```alphamissense_rankscore, gnomad_faf95, gnomad_faf99, g
 Upgrade steps:
 
 * Pull / migrate
-```./annotation/annotation_data/cdot_update.sh
+```./annotation/annotation_data/cdot_update.sh```
 
 # Make a release to VEP 110
+
 ```
 cd /tmp
 wget https://github.com/SACGF/cdot/releases/download/data_v0.2.22/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
