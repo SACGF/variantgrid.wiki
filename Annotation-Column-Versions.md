@@ -22,6 +22,16 @@ May 2022, for new pathogenicity prediction tools.
 
 December 2023
 
+[[Install VEP]] version 110
+
+In plugins dir, 
+
+```
+# Replace with bugfixed version
+rm MaveDB.pm
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/main/MaveDB.pm
+```
+
 This added new fields: ```alphamissense_rankscore, gnomad_faf95, gnomad_faf99, gnomad_fafmax_faf95_max, gnomad_fafmax_faf99_max, gnomad_mid_af, gnomad_non_par, gnomad_xy_ac, gnomad_xy_af, gnomad_xy_an, gnomad_hemi_count, mavedb_score, mavedb_urn```
 
 ### Data
