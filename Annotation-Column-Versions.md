@@ -97,9 +97,5 @@ Edit the
 ANNOTATION[BUILD_GRCH37]["vep_config"].update({
 ```
 
-Kick off new annotation, via django management shell:
+Kick off new annotation, go to annotation pipeline runs page, and click the "schedule annotation" button at the top
 
-```
-from annotation.tasks.annotation_scheduler_task import annotation_scheduler
-annotation_scheduler()
-```
