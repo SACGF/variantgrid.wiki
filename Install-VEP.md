@@ -61,7 +61,7 @@ We use Ensembl at the moment (SA Path will use RefSeq) in research.
 cd /data/annotation/VEP
 git clone https://github.com/Ensembl/ensembl-vep.git
 cd ensembl-vep
-git checkout release/106
+git checkout release/110
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
 export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
@@ -71,6 +71,12 @@ perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${P
 ```
 
 ### VEP Plugins
+
+```
+# Replace with bugfixed version
+rm MaveDB.pm
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/main/MaveDB.pm
+```
 
 Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
 ```
