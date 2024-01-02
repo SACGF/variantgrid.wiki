@@ -18,6 +18,7 @@ Then [workaround for bgzip](https://github.com/xbrianh/xbgzip)
 
 ```
 python3.11 -m pip install --upgrade cython
+cd /tmp
 git clone https://github.com/xbrianh/xbgzip
 cd xbgzip
 make bgzip_utils.c
