@@ -1,10 +1,10 @@
 # Install Binary
 
 ```
-mkdir -p /usr/share/bcftools/plugins
+sudo mkdir -p /usr/share/bcftools/plugins
 cd /usr/share/bcftools/plugins
-wget https://software.broadinstitute.org/software/score/score_1.19-dev.zip
-unzip score_1.19-dev.zip 
+sudo wget https://software.broadinstitute.org/software/score/score_1.19-dev.zip
+sudo unzip score_1.19-dev.zip 
 
 export BCFTOOLS_PLUGINS=/usr/share/bcftools/plugins
 bcftools +liftover # Should now work
