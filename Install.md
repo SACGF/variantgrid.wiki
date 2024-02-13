@@ -114,6 +114,7 @@ GEOS_LIBRARY_PATH="/opt/homebrew/Cellar/geos/3.10.2/lib/libgeos_c.dylib"
 
 * [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
+* [[Install bcftools liftover]]
 
 ### See also
 
