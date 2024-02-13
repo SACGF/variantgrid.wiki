@@ -43,6 +43,7 @@ sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
 As the user who will run variantgrid:
+( For Python3.11 first see [[Install venv Python3.11]] )
 
 ```
 # As Variantgrid user
@@ -77,25 +78,7 @@ python3 manage.py createsuperuser
 
 Especially for production use, you'll need to adjust the [[settings]]
 
-### MacOS Tips
-
-Best bet is to use homebrew to install many of the binary dependencies:
-```
-brew install numpy
-brew install samtools
-# probably more brew install binaries that I did historically that should be mentioned here
-```
-
-Some tricks, for bgzip:
-```
-brew install libomp
-CPPFLAGS="-I/opt/homebrew/include" pip install bgzip
-```
-You'll also need this (or something like this with different versions in the appropriate environment.py file)
-```
-GDAL_LIBRARY_PATH="/opt/homebrew/Cellar/gdal/3.4.2_2/lib/libgdal.30.dylib"
-GEOS_LIBRARY_PATH="/opt/homebrew/Cellar/geos/3.10.2/lib/libgeos_c.dylib"
-```
+For MacOS see [[Install on MacOS]]
 
 ### Required Components
 
