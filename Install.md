@@ -15,6 +15,13 @@ For local development, you probably just want to use your normal account:
 git clone https://github.com/SACGF/variantgrid
 ```
 
+### Settings File
+
+Variantgrid will have many of its settings in a file, typically looked for at
+`/etc/variantgrid/settings_config.json`
+This will include database passwords and other sensitive information that shouldn't be in source control.
+TODO - document what's required in settings_config.json as well as make a dummy settings_config.json that can be used as a basis.
+
 ### Server
 
 For a server, create a "variantgrid" user to run the services:
