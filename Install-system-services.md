@@ -55,6 +55,7 @@ sudo chown variantgrid /var/log/variantgrid
 ```
 
 
+
 There are two types of services on Linux, Upstart and SystemD.
 
 ```
@@ -121,6 +122,11 @@ If you installed VG somewhere else you'll need to edit the service files in conf
 ```
 WorkingDirectory=/mnt/variantgrid # Needs to match ${VG_INSTALL_DIR}
 ```
+
+## Deploy ##
+
+To create the static folders desired by nginx, you'll need to run Django's various collect statics.
+This can be achieved with scripts/upgrade.sh (as the variantgrid user)
 
 ## Mail Server ##
 
