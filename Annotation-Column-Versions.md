@@ -100,6 +100,6 @@ ANNOTATION[BUILD_GRCH37]["vep_config"].update({
 
 
 ```
-from annotation.tasks.annotation_scheduler_tasks import annotation_scheduler
+from annotation.tasks.annotation_scheduler_task import annotation_scheduler
 annotation_scheduler(active=False)  # This runs it in the background while can still use the system as is
 ```
