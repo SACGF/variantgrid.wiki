@@ -70,6 +70,14 @@ mkdir -p ${PLUGINS_DIR}
 perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
 
+Then download the fasta file
+
+```
+# You may need to replace 'homo_sapiens' with 'homo_sapiens_refseq'
+perl INSTALL.pl --AUTO f --ASSEMBLY GRCh37 --SPECIES homo_sapiens --CACHEDIR ${VEP_CACHE}
+perl INSTALL.pl --AUTO f --ASSEMBLY GRCh38 --SPECIES homo_sapiens --CACHEDIR ${VEP_CACHE}
+```
+
 ### VEP Plugins
 
 ```
@@ -92,10 +100,6 @@ If you have access to the servers, copy from:
 There are some scripts in VariantGrid git repo: ```annotation/annotation_data/vep_install``` to download the data for a particular genome build. The minimum you need is:
 
 ```
-# GRCh37
-wget --quiet -O - ftp://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz | gzip -d | bgzip > Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz
-samtools faidx Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz
-
 echo "VEP Cache"
 wget ftp://ftp.ensembl.org/pub/release-97/variation/indexed_vep_cache/homo_sapiens_vep_97_GRCh37.tar.gz
 # tar xvfz homo_sapiens_vep_97_GRCh37.tar.gz
