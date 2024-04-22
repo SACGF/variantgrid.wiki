@@ -57,16 +57,19 @@ cpanm Bio::DB::BigFile # Enter kent src here
 See [VEP Download/Install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html)
 We use Ensembl at the moment (SA Path will use RefSeq) in research.
 
+Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
+
 ```bash
-cd /data/annotation/VEP
+export VEP_VERSION=111
+export VEP_VERSION_BASE_DIR=/data/annotation/VEP/vep_code/${VEP_VERSION}
+export PLUGINS_DIR=${VEP_VERSION_BASE_DIR}/plugins
+mkdir -p ${PLUGINS_DIR}
+cd ${VEP_VERSION_BASE_DIR}
 git clone https://github.com/Ensembl/ensembl-vep.git
 cd ensembl-vep
 git checkout release/110
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
-export PLUGINS_DIR=/data/annotation/VEP/vep_cache/Plugins
-rm -rf ${PLUGINS_DIR}  # To clear out any old code
-mkdir -p ${PLUGINS_DIR}
 perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
 
