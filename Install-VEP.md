@@ -67,7 +67,7 @@ mkdir -p ${PLUGINS_DIR}
 cd ${VEP_VERSION_BASE_DIR}
 git clone https://github.com/Ensembl/ensembl-vep.git
 cd ensembl-vep
-git checkout release/110
+git checkout release/${VEP_VERSION}
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
 perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
