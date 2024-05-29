@@ -1,7 +1,7 @@
 ### Install latest bcftools
 
 ```
-apt-get uninstall bcftools  # In case older version done this way - ok if this fails as you don't have it
+sudo apt-get remove bcftools  # In case older version done this way - ok if this fails as you don't have it
 wget https://github.com/samtools/bcftools/releases/download/1.20/bcftools-1.20.tar.bz2
 bzip2 -d bcftools-1.20.tar.bz2
 tar xvf bcftools-1.20.tar 
