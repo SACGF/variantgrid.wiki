@@ -90,6 +90,7 @@ For MacOS see [[Install on MacOS]]
 ### Required Components
 
 * [[Install VEP]] - variant annotation
+* [[Install bcftools liftover]]
 * [[Install VT]] - need a patched version
 
 ### Final Setup
@@ -104,7 +105,6 @@ For MacOS see [[Install on MacOS]]
 
 * [[Install ped_parser and Madeline2]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
-* [[Install bcftools liftover]]
 
 ### See also
 
