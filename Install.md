@@ -91,7 +91,6 @@ For MacOS see [[Install on MacOS]]
 
 * [[Install VEP]] - variant annotation
 * [[Install bcftools liftover]]
-* [[Install VT]] - need a patched version
 
 ### Final Setup
 
