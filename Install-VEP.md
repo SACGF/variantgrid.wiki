@@ -94,7 +94,7 @@ gzip -d Homo_sapiens.GRCh38.dna.toplevel.fa.gz;bgzip Homo_sapiens.GRCh38.dna.top
 ### VEP Plugins
 
 ```
-# Replace with bugfixed version
+# If you have plugins earlier than v110 - replace with bugfixed version
 rm MaveDB.pm
 wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/main/MaveDB.pm
 ```
