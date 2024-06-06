@@ -11,6 +11,10 @@ cd bcftools-1.20/
 make
 sudo make install
 ```
+Note sudo make install can sometimes just list out the instructions you need to run rather than running them (you will need to run them).
+```
+
+```
 
 ### Install liftover plugin
 
