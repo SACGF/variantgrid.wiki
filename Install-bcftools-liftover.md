@@ -18,12 +18,13 @@ Note sudo make install can sometimes just list out the instructions you need to 
 
 ### Install liftover plugin
 
+We need the dev version that has ``` --write-reject ``` (TODO: update this once it's a full release see [issue](https://github.com/freeseek/score/issues/10) )
 
 ```
 sudo bash
 
 mkdir -p /usr/share/bcftools/plugins
 cd /usr/share/bcftools/plugins
-wget https://software.broadinstitute.org/software/score/score_1.20-20240505.zip
-unzip score_1.20-20240505.zip
+wget https://software.broadinstitute.org/software/score/score_1.20-dev.zip
+unzip score_1.20-dev.zip
 ```
