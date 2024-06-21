@@ -27,7 +27,13 @@ You need **auth_server** (looks like "auth/ldap/ad.yourcompany.com") and  **ldap
 Once you have that, try the command line program to examine your own account:
 
 ```
-ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(sAMAccountName=${USERNAME})"
+export AUTH_SERVER="had.sa.gov.au"
+export LDAP_SEARCH_BASE="OU=People,dc=had,dc=sa,dc=gov,dc=au"
+export USERNAME=ihidlaw
+export FULL_USERNAME="had\\${USERNAME}"
+export PASSWORD=enter_your_password_here
+
+ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(sAMAccountName=${USERNAME})"
 ```
 
 This should display information about your user and groups. Be sure to note **distinguishedName** (```| grep distinguishedName```) - this is what you ultimately want to login with.
