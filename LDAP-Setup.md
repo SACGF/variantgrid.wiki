@@ -29,7 +29,7 @@ Once you have that, try the command line program to examine your own account:
 ```
 export AUTH_SERVER="had.sa.gov.au"
 export LDAP_SEARCH_BASE="OU=People,dc=had,dc=sa,dc=gov,dc=au"
-export USERNAME=ihidlaw
+export USERNAME=ihidlaw  # Use your own username here..
 export FULL_USERNAME="had\\${USERNAME}"
 export PASSWORD=enter_your_password_here
 
