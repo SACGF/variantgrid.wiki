@@ -14,7 +14,9 @@ python3.11 -m venv env # This is recommended place - I added to .gitignore
 source env/bin/activate
 ```
 
-Then [workaround for bgzip](https://github.com/xbrianh/xbgzip)
+It's possible (bgzip installs now)[https://github.com/xbrianh/xbgzip/issues/9?notification_referrer_id=NT_kwDOAAulQbIxMTMwMzk1NjkyOTo3NjMyMDE&notifications_query=is%3Aunread#issuecomment-2198757480
+
+otherwise do the [workaround for bgzip](https://github.com/xbrianh/xbgzip)
 
 ```
 python3.11 -m pip install --upgrade cython
