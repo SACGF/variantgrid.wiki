@@ -83,6 +83,12 @@ python3 manage.py createsuperuser
 ./scripts/upgrade.sh # Then run "auto", then afterwards any manual jobs
 ```
 
+Alternatively, run:
+
+```
+python3 manage.py migrate
+```
+
 Especially for production use, you'll need to adjust the [[settings]]
 
 For MacOS see [[Install on MacOS]]
