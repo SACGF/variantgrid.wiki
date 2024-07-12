@@ -92,6 +92,12 @@ listen_addresses = 'localhost'         # what IP address(es) to listen on;
 local   all             all                                     scram-sha-256
 ```
 
+Then for changes to take effect:
+
+```
+systemctl restart postgresql
+```
+
 To test - you should be able to connect to postgresql via the user/password in ```/etc/variantgrid/settings_config.json``` ie this (assuming using snpdb) should work:
 
 ```
