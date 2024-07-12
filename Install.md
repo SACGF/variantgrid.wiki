@@ -42,8 +42,6 @@ git clone https://github.com/SACGF/variantgrid variantgrid
 ```
 # Installs dependencies via apt-get and PIP
 sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
-# Create DB
-sudo su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
 # Copy secret settings file
 sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
@@ -75,18 +73,42 @@ mkdir -p variantgrid/settings/env_developers
 cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env_developers/$(hostname | tr '[:upper:]' '[:lower:]' | tr -d -).py
 ```
 
-At this point, you should ideally restore a DB from a dump (see below) then run:
+### Database
 
+```
+# Create DB and users, add extensions
+sudo su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
+```
+
+From a default Ubuntu 24 install you will need to edit:
+
+```
+# uncomment this line in /etc/postgresql/${postgres_version}/main/postgresql.conf
+listen_addresses = 'localhost'         # what IP address(es) to listen on;
+```
+
+```
+# change local/all/all to be a hash not 'peer' - so you can use passwords to login
+local   all             all                                     scram-sha-256
+```
+
+To test - you should be able to connect to postgresql via the user/password in ```/etc/variantgrid/settings_config.json``` ie this (assuming using snpdb) should work:
+
+```
+psql --user snpdb -d snpdb -W
+```
+
+At this point, you can either restore a DB from a dump (see below) or run 
+
+```
+python3 manage.py migrate
+```
+
+then run:
 
 ```
 python3 manage.py createsuperuser
 ./scripts/upgrade.sh # Then run "auto", then afterwards any manual jobs
-```
-
-Alternatively, run:
-
-```
-python3 manage.py migrate
 ```
 
 Especially for production use, you'll need to adjust the [[settings]]
