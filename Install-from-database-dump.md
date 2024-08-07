@@ -14,13 +14,14 @@ You need to have created a database - see [Install](https://github.com/SACGF/var
 
 ```
 # You need to run this as postgres user to have permissions
-wget https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz
-zcat vg-dump-2023-09-22.sql.gz | psql -d snpdb
+wget https://variantgrid.com/download/vg_test_dump-2024-08-06.sql.gz
+zcat vg_test_dump-2024-08-06.sql.gz | psql -d snpdb
 ```
+
 
 ### Annotation Versions
 
 Annotations used correspond to:
 
-https://ftp.ensembl.org/pub/release-108/variation/indexed_vep_cache/homo_sapiens_refseq_vep_108_GRCh37.tar.gz
-https://ftp.ensembl.org/pub/release-108/variation/indexed_vep_cache/homo_sapiens_refseq_vep_108_GRCh38.tar.gz
+https://ftp.ensembl.org/pub/release-112/variation/indexed_vep_cache/homo_sapiens_refseq_vep_112_GRCh37.tar.gz
+https://ftp.ensembl.org/pub/release-112/variation/indexed_vep_cache/homo_sapiens_refseq_vep_112_GRCh38.tar.gz
