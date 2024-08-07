@@ -1,6 +1,6 @@
-VG GRCh37/GRCh38 VEP version 108 (RefSeq)
+VG GRCh37/GRCh38 VEP version 112 (RefSeq) on 2024-08-06
 
-[Download dump](https://variantgrid.com/download/vg-dump-2023-09-22.sql.gz)
+[Download dump](https://variantgrid.com/download/vg_test_dump-2024-08-06.sql.gz)
 
 Data has been installed, migrations run and annotation performed (on ClinVar variants), which reduces the amount of work needed to install
 
