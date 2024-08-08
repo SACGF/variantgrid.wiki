@@ -27,6 +27,6 @@ python -m pip install --upgrade cython
 ```
 python3 -m pip install psycopg2-binary
 python3 -m pip install ipython # for nice shell
-python3 -m pip install -r requirements-dev.txt
+python3 -m pip install -r requirements.txt  # Or requirements-dev.txt
 ```
 
