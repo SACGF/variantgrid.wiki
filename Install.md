@@ -41,7 +41,7 @@ git clone https://github.com/SACGF/variantgrid variantgrid
 
 ```
 # Installs dependencies via apt-get and PIP
-sudo variantgrid/scripts/install/ubuntu_20_install_dependencies.sh
+sudo variantgrid/scripts/install/ubuntu_install_dependencies.sh
 # Copy secret settings file
 sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
