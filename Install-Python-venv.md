@@ -1,4 +1,8 @@
-# Install Ubuntu 22
+We recommend Python 3.11 for the performance improvements
+
+Python 3.12 is already installed on Ubuntu 24
+
+# Install Python3.11 on Ubuntu 22
 
 ```
 sudo add-apt-repository ppa:deadsnakes/ppa
@@ -10,20 +14,19 @@ Install virtual env
 
 ```
 cd /opt/variantgrid  # Or wherever your install is
-python3.11 -m venv env # This is recommended place - I added to .gitignore
+python3 -m venv env # This is recommended place - I added to .gitignore
 source env/bin/activate
 ```
 
 Seems to work best if you do this first:
 
 ```
-python3.11 -m pip install --upgrade cython
+python -m pip install --upgrade cython
 ```
 
 ```
 python3 -m pip install psycopg2-binary
 python3 -m pip install ipython # for nice shell
-python3.11 -m pip install -r requirements-dev.txt
+python3 -m pip install -r requirements-dev.txt
 ```
 
-I then did some changes to services in https://github.com/SACGF/variantgrid/issues/924 so I could make the services load the python3.11 stuff
