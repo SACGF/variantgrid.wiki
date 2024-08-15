@@ -37,7 +37,7 @@ ENSEMBL:
 
 RefSeq:
 
-* See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache". If you just have a GFF the release number can be found via ```zcat gff | head```
+* In "Annotation Version" page, expand version and look for "Refseq" entry, eg: ```105.20220307 - GCF_000001405.25_GRCh37.p13_genomic.gff```
 
 ### Gene Annotation Release - install for VEP 110
 
