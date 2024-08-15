@@ -14,7 +14,7 @@ The gene/transcript and gene/symbol or symbol for HGNC changes over time. When w
 Run the following to download the latest cdot data and insert into the database:
 
 ```
-./annotation/annotation_data/cdot_update.sh 
+python3 manage import_cdot_latest
 ```
 
 
@@ -32,37 +32,36 @@ In VariantGrid, go to the annotation page, then version. In the grid at the bott
 
 ENSEMBL:
 
-* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 release 108](http://ftp.ensembl.org/pub/grch37/release-108/gff3/homo_sapiens/)
-* GRCh38, the release equals the VEP version [GRCh38 release 108](http://ftp.ensembl.org/pub/release-108/gff3/homo_sapiens/)
+* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 release 112](http://ftp.ensembl.org/pub/grch37/release-112/gff3/homo_sapiens/)
+* GRCh38, the release equals the VEP version [GRCh38 release 112](http://ftp.ensembl.org/pub/release-112/gff3/homo_sapiens/)
 
 RefSeq:
 
-* See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache" for latest version, or  [Issue](https://github.com/Ensembl/ensembl-vep/issues/833). If you just have a GFF the release number can be found via ```zcat gff | head```
+* See [VEP Cache](https://m.ensembl.org/info/docs/tools/vep/script/vep_cache.html) CTR+F for "Data in the cache". If you just have a GFF the release number can be found via ```zcat gff | head```
 
-### Gene Annotation Release - install for VEP 100
+### Gene Annotation Release - install for VEP 110
 
 ```
 # RefSeq GRCh37
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file cdot-0.2.5.refseq.grch37.release_105.20190906.json.gz
+cd /tmp
+wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file cdot-0.2.26.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz --release=GRCh37_refseq_105_20220307
 
 # RefSeq GRCh38
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file cdot-0.2.5.refseq.grch38.109.20190607.json.gz
+cd /tmp
+wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file /tmp/cdot-0.2.26.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz --release=GRCh38_refseq_40_RS_2023_10
 
 # Ensembl GRCh37 - 37 has been staying on release 87
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file cdot-0.2.5.ensembl.grch37.release_87.json.gz
+cd /tmp
+wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file /tmp/cdot-0.2.26.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz --release=GRCh37_ensembl_87
 
 # Ensembl GRCh38 - 38 updates with each Ensembl Release
+cd /tmp
+wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.ensembl.Homo_sapiens.GRCh38.112.gff3.json.gz
 python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file 
-cdot-0.2.5.ensembl.grch38.release_100.json.gz
-```
-
-### VEP 106
-
-```
-# Can just re-use GRCh37 above
-
-# Ensembl GRCh38 - 38 updates with each Ensembl Release
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file /data/annotation/variantgrid_setup_data/gene_annotation/ensembl/GRCh38/cdot-0.2.5.ensembl.grch38.release_106.json.gz --release=ensembl_grch38_106
+/tmp/cdot-0.2.26.ensembl.Homo_sapiens.GRCh38.112.gff3.json.gz --release=GRCh38_ensembl_112
 ```
 
 **Django Admin**
