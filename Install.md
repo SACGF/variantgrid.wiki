@@ -47,8 +47,7 @@ sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
-As the user who will run variantgrid:
-( For Python3.11 first see [[Install venv Python3.11]] )
+Install venv, see [[Install-Python-venv]] )
 
 ```
 # As Variantgrid user
