@@ -1,3 +1,8 @@
+## Login issues
+
+* Password has expired / user needs to change their password (this causes login to fail with credentials denied)
+* User is not a member of the right groups
+
 ## Overview
 
 LDAP (Lightweight Directory Access Protocol) is the protocol behind Microsoft Active Directory, which is what most corporate intranets use for logins, Outlook, shared drives etc.
