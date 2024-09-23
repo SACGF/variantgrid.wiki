@@ -24,7 +24,7 @@ Ideally, talk to your IT and have them provide you with the details. Otherwise i
 
 You need **auth_server** (looks like "auth/ldap/ad.yourcompany.com") and  **ldap_search_base** (looks like "DC=whatever,DC=yourcompany,DC=com")
 
-Once you have that, try the command line program to examine your own account:
+Once you have that, try the command line program:
 
 ```
 export AUTH_SERVER="had.sa.gov.au"
@@ -33,7 +33,11 @@ export USERNAME=ihidlaw  # Use your own username here..
 export FULL_USERNAME="had\\${USERNAME}"
 export PASSWORD=enter_your_password_here
 
-ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(sAMAccountName=${USERNAME})"
+# Note: You use your username/password above, but below we will change what we are looking for to find info on others:
+
+export EMAIL_TO_SEARCH_FOR=evelyn.collen@sa.gov.au
+ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})" | grep distinguishedName
+distinguishedName: CN=Evelyn Collen (impecol),OU=Standard,OU=People,DC=had,DC=
 ```
 
 This should display information about your user and groups. Be sure to note **distinguishedName** (```| grep distinguishedName```) - this is what you ultimately want to login with.
