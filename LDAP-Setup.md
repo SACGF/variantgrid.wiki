@@ -1,4 +1,4 @@
-## Login issues
+## Common Login issues
 
 * Password has expired / user needs to change their password (this causes login to fail with credentials denied)
 * User is not a member of the right groups
