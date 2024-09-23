@@ -36,13 +36,16 @@ export PASSWORD=enter_your_password_here
 # Note: You use your username/password above, but below we will change what we are looking for to find info on others:
 
 export EMAIL_TO_SEARCH_FOR=evelyn.collen@sa.gov.au
-ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})" | grep distinguishedName
-distinguishedName: CN=Evelyn Collen (impecol),OU=Standard,OU=People,DC=had,DC=
+ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})"
 ```
 
-This should display information about your user and groups. Be sure to note **distinguishedName** (```| grep distinguishedName```) - this is what you ultimately want to login with.
+The "(key=value)" at the end is a search term (and search only returns 1 user in this case). This should display information about user and groups. Be sure to note **sAMAccountName** (```| grep sAMAccountName```) - this is what you use to login to VariantGrid:
 
-The "(key=value)" at the end is a search term - for Django Auth LDAP you want a search to return a single result via the distinguished name.
+```
+export EMAIL_TO_SEARCH_FOR=evelyn.collen@sa.gov.au
+ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})" | grep sAMAccountName
+sAMAccountName: impecol
+```
 
 ## How Django LDAP works ## 
 
