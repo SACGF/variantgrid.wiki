@@ -53,6 +53,9 @@ Install venv, see [[Install-Python-venv]] )
 # As Variantgrid user
 python3 -m nltk.downloader punkt
 python3 -m nltk.downloader averaged_perceptron_tagger
+# We need the ones below. Am unsure if we still need the old ones above or if they have been replaced
+python3 -m nltk.downloader averaged_perceptron_tagger_eng
+python3 -m nltk.downloader punkt_tab
 ```
 
 If you are deploying to a server, create settings in "env" directory:
