@@ -22,7 +22,7 @@ apt-get install cpanminus
 
 Perlbrew installs Perl modules into your home directory rather than the system. I recommend it as it reduces conflicts and is easier to blow away your installation and start again.
 
-See [PerlBrew section of VEP install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#macos) 
+See [PerlBrew section of VEP install](https://ensembl.org/info/docs/tools/vep/script/vep_download.html?redirect=no#macos) 
 
 ```
 su variantgrid # or whatever user you run VG as
