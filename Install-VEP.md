@@ -45,7 +45,7 @@ cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzi
 
 **DO NOT** install any other Perl libraries by hand. Use the versions provided by VEP.
 
-[Follow these instructions for BigWig support](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html#bigfile)
+[Follow these instructions for BigWig support](https://ensembl.org/info/docs/tools/vep/script/vep_download.html?redirect=no#bigfile)
 
 ```
 # download and build kent library as per instructions above
@@ -54,7 +54,7 @@ cpanm Bio::DB::BigFile # Enter kent src here
 
 ### VEP
 
-See [VEP Download/Install](https://asia.ensembl.org/info/docs/tools/vep/script/vep_download.html)
+See [VEP Download/Install](https://ensembl.org/info/docs/tools/vep/script/vep_download.html?redirect=no)
 We use Ensembl at the moment (SA Path will use RefSeq) in research.
 
 Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
@@ -120,7 +120,7 @@ wget ftp://ftp.ensembl.org/pub/release-97/variation/indexed_vep_cache/homo_sapie
 
 The data files for gnomAD are very large (500G GRCh37 and 800G for GRCh38) so we download them per-chromosome, pre-process them to shrink them down to around 4G each. See the ```gnomad_data.py``` script.
 
-Plugin data is created as per instructions on [VEP Plugin page](https://asia.ensembl.org/info/docs/tools/vep/script/vep_plugins.html).
+Plugin data is created as per instructions on [VEP Plugin page](https://ensembl.org/info/docs/tools/vep/script/vep_plugins.html?redirect=no).
 
 The scripts I ran are stored in ```plugin_data.sh```
 
