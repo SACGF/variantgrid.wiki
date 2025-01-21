@@ -130,7 +130,7 @@ For MacOS see [[Install on MacOS]]
 
 ### Final Setup
 
-* [[Install venv Python3.11]]
+* [[Install-Python-venv]]
 * [[Install from database dump]] - Optionally download a 1.2G database dump and restore to save setup time
 * [[Install system services]] - On a server
 * [[Run VariantGrid]] - Start the services and connect
