@@ -70,7 +70,9 @@ cd ensembl-vep
 git checkout release/${VEP_VERSION}
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
-perl INSTALL.pl --AUTO ap --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
+# Do "a" and "p" as separate operations as if tests fails plugins won't be installed
+perl INSTALL.pl --AUTO a --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
+perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
 
 Then download the fasta file
