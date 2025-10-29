@@ -75,7 +75,7 @@ perl INSTALL.pl --AUTO a --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PL
 perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
 
-Then download the fasta file
+Because of a [VEP bug with NCBI Fastas](https://github.com/Ensembl/ensembl-vep/issues/1635) - for VEP prior to Apr 2024 (TODO: Remove this once we upgrade to latest VEP) we need to download a Fasta for the cache:
 
 ```
 # You may need to replace 'homo_sapiens' with 'homo_sapiens_refseq'
