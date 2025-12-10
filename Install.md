@@ -49,12 +49,6 @@ sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 
 Install venv, see [[Install-Python-venv]] )
 
-```
-# As Variantgrid user
-python3 -m nltk.downloader averaged_perceptron_tagger_eng
-python3 -m nltk.downloader punkt_tab
-```
-
 If you are deploying to a server, create settings in "env" directory:
 
 ```
