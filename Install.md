@@ -133,7 +133,7 @@ For MacOS see [[Install on MacOS]]
 
 ### Optional Components
 
-* [[Install ped_parser and Madeline2]] - Pedigree graph generation
+* [[Install pedigree dependencies (Madeline2)]] - Pedigree graph generation
 * [[Install Postfix]] - Mail server (user password reset etc)
 
 ### See also
