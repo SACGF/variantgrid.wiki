@@ -23,6 +23,6 @@ sudo bash
 
 mkdir -p /usr/share/bcftools/plugins
 cd /usr/share/bcftools/plugins
-wget https://software.broadinstitute.org/software/score/score_1.20-dev.zip
-unzip score_1.20-dev.zip
+wget https://software.broadinstitute.org/software/score/score_1.22-20250819.zip
+unzip score_1.22-20250819.zip
 ```
