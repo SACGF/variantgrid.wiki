@@ -60,7 +60,7 @@ We use Ensembl at the moment (SA Path will use RefSeq) in research.
 Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
 
 ```bash
-export VEP_VERSION=112
+export VEP_VERSION=115
 export VEP_VERSION_BASE_DIR=/data/annotation/VEP/vep_code/${VEP_VERSION}
 export PLUGINS_DIR=${VEP_VERSION_BASE_DIR}/plugins
 mkdir -p ${PLUGINS_DIR}
