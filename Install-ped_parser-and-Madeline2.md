@@ -1,7 +1,5 @@
 ### Optional install for Pedigree graphs
 
-```python3 -m pip install ped_parser```
-
 Madeline - from https://madeline.med.umich.edu/madeline/
 
 ```
