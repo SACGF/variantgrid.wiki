@@ -75,10 +75,14 @@ sudo su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.
 
 From a default Ubuntu 24 install you will need to edit:
 
+Change `/etc/postgresql/${postgres_version}/main/postgresql.conf`
+
 ```
-# uncomment this line in /etc/postgresql/${postgres_version}/main/postgresql.conf
+# Uncomment line below
 listen_addresses = 'localhost'         # what IP address(es) to listen on;
 ```
+
+Modify file `/etc/postgresql/${postgres_version}/main/pg_hba.conf`
 
 ```
 # change local/all/all to be a hash not 'peer' - so you can use passwords to login
