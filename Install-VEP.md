@@ -27,8 +27,8 @@ See [PerlBrew section of VEP install](https://ensembl.org/info/docs/tools/vep/sc
 ```
 su variantgrid # or whatever user you run VG as
 perlbrew init # Need for next line's install to work otherwise we get 'Failed to download'
-perlbrew install -j 5 --as 5.30.2 --thread --64all -Duseshrplib perl-5.30.2 --notest
-perlbrew switch 5.30.2
+perlbrew install -j 5 --as 5.38.0 --thread --64all -Duseshrplib perl-5.38.0 --notest
+perlbrew switch 5.38.0
 perlbrew install-cpanm
 ```
 
