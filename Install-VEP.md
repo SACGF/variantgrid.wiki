@@ -49,7 +49,7 @@ cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzi
 
 ```
 # download and build kent library as per instructions above
-cpanm Bio::DB::BigFile # Enter kent src here
+cpanm Bio::DB::BigFile --force # Enter kent src here (or have KENT_SRC set from install)
 ```
 
 ### VEP
