@@ -40,7 +40,7 @@ If you use Perlbrew, set ```settings.ANNOTATION_VEP_PERLBREW_RUNNER_SCRIPT``` wh
 # Run after switching in Perlbrew or running as root to use system Perl
 
 export PERL_MM_USE_DEFAULT=1 # CPAN automatic yes
-cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzip Try::Tiny Role::Tiny::With GD Bio::Perl Test::Warnings
+cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzip Try::Tiny Role::Tiny::With GD Bio::Perl Test::Warnings DBD::SQLite
 ```
 
 **DO NOT** install any other Perl libraries by hand. Use the versions provided by VEP.
@@ -60,7 +60,7 @@ We use Ensembl at the moment (SA Path will use RefSeq) in research.
 Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
 
 ```bash
-export VEP_VERSION=115
+export VEP_VERSION=116
 export VEP_VERSION_BASE_DIR=/data/annotation/VEP/vep_code/${VEP_VERSION}
 export PLUGINS_DIR=${VEP_VERSION_BASE_DIR}/plugins
 mkdir -p ${PLUGINS_DIR}
@@ -74,31 +74,14 @@ export VEP_CACHE=/data/annotation/VEP/vep_cache
 perl INSTALL.pl --AUTO a --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
-
-Because of a [VEP bug with NCBI Fastas](https://github.com/Ensembl/ensembl-vep/issues/1635) - for VEP prior to Apr 2024 (TODO: Remove this once we upgrade to latest VEP) we need to download a Fasta for the cache:
-
-```
-# You may need to replace 'homo_sapiens' with 'homo_sapiens_refseq'
-perl INSTALL.pl --AUTO f --ASSEMBLY GRCh37 --SPECIES homo_sapiens --CACHEDIR ${VEP_CACHE}
-perl INSTALL.pl --AUTO f --ASSEMBLY GRCh38 --SPECIES homo_sapiens --CACHEDIR ${VEP_CACHE}
-```
-
-```
-# Go to the cache directories then run the following:
-
-# GRCh37
-gzip -d Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz;bgzip Homo_sapiens.GRCh37.75.dna.primary_assembly.fa;samtools faidx Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz 
-# GRCh38
-gzip -d Homo_sapiens.GRCh38.dna.toplevel.fa.gz;bgzip Homo_sapiens.GRCh38.dna.toplevel.fa;samtools faidx Homo_sapiens.GRCh38.dna.toplevel.fa.gz
-
-```
-
 ### VEP Plugins
 
+If issues not resolved: [116 doesn't install EVE or PromoterAI by default](https://github.com/Ensembl/VEP_plugins/issues/845)
+
 ```
-# If you have plugins earlier than v110 - replace with bugfixed version
-rm MaveDB.pm
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/main/MaveDB.pm
+# 
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/EVE.pm
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/PromoterAI.pm
 ```
 
 Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
