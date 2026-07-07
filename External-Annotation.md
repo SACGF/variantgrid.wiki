@@ -76,19 +76,34 @@ python3 manage.py annotation_external --dump \
     --output-dir /data/external_annotation/grch38_vep116
 ```
 
-### Dumping an already-scheduled (ACTIVE) version
+### Dumping already-scheduled runs
 
-If the scheduler is already annotating an ACTIVE version and you want to hand some of its *pending* runs to
-another machine, use `--dump-existing`. It adopts `CREATED` runs the dispatcher hasn't leased yet, marks
-them external and dumps them. `--leave N` keeps the N lowest runs on the in-VM pipeline so both machines
-work in parallel:
+Use `--dump-existing` to adopt `CREATED` runs that already exist, mark them external and dump them —
+instead of `--dump` creating every run up front. It adopts runs the dispatcher hasn't leased yet, and
+`--leave N` keeps the N lowest runs on the in-VM pipeline so both machines work in parallel.
 
-```bash
-python3 manage.py annotation_external --dump-existing \
-    --genome-build GRCh38 \
-    --leave 20 \
-    --output-dir /data/external_annotation/grch38_offload
-```
+`--vav-status` selects which version's `CREATED` runs to adopt (default `NEW`):
+
+* **`NEW`** (default, and the safe path) — first hit **Run scheduler against NEW** on the
+  [annotation runs page](Variant-Annotation) to create the runs. The dispatcher won't touch a NEW
+  version, so nothing races you while you dump.
+
+  ```bash
+  python3 manage.py annotation_external --dump-existing \
+      --genome-build GRCh38 \
+      --output-dir /data/external_annotation/grch38_vep116
+  ```
+
+* **`ACTIVE`** — offload *pending* runs from the version the scheduler is currently annotating. `--leave N`
+  keeps the low end on the in-VM pipeline so both machines chew through it in parallel:
+
+  ```bash
+  python3 manage.py annotation_external --dump-existing \
+      --vav-status ACTIVE \
+      --genome-build GRCh38 \
+      --leave 20 \
+      --output-dir /data/external_annotation/grch38_offload
+  ```
 
 ## The Snakemake bundle
 
