@@ -34,3 +34,4 @@ The implementation is difficult as:
 
 * [[Install VEP]]
 * [[VEP Troubleshooting]]
+* [[External Annotation]] - run VEP off-VM & reuse annotated VCFs between clones
