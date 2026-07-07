@@ -79,7 +79,7 @@ perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PL
 If issues not resolved: [116 doesn't install EVE or PromoterAI by default](https://github.com/Ensembl/VEP_plugins/issues/845)
 
 ```
-# 
+cd ${PLUGINS_DIR}
 wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/EVE.pm
 wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/PromoterAI.pm
 ```
