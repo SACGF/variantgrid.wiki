@@ -80,13 +80,12 @@ If issues not resolved: [116 doesn't install EVE or PromoterAI by default](https
 
 ```
 cd ${PLUGINS_DIR}
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/EVE.pm
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/PromoterAI.pm
+wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/EVE.pm https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/PromoterAI.pm
 ```
 
 Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
 ```
-cp ${VARIANTGRID_DIR}/annotation/annotation_data/generate_annotation/Grantham.pm ${PLUGINS_DIR}
+wget https://raw.githubusercontent.com/SACGF/variantgrid/refs/heads/master/annotation/annotation_data/generate_annotation/Grantham.pm
 ```
 
 ### Downloading Annotation Data
