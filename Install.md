@@ -30,7 +30,7 @@ For a server, create a "variantgrid" user to run the services:
 # Server only
 export SYSTEM_VARIANTGRID_USER=variantgrid
 sudo id -u ${SYSTEM_VARIANTGRID_USER} &>/dev/null || sudo useradd ${SYSTEM_VARIANTGRID_USER} --create-home --shell /bin/bash
-sudo mkdir /opt/variantgrid  # Or /mnt/variantgrid
+sudo mkdir -p /opt/variantgrid  # Or /mnt/variantgrid
 sudo chown variantgrid /opt/variantgrid
 sudo su variantgrid
 cd /opt/
