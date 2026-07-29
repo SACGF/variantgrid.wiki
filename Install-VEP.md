@@ -76,14 +76,7 @@ perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PL
 ```
 ### VEP Plugins
 
-If issues not resolved: [116 doesn't install EVE or PromoterAI by default](https://github.com/Ensembl/VEP_plugins/issues/845)
-
-```
-cd ${PLUGINS_DIR}
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/EVE.pm https://raw.githubusercontent.com/Ensembl/VEP_plugins/refs/heads/release/116/PromoterAI.pm
-```
-
-Copy the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
+Get the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
 ```
 wget https://raw.githubusercontent.com/SACGF/variantgrid/refs/heads/master/annotation/annotation_data/generate_annotation/Grantham.pm
 ```
