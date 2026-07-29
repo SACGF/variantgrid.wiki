@@ -3,7 +3,7 @@
 Madeline - from https://madeline.med.umich.edu/madeline/
 
 ```
-apt-get install -y cmake libxml2-dev build-essential gettext
+sudo apt-get install -y cmake libxml2-dev build-essential gettext
 cd /tmp
 git clone https://github.com/piratical/Madeline_2.0_PDE.git 
 cd Madeline_2.0_PDE/
