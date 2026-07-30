@@ -1,29 +1,46 @@
 # Table of contents
 
+* [Getting started](#getting-started)
 * [Django debugging](#django-debugging)
-* [SCSS](#django-debugging)
+* [SCSS](#scss)
+* [Linting](#linting)
 
+# Getting started
+
+Follow [[Install]], but put your settings in `variantgrid/settings/env_developers/` rather than
+`variantgrid/settings/env/` so they stay out of source control — see [[Settings]].
+
+Run the dev server with:
+
+```
+python3 manage.py runserver
+```
+
+See [[Run VariantGrid]] for running the Celery workers you need for async work (imports, annotation).
 
 # Django debugging
 
-https://django-debug-toolbar.readthedocs.io/en/latest/
+`django-debug-toolbar` is in `requirements.txt` — see
+https://django-debug-toolbar.readthedocs.io/en/latest/ for enabling it (add to `INSTALLED_APPS` +
+`MIDDLEWARE` in your developer settings file, and set `INTERNAL_IPS`).
 
-James writes: If you wish to debug your SQL I've found the following works (whereas at the time of this writing other tools do not work with Django 2.2)
+`django-extensions` is also available, which gives you `shell_plus` (auto-imports your models) and
+`runserver_plus`:
 
-https://github.com/fcurella/django-querycount
-after installation make sure to add the required middleware entry
+```
+python3 manage.py shell_plus --print-sql
+```
 
-Also as that produces coloured output you'll want to add the following to LiClipse
-https://marketplace.eclipse.org/content/ansi-escape-console
+To see the SQL a queryset generates without running it, `print(qs.query)`. For analysis nodes there's a
+debug view (`analysis.views.views.node_debug`) reachable from the node — see [[Analysis Grid Columns]].
 
 # SCSS
 
-First install scss to /usr/bin,
-This *may* be done via
-```
-pip3 install libsass
-```
-(see https://sass-lang.com/libsass)
+SCSS (Sassy CSS) lets you write CSS with some extra features, compiled to CSS for browsers. Even if you
+don't use the advanced features, the resulting CSS is relatively minimised with comments removed. See
+`vc_form.scss` vs `vc_form.css` for an example.
+
+`sassc` is installed by `scripts/install/ubuntu_install_dependencies.sh`, so you should already have it.
 
 ### PyCharm
 
@@ -32,16 +49,23 @@ pip3 install libsass
 * Add, "SCSS"
 * Add ```--style expanded``` to command line arguments, so that we don't get whitespace formatting changes fights between dev machines.
 
-### Eclipse
+# Linting
 
-In Eclipse, when you change one of the 3 scss files it will automatically compile them to css.
-See Project Preferences, Builders and you can see
-SASS form
-SASS flags
-SASS global
+```
+# Run pylint (output to lint.txt)
+./scripts/linting/run_pylint.sh
 
-You can create another build for a new scss file based off these if needed.
+# Run eslint over the JavaScript
+./scripts/linting/run_eslint.sh
+
+# Auto-fix whitespace/formatting issues with autopep8
+./scripts/linting/format_code.sh
+```
 
 # See Also
 
+* [[Coding Style]]
+* [[HTML/Template Style guide]]
+* [[Web CSS Style Guide]]
+* [[Testing]]
 * [[Raising Issues]]

@@ -1,29 +1,61 @@
-By default variantgrid uses Django inbuilt authentication, but it can be configured to use OpenID Connect.
-
-(Note that at the time of writing the code changes have not been finalised into the master source control stream yet, check back later before this becomes relevant)
+By default variantgrid uses Django inbuilt authentication, but it can be configured to use OpenID
+Connect. The code is in the `oidc_auth` app; Shariant runs on this.
 
 We have used Keycloak for our default installation.
 
-Install Keycloak https://www.keycloak.org/docs/latest/getting_started/index.html
+Install Keycloak https://www.keycloak.org/guides
 
-## SSL Terminiation / Forwarding ##
+**Version note:** Keycloak 17+ runs on Quarkus rather than WildFly. That changed a lot of the
+operational detail from the older docs — configuration is now `conf/keycloak.conf` (or `KC_*`
+environment variables) and `bin/kc.sh` rather than `standalone.xml`, and the `/auth` path prefix was
+dropped from URLs. The sections below give the Quarkus form.
 
-As we typically handle SSL via nginx and pass internal http requests to Keycloak you'll need to edit standalone.xml with this
+## SSL Termination / Forwarding ##
 
-Modify standalone.xml and add the `proxy-address-forwarding="true"` attribute to <http-listener> element under &lt;server&gt;.
-See https://www.keycloak.org/docs/latest/server_installation/index.html#_setting-up-a-load-balancer-or-proxy
+We typically handle SSL via nginx and pass internal http requests to Keycloak, so Keycloak needs to
+trust the proxy's forwarded headers. In `conf/keycloak.conf`:
+
+```
+proxy-headers=xforwarded
+hostname=https://auth.yourdomain.com
+```
+
+See https://www.keycloak.org/server/reverseproxy
 
 ## Postgres Datastore ##
 
-Make a new database on your database server called keycloak
+Make a new database on your database server called keycloak, then point Keycloak at it (rather than the
+dev-mode H2) in `conf/keycloak.conf`:
 
-Follow the instructions below to configure KeyCloak for Postgres (rather than H2)
-https://www.keycloak.org/docs/9.0/server_installation/index.html#postgresql-database
+```
+db=postgres
+db-url=jdbc:postgresql://localhost/keycloak
+db-username=keycloak
+db-password=<password>
+```
 
-## system.d ##
+See https://www.keycloak.org/server/db
 
-Instructions for setting up keycloak as a service can be found under the keycloak install directory /docs/contrib/scripts/systemd but all the scripts refer to wildfly (which keycloak runs in). This is pretty confusing so best to change all references to keycloak.
-Also keep in mind that the scripts refer to downloading wildfly, whereas you most likely have already downloaded keycloak. So skip that step.
+## systemd ##
+
+Keycloak no longer ships WildFly-derived systemd scripts. Write a unit that runs
+`bin/kc.sh start --optimized` as a dedicated keycloak user, eg:
+
+```
+[Unit]
+Description=Keycloak
+After=network.target postgresql.service
+
+[Service]
+User=keycloak
+ExecStart=/opt/keycloak/bin/kc.sh start --optimized
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Run `bin/kc.sh build` after config changes that affect the optimized build.
 
 ## Realm ##
 
@@ -36,7 +68,7 @@ For a production server you'll want to provide "Forgot password" functionality, 
 ## Client ##
 
 Create a client of variantgrid, there will be 1 client per application that needs the login.
-Set Access Type to "confidential"
+Turn **Client authentication** on (this is what older Keycloak called Access Type "confidential").
 
 Set Valid Redirect URLs to `*`
 
@@ -68,15 +100,26 @@ Now repeat for a new client called "variantgrid-client-tools" except access is s
 
 ## Groups ##
 
-Note that group management will change in future.
-For now create a group called `variantgrid`
+Create a group called `variantgrid`.
 
-Select that group and create another (to make a nested group) called `admin` which should result in a group `/variantgrid/admin`. This group will map to is_superuser.
+Select that group and create nested groups under it. `oidc_auth/backend.py` recognises these
+special ones:
+
+* `/variantgrid/admin` → maps to `is_superuser`
+* `/variantgrid/bot` → marks the account as a bot (bots are blocked during maintenance mode)
+* `/variantgrid/tester` → testers are allowed to log in during maintenance mode
+
+Lab membership comes from a separate top-level group tree, `/associations/...`, whose paths match Lab
+`group_name` values — see [[User / Lab Assignment]]. A user with no groups under either `/variantgrid/`
+or `/associations/` is deactivated on login with "This account doesn't belong to any labs".
 
 All other groups under `/variantgrid/` will be mapped to django groups and created on demand. Note that no nesting is supported.
 
+`settings.OIDC_REQUIRED_GROUP`, if set, gates login on membership of that group — this is how separate
+demo/test/production environments keep each other's users out.
+
 Note that any user in the system will be considered a valid Keycloak user who will automatically belong to "public" group.
-If need be this behaviour can be changed in `auth/backend.py`
+If need be this behaviour can be changed in `oidc_auth/backend.py`
 
 ## See also
 

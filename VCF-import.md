@@ -20,34 +20,49 @@ For instance you need to normalize variants and insert previously unknown varian
 
 ### Preprocess VCF ###
 
-5 sub-steps running in a pipeline:
+Implemented in `upload/vcf/vcf_preprocess.py`. Everything is assembled into a single shell pipeline
+(each stage's stdout piped to the next stage's stdin) so the file is only read once:
 
-* vcf_clean_and_filter - handle [Contigs](https://github.com/SACGF/variantgrid/wiki/VCF-chromosome---contig-names), clean file, tracks what's discarded
-* [vt decompose](https://genome.sph.umich.edu/wiki/Vt#Decompose) - converts rows with multiple alts into multiple rows of ref/alt
-* [vt normalize](https://genome.sph.umich.edu/wiki/Vt#Normalization) - Ensure variant has a standard representation so variants from multiple files "match up"
-* [vt uniq](https://genome.sph.umich.edu/wiki/Vt#Drop_duplicate_variants) - Drop duplicate variants (eg after normalisation)
-* GNU split to split the VCF in 50k chunks (so it can be processed in parallel)
+* `vcf_clean_and_filter` (management command) - handle [Contigs](https://github.com/SACGF/variantgrid/wiki/VCF-chromosome---contig-names), replace the header with a cleaned one, clean the file, track what's discarded
+* [bcftools norm](https://samtools.github.io/bcftools/bcftools.html#norm) - `--multiallelics=-` splits rows with multiple alts into multiple ref/alt rows, and normalises so variants from multiple files "match up". `--check-ref=s` sets the ref from the fasta (eg replacing "N"), and `--old-rec-tag` records the pre-normalisation record in an INFO field
+* `bcftools view --no-header` - strip the header (it gets re-attached to each split file below)
+* `vcf_clean_alts` (management command) - now that multi-allelics have been split, filter out bad alts while keeping the rest of the record
+* GNU `split` - split the VCF into chunks (`settings.VCF_IMPORT_FILE_SPLIT_ROWS`) so they can be processed in parallel. The `--filter` re-attaches the cleaned header and bgzips each chunk
 
-Any variants lost or modified in the above process are tracked with the following database records. 
+We deliberately **don't** deduplicate here: `bcftools norm --rm-dup` drops `--old-rec-tag`, so we'd
+lose the normalisation provenance ([bcftools issue #2225](https://github.com/samtools/bcftools/issues/2225)).
 
-* VCFSkippedContigs - contig name/num records skipped in from vcf_format_chrom
-* ModifiedImportedVariant - from vt decompose/normalize. Below shows a sample record which was inserted as "19:42398206 A>AGT":
+> Historical note: this used to be [vt](https://genome.sph.umich.edu/wiki/Vt) (decompose / normalize /
+> uniq). `NORM_TOOL_VT` survives as an enum value in `upload/models/models.py` so old imports still
+> report the tool they actually used.
 
-```
-old_multiallelic: '19:42398206:AGT/AGTGTGT/AGTGT'
-old_variant: '19:42398206:AGT/AGTGT'
-```
+Any variants lost or modified in the above process are tracked with the following database records.
+
+* `VCFSkippedContigs` - contig name/num records skipped by `vcf_clean_and_filter`
+* `ModifiedImportedVariant` - populated from the bcftools `--old-rec-tag` INFO field
+  (`ModifiedImportedVariant.BCFTOOLS_OLD_VARIANT_TAG`), whose format is
+  `CHR|POS|REF|ALT|USED_ALT_IDX`. This records the original multi-allelic / un-normalised
+  representation of each row.
+
 There is not yet any way to search or see these via the GUI (but they are being stored)
 
 ### Create Unknown Loci and Variants ###
 
-We use [Redis](https://redis.io/) to store Variant primary keys (in Postgres) by the variant hashe (ie "1_24929292_G_C"). This takes a few gigs of RAM but multiple workers can start up without loading any state and connect to it in parallel to check whether a variant has been seen before.
+Variant primary keys are looked up in Postgres via `snpdb.variant_pk_lookup.VariantPKLookup`. It
+batches lookups by contig + position and matches on a hash built in SQL (`position_ref_id_alt_id_svlen`),
+so a batch of coordinates resolves to existing `Variant` ids in a couple of queries.
 
-If a variant/locus is unknown, we write it to a file and launch jobs to insert them. Unknown insert jobs are run one at a time on the "variant_id_single_worker" queue to avoid race conditions (inserting multiple records, or Redis/database getting out of sync).
+If a variant/locus is unknown, we write it to a file and launch jobs to insert them. Unknown insert
+jobs are run one at a time on the "variant_id_single_worker" queue to avoid race conditions (inserting
+duplicate records).
 
-* Reads unknown variants csv checks again whether variant is in Redis (as the unknown variant generation tasks can run in parallel, and may have been inserted in another VCF since the file was written)
-* Writes unknowns to CSV, inserts into Postgres (Locus/Variants assigned an auto integer primary key)
-* Reads new Loci/Variants, inserts into Redis
+* Reads the unknown variants csv and re-checks whether the variant now exists (the unknown variant
+  generation tasks run in parallel, and it may have been inserted by another VCF since the file was written)
+* Writes remaining unknowns to CSV, inserts into Postgres (Locus/Variants assigned an auto integer primary key)
+
+> Historical note: the original implementation (`RedisVariantPKLookup`) kept variant hash → PK in
+> [Redis](https://redis.io/), which cost a few gigs of RAM. It was removed in August 2021 — Redis is
+> still used for the Django cache and as the Celery result backend, but no longer holds variant state.
 
 ### CheckStartAnnotationTask ###
 
@@ -57,14 +72,14 @@ Waits for the tasks in 'Unknown Variants' stage to finish.
 
 ### Schedule Parallel VCF Processing tasks ###
 
-Waits for all 'Unknown Variants' stage tasks to finish, so that we know every variant in the VCF file has been inserted into the database and is in Redis.
+Waits for all 'Unknown Variants' stage tasks to finish, so that we know every variant in the VCF file has been inserted into the database.
 
 Launch a task for each sub-vcf file made from GNU split.
 
 ### Process VCF File ###
 
 * Jobs run in parallel on sub-vcfs, uses [CyVCF2](https://github.com/brentp/cyvcf2)
-* Batch calls Redis to map from variant string -> integer primary key
+* Batch queries Postgres (via `VariantPKLookup`) to map from variant coordinate -> integer primary key
 * Writes out CSVs of CohortVariantZygosityCounts, launch tasks to insert them
 * Writes out VCF filter records
 

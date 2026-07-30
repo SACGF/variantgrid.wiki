@@ -21,3 +21,5 @@ Activate venv and install requirements:
 source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
+
+Keep it at ```.venv``` in the VariantGrid install dir - that is the standard location, and it's what [[Install system services]] and ```scripts/upgrade.sh``` use by default. On a server, create it as the ```variantgrid``` user so the services can read it.

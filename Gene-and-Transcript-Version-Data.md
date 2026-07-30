@@ -1,11 +1,14 @@
 ### Background
 
-See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution and have a spin-off project https://github.com/SACGF/cdot/ which collects transcripts in a JSON.gz format, and has loaders for both Python HGVS libraries
+See [[Transcript Versions and Python HGVS library discussion]] - HGVS resolution defaults to
+[biocommons hgvs](https://github.com/biocommons/hgvs) (with our [PyHGVS fork](https://github.com/SACGF/hgvs)
+as the legacy alternative, being retired), and both are fed by our spin-off project
+https://github.com/SACGF/cdot/ which collects transcripts in a JSON.gz format.
 
 ### Obtaining annotation files
 
-[[Download Transcript Version Data]] - quicker install from pre-generated files
-[[Generating Transcript Version Data]] - generate from public data
+Running `import_cdot_latest` (below) downloads pre-generated cdot files, which is what you want
+almost always. [[Generating Transcript Version Data]] covers generating them from public data yourself.
 
 ### Gene Annotation - install
 
@@ -14,7 +17,7 @@ The gene/transcript and gene/symbol or symbol for HGNC changes over time. When w
 Run the following to download the latest cdot data and insert into the database:
 
 ```
-python3 manage import_cdot_latest
+python3 manage.py import_cdot_latest
 ```
 
 
@@ -32,38 +35,54 @@ In VariantGrid, go to the annotation page, then version. In the grid at the bott
 
 ENSEMBL:
 
-* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 release 112](http://ftp.ensembl.org/pub/grch37/release-112/gff3/homo_sapiens/)
-* GRCh38, the release equals the VEP version [GRCh38 release 112](http://ftp.ensembl.org/pub/release-112/gff3/homo_sapiens/)
+* GRCh37 will probably remain frozen at v87 - eg see [GRCh37 GFF3 releases](http://ftp.ensembl.org/pub/grch37/)
+* GRCh38, the release equals the VEP version - eg see [GRCh38 GFF3 releases](http://ftp.ensembl.org/pub/)
 
 RefSeq:
 
 * In "Annotation Version" page, expand version and look for "Refseq" entry, eg: ```105.20220307 - GCF_000001405.25_GRCh37.p13_genomic.gff```
 
-### Gene Annotation Release - install for VEP 110
+### Gene Annotation Release - install
+
+Unlike `import_cdot_latest`, this needs a **single-release** cdot file, so you pick the file matching
+the VEP version you found above. Browse [cdot data releases](https://github.com/SACGF/cdot/releases)
+for the current `data_v*` tag and the exact filenames - the pattern is:
 
 ```
-# RefSeq GRCh37
+https://github.com/SACGF/cdot/releases/download/data_v${CDOT_DATA}/cdot-${CDOT_DATA}.<source-gff-name>.json.gz
+```
+
+Set `CDOT_DATA` to the latest cdot data release (the `cdot` library version in `requirements.txt` is a
+reasonable floor), then for each build/consortium you use:
+
+```
+export CDOT_DATA=0.2.30  # Check https://github.com/SACGF/cdot/releases for latest
 cd /tmp
-wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file cdot-0.2.26.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz --release=GRCh37_refseq_105_20220307
+
+# RefSeq GRCh37 - use the RefSeq release named on your Annotation Version page
+wget https://github.com/SACGF/cdot/releases/download/data_v${CDOT_DATA}/cdot-${CDOT_DATA}.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh37 --json-file /tmp/cdot-${CDOT_DATA}.GCF_000001405.25_GRCh37.p13_genomic.105.20220307.gff.json.gz --release=GRCh37_refseq_105_20220307
 
 # RefSeq GRCh38
-cd /tmp
-wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file /tmp/cdot-0.2.26.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz --release=GRCh38_refseq_40_RS_2023_10
+wget https://github.com/SACGF/cdot/releases/download/data_v${CDOT_DATA}/cdot-${CDOT_DATA}.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --json-file /tmp/cdot-${CDOT_DATA}.GCF_000001405.40_GRCh38.p14_genomic.RS_2023_10.gff.json.gz --release=GRCh38_refseq_40_RS_2023_10
 
 # Ensembl GRCh37 - 37 has been staying on release 87
-cd /tmp
-wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file /tmp/cdot-0.2.26.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz --release=GRCh37_ensembl_87
+wget https://github.com/SACGF/cdot/releases/download/data_v${CDOT_DATA}/cdot-${CDOT_DATA}.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh37 --json-file /tmp/cdot-${CDOT_DATA}.ensembl.Homo_sapiens.GRCh37.87.gff3.json.gz --release=GRCh37_ensembl_87
 
-# Ensembl GRCh38 - 38 updates with each Ensembl Release
-cd /tmp
-wget https://github.com/SACGF/cdot/releases/download/data_v0.2.26/cdot-0.2.26.ensembl.Homo_sapiens.GRCh38.112.gff3.json.gz
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file 
-/tmp/cdot-0.2.26.ensembl.Homo_sapiens.GRCh38.112.gff3.json.gz --release=GRCh38_ensembl_112
+# Ensembl GRCh38 - 38 updates with each Ensembl Release, so match your VEP version
+wget https://github.com/SACGF/cdot/releases/download/data_v${CDOT_DATA}/cdot-${CDOT_DATA}.ensembl.Homo_sapiens.GRCh38.116.gff3.json.gz
+python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --json-file /tmp/cdot-${CDOT_DATA}.ensembl.Homo_sapiens.GRCh38.116.gff3.json.gz --release=GRCh38_ensembl_116
 ```
+
+`--clear-obsolete` is also available to clear old transcripts.
 
 **Django Admin**
 
 In Django Admin, open "variant_annotation_version" then set "gene_annotation_release" to what was uploaded in the previous step, then save.
+
+## See also
+
+* [[Annotation Column Versions]] - a VEP/columns upgrade usually needs a matching gene annotation release
+* [[Generating Transcript Version Data]]

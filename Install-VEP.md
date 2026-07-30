@@ -87,13 +87,20 @@ If you have access to the servers, copy from:
 
 ```sacgf.ersa.edu.au:/data/sacgf/reference/VEP``` or a server ```/data/annotation/VEP```
 
-There are some scripts in VariantGrid git repo: ```annotation/annotation_data/vep_install``` to download the data for a particular genome build. The minimum you need is:
+There are download scripts in the VariantGrid git repo under ```annotation/annotation_data/```
+(```vep_download_37_and_38.sh```, ```vep_all_builds_download.sh``` and the per-build
+```vep_grch3*_data_download*.sh```) — see [[Install Annotation]].
+
+The minimum you need is the VEP cache for your VEP version and consortium, eg:
 
 ```
 echo "VEP Cache"
-wget ftp://ftp.ensembl.org/pub/release-97/variation/indexed_vep_cache/homo_sapiens_vep_97_GRCh37.tar.gz
-# tar xvfz homo_sapiens_vep_97_GRCh37.tar.gz
+export VEP_VERSION=116  # Match settings.ANNOTATION_VEP_VERSION
+wget https://ftp.ensembl.org/pub/release-${VEP_VERSION}/variation/indexed_vep_cache/homo_sapiens_refseq_vep_${VEP_VERSION}_GRCh38.tar.gz
+# tar xvfz homo_sapiens_refseq_vep_${VEP_VERSION}_GRCh38.tar.gz  # extract into ANNOTATION_VEP_CACHE_DIR
 ```
+
+Drop `_refseq` from the filename for the Ensembl cache.
 
 The data files for gnomAD are very large (500G GRCh37 and 800G for GRCh38) so we download them per-chromosome, pre-process them to shrink them down to around 4G each. See the ```gnomad_data.py``` script.
 
@@ -111,7 +118,12 @@ The easiest way is to get it going is to preserve the structure on our existing 
 
 ```
 python3 manage.py vep_version --genome-build=GRCh37
+python3 manage.py vep_data_check
 ```
 
-See also [[VEP troubleshooting]]
+### See also
+
+* [[VEP Troubleshooting]]
+* [[Install Annotation]]
+* [[Annotation Column Versions]] - which VEP version goes with which columns_version
 

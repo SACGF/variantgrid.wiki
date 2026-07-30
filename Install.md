@@ -1,4 +1,5 @@
-Tested on [Ubuntu 20.04 VM](https://www.linuxvmimages.com/images/ubuntu-2004/) and Ubuntu 21.10 and 22.04.03
+The dependency installer is tested on Ubuntu 20, 22, 24 and 26 (see the header of
+`scripts/install/ubuntu_install_dependencies.sh`). Instructions below assume a recent Ubuntu.
 
 You need Git to download the repo
 
@@ -20,7 +21,9 @@ git clone https://github.com/SACGF/variantgrid
 Variantgrid will have many of its settings in a file, typically looked for at
 `/etc/variantgrid/settings_config.json`
 This will include database passwords and other sensitive information that shouldn't be in source control.
-TODO - document what's required in settings_config.json as well as make a dummy settings_config.json that can be used as a basis.
+
+`config/settings_config.json` in the repo is a template you can copy as a starting point (the "Code"
+step below does this) — see [[Settings]] for what each section does.
 
 ### Server
 
@@ -40,14 +43,15 @@ git clone https://github.com/SACGF/variantgrid variantgrid
 ### Code
 
 ```
-# Installs dependencies via apt-get and PIP
+# Installs system dependencies via apt-get (Python packages are installed separately, into a venv)
 sudo variantgrid/scripts/install/ubuntu_install_dependencies.sh
 # Copy secret settings file
 sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
-Install venv, see [[Install-Python-venv]] )
+Now create the virtual environment and install the Python requirements — see [[Install Python venv]].
+Every `python3 manage.py ...` command below assumes you have activated it.
 
 If you are deploying to a server, create settings in "env" directory:
 
@@ -114,7 +118,7 @@ python3 manage.py createsuperuser
 ./scripts/upgrade.sh # Then run "auto", then afterwards any manual jobs
 ```
 
-Especially for production use, you'll need to adjust the [[settings]]
+Especially for production use, you'll need to adjust the [[Settings]]
 
 For MacOS see [[Install on MacOS]]
 
@@ -125,8 +129,7 @@ For MacOS see [[Install on MacOS]]
 
 ### Final Setup
 
-* [[Install-Python-venv]]
-* [[Install from database dump]] - Optionally download a 1.2G database dump and restore to save setup time
+* [[Install from database dump]] - Optionally restore a pre-built database dump to save setup time
 * [[Install system services]] - On a server
 * [[Run VariantGrid]] - Start the services and connect
 * [[Install Annotation]] - Download / install annotation data
@@ -138,4 +141,5 @@ For MacOS see [[Install on MacOS]]
 
 ### See also
 
-* [[Clone a VM]]
+* [[Install Python venv]]
+* [[Troubleshooting]]

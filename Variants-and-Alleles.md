@@ -2,6 +2,10 @@
 
 A GenomeBuild (eg GRCh37) has Contigs representing it's version of chromosome 1, 2, X etc). Some contigs are shared between multiple builds, eg HG19 is the same as GRCh37 except for MT and chrY. GRCh37 and GRCh38 share a MT contig.
 
+Supported builds are **GRCh37**, **GRCh38** and **T2T-CHM13v2.0** (each enabled per deployment via
+`settings.ANNOTATION[build]["enabled"]`). Shared contigs matter for [[Liftover]] — the
+`SAME_CONTIG` conversion tool reuses an existing Variant rather than converting.
+
 ![Contig schema](https://user-images.githubusercontent.com/763201/95948848-f23d6780-0e38-11eb-8f57-0a45fdf19dd9.png)
 
 ### Variant 

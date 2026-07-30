@@ -55,6 +55,6 @@ Whenever possible in the `<label>` provide the `for` attribute (the `id` of the 
 SCSS - (Sassy CSS) allows you to write css with some extra features and will be compiles to css so regular browsers can manage it.
 Even if you don't use the advanced features, the resulting css will be relatively minimised, comments removed etc. See vc_form.scss vs vc_form.css for an example.
 
-See [[SCSS]] for how we use it in variantgrid.
+See the SCSS section of [[Developer Setup and Tips]] for how we use it in variantgrid.
 
 _In future I'd like to migrate global.css, top_menu.css and branding.css all to scss_

@@ -24,14 +24,14 @@ We can adjust for these gaps if we have "cDNA_match" alignment information, but 
 
 https://github.com/biocommons/hgvs/
 
-Makes use of [Universal Transcript Archive](https://github.com/biocommons/uta/) - a collection of transcript versions aligned to different genomes (so may contain )
+Traditionally makes use of [Universal Transcript Archive](https://github.com/biocommons/uta/) - a collection of transcript versions aligned to different genomes.
 
 Pros:
 
 * Handles alignment gaps
 * UTA does its own alignments, meaning there are many transcript versions aligned to genome builds not in the "official" releases
 
-Cons:
+Cons (as of the original evaluation, all UTA-related):
 
 * Doesn't support Ensembl (very old data pre-versions), [See issue](https://github.com/biocommons/uta/issues/233)
 * UTA is missing many transcripts including the latest ones
@@ -51,14 +51,28 @@ Cons:
 * Doesn't support alignment gaps
 * Doesn't support a few HGVS features (n./m.)
 
-### Decision
+### Original decision
 
-Critically, we needed Ensembl transcripts, so had to go with PyHGVS.
+Critically, we needed Ensembl transcripts, so we started with PyHGVS.
 
-We fixed a number of bugs, added features and have generated as many transcripts as we can
+We fixed a number of bugs, added features and generated as many transcripts as we could.
 
-We intend to push our fixes and generated transcripts back out to the community (both Python libraries above)
+### cdot changed the answer
 
-### cdot
+We then created a way to distribute transcripts as gzipped JSON, with loader programs for both
+libraries - see the https://github.com/SACGF/cdot/ project.
 
-Later, we decided to create a way to distribute transcripts as gzipped JSON, and made loader programs for both libraries - see the https://github.com/SACGF/cdot/ project
+Every "con" above for biocommons was really a con of **UTA**, not of the library. Feeding biocommons
+from cdot instead removes all of them at once: we get Ensembl transcripts, the latest transcripts, and
+no dependency on a reachable Postgres UTA instance — while keeping biocommons' alignment-gap handling
+and fuller HGVS support, which is exactly where PyHGVS is weakest.
+
+### Current state
+
+`settings.HGVS_DEFAULT_METHOD = "biocommons_hgvs"` — biocommons (via our `hgvs-shim` package, fed by
+cdot) is the default converter. PyHGVS is still present as the `pyhgvs` converter, and a `combo`
+converter runs both and compares results.
+
+**PyHGVS is being retired.** The plan is to remove the PyHGVS converter and the `combo` checker and run
+biocommons only, so treat the PyHGVS path as legacy — see
+[[HGVS cDNA and genomic coordinate conversion]] for the interface new work should go through.

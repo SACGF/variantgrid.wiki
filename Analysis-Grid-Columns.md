@@ -1,8 +1,8 @@
-Clicking on [[Analysis Nodes]] shows that node's [Django queryset](https://docs.djangoproject.com/en/3.1/ref/models/querysets/) 
+Clicking on [[Analysis Nodes]] shows that node's [Django queryset](https://docs.djangoproject.com/en/stable/ref/models/querysets/) 
 
 ## Joining from Variant
 
-The queryset is of type ```snpdb.Variant`` queryset, so all columns must be reachable from there via joins using Django's "double__underscore" type syntax. You only ever want 1 row returned for each Variant, so the relationships must either be OneToOne or restricted with a filter (eg FilteredRelation)
+The queryset is of type ```snpdb.Variant``` queryset, so all columns must be reachable from there via joins using Django's "double__underscore" type syntax. You only ever want 1 row returned for each Variant, so the relationships must either be OneToOne or restricted with a filter (eg FilteredRelation)
 
 ## Columns
 

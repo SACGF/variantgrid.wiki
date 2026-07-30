@@ -1,6 +1,6 @@
 ## General Views
 
-If performing an action via a POST, redirect back to the GET version as per https://en.ryte.com/wiki/Post-Redirect-Get
+If performing an action via a POST, redirect back to the GET version as per [Post/Redirect/Get](https://en.wikipedia.org/wiki/Post/Redirect/Get)
 e.g. at the end of the if POST code `return HttpResponseRedirect(reverse("classification_import_upload"))`
 Note you can still communicate the results of the POST via `messages`.
 
@@ -21,9 +21,15 @@ As well as making it obvious that the button applies to that input field, hittin
 
 If there's static text on a page that the user could learn, put in in `<p class="text-info">Text goes here</p>`
 
+## Imports
+
+All imports go at the top of the file. Don't add inline imports inside functions, methods or
+conditional blocks. The only legitimate reason is to break a genuine circular import cycle — and in that
+case flag the cycle rather than quietly papering over it.
+
 ## Admin Pages
 
-See clinvar_export_admin.py for some good examples
+See `classification/admin/clinvar_export_admin.py` for some good examples
 Using standard @admin.register(Model) decoration to mark a class as admin instead of admin.site.register
 
 Defining has_add_permission, has_change_permission, has_delete_permission there’s a lot of models where it makes no sense for a user to manually create one, and removing unnecessary permissions tidies up the admin UI a little.
@@ -33,7 +39,7 @@ Providing standard filters without needing to create a whole filter class, e.g.
 list_filter = (('status', AllValuesChoicesFieldListFilter), ('clinvar_key', admin.RelatedFieldListFilter))
 ```
 
-Making all the admin classes extend ModelAdminBasics which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor. In addition extending this class will allow you to use the decorator
+Making all the admin classes extend `ModelAdminBasics` (`snpdb/admin_utils.py`) which is normally pretty good at marking fields you should never edit as readonly, provides a JSON editor. In addition extending this class will allow you to use the decorator
 ```
 @admin_action("Validate It")
 def validate_it(self, request, queryset):
@@ -50,7 +56,8 @@ See ClassificationAdmin for an example where created_detailed and modified_detai
 
 Use of TabularInline to show child objects on the view from a parent object
 
-Overriding get_form to mark some fields as AdminTextInputWidget (stops them from being a. full text area).
+Overriding get_form to mark some fields as Django's `AdminTextInputWidget`
+(`django.contrib.admin.widgets`) - stops them from being a full text area.
 Note that the model ClinVarExportBatch has
 ```
     class Meta:

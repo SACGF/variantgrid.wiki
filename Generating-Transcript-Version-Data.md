@@ -1,44 +1,52 @@
 ### Background
 
-See [[Transcript Versions and Python HGVS library discussion]] - we use a [modified version of PyHGVS](https://github.com/SACGF/hgvs) for HGVS resolution and have a spin-off project https://github.com/SACGF/cdot/ which collects transcripts in a JSON.gz format, and has loaders for both Python HGVS libraries
+See [[Transcript Versions and Python HGVS library discussion]] - transcript data is distributed as
+gzipped JSON by our spin-off project https://github.com/SACGF/cdot/, which has loaders for both Python
+HGVS libraries.
 
-## Gene Annotation Release
+**You probably don't need this page.** Pre-generated cdot files are published as
+[cdot data releases](https://github.com/SACGF/cdot/releases), and
+`python3 manage.py import_cdot_latest` downloads and imports them for you — see
+[[Gene and Transcript Version Data]]. Generate your own only if you need a build/release cdot doesn't
+publish.
 
-To get the single GTF into the right format, you need to run "cdot_json.py merge_historical" on a single file.
+## Generating from scratch
 
-## VEP 100 data files
+The authoritative instructions live with cdot, since that's where the tooling is:
+[cdot - Create data from scratch](https://github.com/SACGF/cdot/wiki/Create-data-from-scratch).
 
-These are the GTFs used in VEP v100. This expects the default files from cdot have already been generated (eg ```all_transcripts.sh```)
+The general shape is:
 
-```
-# RefSeq GRCh37
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh37 --output cdot-0.2.5.refseq.grch37.release_105.20190906.json.gz GCF_000001405.25_GRCh37.p13_genomic.105.20190906.gff.json.gz
+1. Download the RefSeq/Ensembl GFF/GTFs you want (`all_transcripts.sh` in cdot's
+   `generate_transcript_data` fetches the standard set).
+2. Convert each to cdot JSON.
+3. Merge them.
 
-# RefSeq GRCh38
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh38 --output cdot-0.2.5.refseq.grch38.109.20190607.json.gz GCF_000001405.39_GRCh38.p13_genomic.109.20190607.gff.json.gz
+Two different outputs are needed for the two different jobs:
 
-# Ensembl GRCh37 - 37 has been staying on release 87
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh37 --output cdot-0.2.5.ensembl.grch37.release_87.json.gz Homo_sapiens.GRCh37.87.gff3.json.gz
+* **Merged / historical** — many GFFs merged together, keeping the latest version of each transcript.
+  This is what HGVS resolution uses, so it can resolve historical transcript versions.
+* **Single release** — one GFF only. This is what a **GeneAnnotationRelease** is built from, so gene
+  list filters give stable results for a given annotation version. Produced by running
+  `cdot_json.py merge_historical` over a single file:
 
-# Ensembl GRCh38 - 38 updates with each Ensembl Release
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh38 --output cdot-0.2.5.ensembl.grch38.release_100.json.gz Homo_sapiens.GRCh38.100.gff3.json.gz
-```
+  ```
+  ${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical \
+      --genome-build=GRCh38 \
+      --output cdot-${CDOT_DATA}.ensembl.Homo_sapiens.GRCh38.116.gff3.json.gz \
+      Homo_sapiens.GRCh38.116.gff3.json.gz
+  ```
 
-## VEP 106 data files
+Which releases to pick for each build:
 
-```
-# TODO: RefSeq
+* **Ensembl GRCh37** - has stayed on release 87
+* **Ensembl GRCh38** - the release matches the VEP version
+* **RefSeq** - see the "Refseq" entry on your Annotation Version page,
+  eg `105.20220307 - GCF_000001405.25_GRCh37.p13_genomic.gff`
 
-# Ensembl GRCh37 - 37 has been staying on release 87
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh37 --output cdot-0.2.5.ensembl.grch37.release_87.json.gz Homo_sapiens.GRCh37.87.gff3.json.gz
-
-# Ensembl GRCh38 - 38 updates with each Ensembl Release
-${CDOT_DIR}/generate_transcript_data/cdot_json.py merge_historical --genome-build=GRCh38 --output cdot-0.2.5.ensembl.grch38.release_106.json.gz Homo_sapiens.GRCh38.106.gff3.json.gz
-```
-
+Then import with `import_gene_annotation --release=...` — see [[Gene and Transcript Version Data]].
 
 ### See also
 
-[SACGF fork of PyHGVS library](https://github.com/SACGF/hgvs) to handle alignment gaps (this is in VariantGrid requirements.txt)
-
-[cdot](https://github.com/SACGF/cdot) - Generate JSON.gz from GTF files, and provide loaders for each HGVS library
+* [cdot](https://github.com/SACGF/cdot) - generate JSON.gz from GTF files, and loaders for each HGVS library
+* [SACGF fork of PyHGVS](https://github.com/SACGF/hgvs) - legacy converter, being retired

@@ -1,105 +1,191 @@
 # Background
 
-We need to change how annotation works, to be able to upgrade it on different systems.
+Annotation data (VEP version, plugin data files, dbNSFP release etc) is upgraded independently on
+different deployments. "Columns version" is the knob that lets one codebase serve deployments with
+different annotation data on disk.
 
-This is driven by:
+It is driven per genome build by:
 
 ```
-settings.ANNOTATION["GRCh37"][""columns_version"] = 3
+settings.ANNOTATION["GRCh37"]["columns_version"] = 5
 ```
 
-This affects how the VEP command line is built via ```ColumnVEPField.min_vep_columns_version``` and ```ColumnVEPField.max_vep_columns_version```(and a few if statements)
+This controls which columns VariantGrid asks VEP for, and therefore how the VEP command line is built.
+
+### Where the column definitions live
+
+Column definitions used to be `ColumnVEPField` database rows populated by data migrations. That model
+was deleted (`annotation/migrations/0129_delete_columnvepfield.py`) — the definitions are now **code**,
+in `annotation/vep_columns.py`:
+
+* `VEPColumnDef` — a frozen dataclass mapping a VEP CSQ / plugin / custom output field to one or more
+  `VariantGridColumn` destinations.
+* `VEP_COLUMNS` — the tuple of every definition.
+* Each def gates itself with `min_columns_version` / `max_columns_version` (and
+  `min_vep_version` / `max_vep_version` where a column needs a particular VEP release).
+* `VEPColumnDef.applies_to()` decides whether a column is in play for a given columns version, VEP
+  version, genome build and pipeline type; `has_data_files()` drops a column when the matching
+  `vep_config` data file isn't configured.
+
+`annotation/vep_annotation.get_vep_command()` reads these to assemble the command line.
+
+Adding a column is now a code change plus a model migration — see
+[[Variant Annotation - adding new columns]].
+
+# Version history
 
 ### Columns Version 1
 
-This is for legacy versions before columns_version 2, ie what VG3 is using
+Legacy, pre-dating columns_version 2 (ie what VG3 used). dbNSFP "most damaging" fields.
 
 ### Columns Version 2
 
-May 2022, for new pathogenicity prediction tools.
+May 2022. New pathogenicity prediction tools, dbNSFP rankscores.
 
-# Columns Version 3
+### Columns Version 3
 
-December 2023
+December 2023, VEP 110.
 
-[[Install VEP]] version 110
+Added: `alphamissense_rankscore, gnomad_faf95, gnomad_faf99, gnomad_fafmax_faf95_max,
+gnomad_fafmax_faf99_max, gnomad_mid_af, gnomad_non_par, gnomad_xy_ac, gnomad_xy_af, gnomad_xy_an,
+gnomad_hemi_count, mavedb_score, mavedb_urn`. gnomAD v4 became the GRCh38 frequency source.
 
-In plugins dir, 
+### Columns Version 4
+
+VEP 115. The "raw scores" release — see issue #1625.
+
+Canonical summary (from `annotation/tests/test_annotation_vcf.py`): *columns_version 4 = VEP 115 +
+dbNSFP 5.3.1a + gnomAD 4.1 + masked SpliceAI + MaveDB 2026-04-30.*
+
+* **dbNSFP 4.5a → 5.3.1a**, and pathogenicity predictions moved from rankscores to raw scores. The
+  old rankscore columns are capped at `max_columns_version=3`; the raw-score columns are gated
+  `min_columns_version=4`. Rankscores are hidden by default on new deployments via
+  `settings.ANNOTATION_SHOW_LEGACY_RANKSCORES = False` — deployments that already had rankscore data
+  set it `True` (a value that was already populated is always displayed regardless of the flag).
+* **SpliceAI raw → masked** scores.
+* **gnomAD 4.0 → 4.1** on GRCh38.
+* **denovo-db** added as a `--custom` source (`denovo_db_pubmed_ids`, `denovo_db_primary_phenotypes`,
+  `denovo_db_case_count`, `denovo_db_control_count`).
+* `gerp_pp_rs` and `interpro_domain` re-sourced from dbNSFP 5.x.
+* **MaveDB** data updated to the 2026-04-30 release.
+* Conservation bigwig `_max` columns (these are gated on `min_vep_version=112` rather than on
+  columns_version).
+
+### Columns Version 5
+
+VEP 116. New plugins — see issue #1638.
+
+* **ProtVar** (all builds) — `protvar_stability`, `protvar_pocket`, `protvar_int`
+* **Open Targets** (GRCh38) — `open_targets_gwas_l2g_score`, `open_targets_gwas_gene_id`,
+  `open_targets_gwas_diseases`, `open_targets_study_type`, `open_targets_study_id`,
+  `open_targets_variant_id`, `open_targets_qtl_gene_id`, `open_targets_qtl_biosample`
+* **EVE / popEVE** (GRCh38, VEP >= 116) — `eve_score`, `eve_class`, `popeve_score`
+* **PromoterAI** (GRCh38, VEP >= 116) — `promoter_ai_score`, `promoter_ai_tss_pos`
+
+Schema migration: `annotation/migrations/0156_vep116_plugin_fields.py`.
+
+# Configuring your deployment
+
+The package default `ANNOTATION` in
+`variantgrid/settings/components/annotation_settings.py` ships the **latest** annotation
+(currently `columns_version` 5, `ANNOTATION_VEP_VERSION = "116"`), so a new deployment that has
+downloaded current annotation data needs no annotation settings at all.
+
+Deployments that haven't loaded the newer data pin themselves **back** from their
+`variantgrid/settings/env/<hostname>.py`. Two helpers are provided, and the caller is also
+responsible for keeping `ANNOTATION_VEP_VERSION` on its historical value:
+
+```python
+# Have the columns_version 4 data but not VEP 116 + its plugin data
+ANNOTATION_VEP_VERSION = "115"
+ANNOTATION_VEP_VERSION_DIR = os.path.join(ANNOTATION_VEP_BASE_DIR, "vep_code", ANNOTATION_VEP_VERSION)
+ANNOTATION_VEP_CODE_DIR = os.path.join(ANNOTATION_VEP_VERSION_DIR, "ensembl-vep")
+ANNOTATION_VEP_PLUGINS_DIR = os.path.join(ANNOTATION_VEP_VERSION_DIR, "plugins")
+pin_annotation_to_columns_version_4(ANNOTATION)
+```
+
+```python
+# Only have the older columns_version 3 data
+ANNOTATION_VEP_VERSION = "110"
+ANNOTATION_VEP_VERSION_DIR = os.path.join(ANNOTATION_VEP_BASE_DIR, "vep_code", ANNOTATION_VEP_VERSION)
+ANNOTATION_VEP_CODE_DIR = os.path.join(ANNOTATION_VEP_VERSION_DIR, "ensembl-vep")
+ANNOTATION_VEP_PLUGINS_DIR = os.path.join(ANNOTATION_VEP_VERSION_DIR, "plugins")
+pin_annotation_to_columns_version_3(ANNOTATION)
+```
+
+See `variantgrid/settings/env/_settings_template.py` for the copy/paste version, and
+`env/shariantcommon.py` / `env/runx1db2.py` for live examples.
+
+Individual builds can sit on different versions — the packaged `T2T-CHM13v2.0` config is
+`columns_version` 3 while GRCh37/GRCh38 are on 5.
+
+# Upgrading to a new columns version
+
+1. Install the VEP version for the target columns version ([[Install VEP]]) and download the
+   annotation data ([[Install Annotation]]).
+2. Check the data files are all present:
+
+   ```
+   python3 manage.py vep_data_check
+   ```
+
+   To verify file *contents* where a checksum manifest exists, go to the build's annotation data
+   directory (something like `cd /data/annotation/VEP/annotation_data`) and run the matching file
+   from `${VARIANTGRID_DIR}/annotation/annotation_data/md5sum_check/`, eg:
+
+   ```
+   md5sum -c ${VARIANTGRID_DIR}/annotation/annotation_data/md5sum_check/vep_110_columns_version3_md5sum.txt
+   ```
+
+3. Pull / migrate, then update transcripts:
+
+   ```
+   python3 manage.py import_cdot_latest
+   ```
+
+4. Raise (or remove the pin on) `columns_version` and `ANNOTATION_VEP_VERSION` in your settings file.
+5. Confirm VEP itself runs:
+
+   ```
+   python3 manage.py vep_version --genome-build=GRCh37
+   ```
+
+6. Re-annotate. Create a new annotation version and let the scheduler work through it in the
+   background while the system stays usable:
+
+   ```python
+   from annotation.tasks.annotation_scheduler_task import annotation_scheduler
+   annotation_scheduler(active=False)
+   ```
+
+   For large re-annotations you can run VEP on another machine entirely — see
+   [[External Annotation]].
+
+### Gene annotation release
+
+A columns/VEP upgrade usually wants a matching **GeneAnnotationRelease** so gene/symbol mappings stay
+consistent. See [[Gene and Transcript Version Data]] for the current commands, then in Django Admin
+open `variant_annotation_version` and set `gene_annotation_release` to what you loaded.
+
+Gene-level annotation from dbNSFP:
 
 ```
-# Replace with bugfixed version
-rm MaveDB.pm
-wget https://raw.githubusercontent.com/Ensembl/VEP_plugins/main/MaveDB.pm
+python3 manage.py import_dbnsfp_gene_annotation --dbnsfp-version=5.3 /data/annotation/incoming/dbNSFP5.3_gene.complete.gz
 ```
 
-This added new fields: ```alphamissense_rankscore, gnomad_faf95, gnomad_faf99, gnomad_fafmax_faf95_max, gnomad_fafmax_faf99_max, gnomad_mid_af, gnomad_non_par, gnomad_xy_ac, gnomad_xy_af, gnomad_xy_an, gnomad_hemi_count, mavedb_score, mavedb_urn```
-
-### Data
-
-To make sure the files are there:
-```
-python3 manage.py vep_data_check
-```
-
-To check contents of files, go to the directory where GRCh37/GRCh38 annotation data is (something like  ```cd /data/annotation/VEP/annotation_data```)
-
-Then run:
-
-```
-md5sum -c ${VARIANTGRID_DIR}/annotation/annotation_data/md5sum_check/vep_110_columns_version3_md5sum.txt
-```
-
-
-Upgrade steps:
-
-* Pull / migrate
-```./annotation/annotation_data/cdot_update.sh```
-
-# Gene Annotation Release to match VEP 110
-
-### RefSeq
-
-```
-cd /tmp
-wget https://github.com/SACGF/cdot/releases/download/data_v0.2.22/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
-python3 manage.py import_gene_annotation --annotation-consortium=RefSeq --genome-build=GRCh38 --release refseq_110_grch38 --json-file /tmp/cdot-0.2.22.GCF_000001405.40_GRCh38.p14_genomic.110.gff.json.gz
-```
-
-### Ensembl
-
-```
-
-python3 manage.py import_gene_annotation --annotation-consortium=Ensembl --genome-build=GRCh38 --release ensembl_110_grch38 --json-file /tmp/cdot-0.2.22.ensembl.Homo_sapiens.GRCh38.110.gff3.json.gz
-```
-
-New ontology
+Ontology:
 
 ```
 python3 manage.py ontology_import --hgnc_sync --mondo ${OD}/mondo.json --hpo ${OD}/hp.owl --biomart ${OD}/mart_export.txt --phenotype_to_genes ${OD}/phenotype_to_genes.txt --gencc ${OD}/gencc-submissions.csv
 ```
 
-Gene Annotation
+Then in Admin create a new gene annotation version using the latest data for each build, and check
+the latest annotation version picked it up (it should be auto-linked).
 
-```
-python3 manage.py import_dbnsfp_gene_annotation --dbnsfp-version=4.5 /data/annotation/incoming/dbNSFP4.5_gene.complete.gz
-```
+## See also
 
-In Admin, create a new gene annotation version using latest stuff for 37/38 (remember to match gene annotation release)
-
-Then in admin go and double check the latest annotation version - it should have been auto linked with gene annotation version
-
-—---------
-In settings files:
-
-Change columns_version = 3
-Edit the 
-```
-ANNOTATION[BUILD_GRCH37]["vep_config"].update({
-```
-
-
-
-```
-from annotation.tasks.annotation_scheduler_task import annotation_scheduler
-annotation_scheduler(active=False)  # This runs it in the background while can still use the system as is
-```
+* [[Install VEP]]
+* [[Install Annotation]]
+* [[VEP]]
+* [[External Annotation]]
+* [[Variant Annotation - adding new columns]]

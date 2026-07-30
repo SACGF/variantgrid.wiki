@@ -1,10 +1,18 @@
 Go through the "urls.py" and look for ```DatabaseTableView```, copy/paste the URL names.
 
-```_test_datatable_urls``` - Hits the URLS and ```?dataTableDefinition=1```
+Helpers on ```URLTestCase``` (```library/django_utils/unittest_utils.py```):
 
-```_test_datatables_grid_list_urls``` - If you grid uses permissions, you can add some objects with a user permission, then verify the object appears on the grid for the user, and doesn't appear on the grid for a different user
+* ```_test_urls``` - hits URLs and checks the status code
+* ```_test_datatable_urls``` - hits the URLs with ```?dataTableDefinition=1```
+* ```_test_datatables_grid_urls_contains_objs``` - if your grid uses permissions, you can add some
+  objects with a user permission, then verify the object appears on the grid for the user, and doesn't
+  appear on the grid for a different user
+* ```_test_jqgrid_urls_contains_objs``` - the same thing for legacy jqGrid grids
+* ```_test_autocomplete_urls``` - autocomplete views
 
-Call the file "test_urls.py", have the test class inherit from ```URLTestCase``` below is an example from "classification" app
+Call the file "test_urls.py" (some apps put it under a ```tests/utils/``` subdir, eg
+```classification/tests/utils/test_urls.py```), have the test class inherit from ```URLTestCase```.
+Below is an example from the "classification" app:
 
 ```
 class Test(URLTestCase):
@@ -40,9 +48,13 @@ class Test(URLTestCase):
         self._test_urls(GRID_LIST_URLS, self.user_owner)
 
     def testDataTablesGridListPermission(self):
-        self._test_datatables_grid_list_urls(self.PRIVATE_GRID_LIST_URLS, self.user_owner, True)
+        self._test_datatables_grid_urls_contains_objs(self.PRIVATE_GRID_LIST_URLS, self.user_owner, True)
 
     @prevent_request_warnings
     def testDataTablesGridListNoPermission(self):
-        self._test_datatables_grid_list_urls(self.PRIVATE_GRID_LIST_URLS, self.user_non_owner, False)
+        self._test_datatables_grid_urls_contains_objs(self.PRIVATE_GRID_LIST_URLS, self.user_non_owner, False)
 ```
+
+## See also
+
+* [[Testing]]

@@ -16,11 +16,12 @@ We make use of the library [Django Auth LDAP](https://django-auth-ldap.readthedo
 ```
 # Ubuntu
 apt-get install libsasl2-dev libldap2-dev libssl-dev
-# RHEL 7
-yum install openldap-devel
+# RHEL / Rocky / Alma
+dnf install openldap-devel
 
-# Python
-python3.8 -m pip install django-auth-ldap
+# Python - install into the VariantGrid venv (see [[Install Python venv]])
+source .venv/bin/activate
+uv pip install django-auth-ldap
 ```
 
 ## Network setup
@@ -32,24 +33,24 @@ You need **auth_server** (looks like "auth/ldap/ad.yourcompany.com") and  **ldap
 Once you have that, try the command line program:
 
 ```
-export AUTH_SERVER="had.sa.gov.au"
-export LDAP_SEARCH_BASE="OU=People,dc=had,dc=sa,dc=gov,dc=au"
-export USERNAME=ihidlaw  # Use your own username here..
-export FULL_USERNAME="had\\${USERNAME}"
-export PASSWORD=enter_your_password_here
+export AUTH_SERVER="ad.yourcompany.com"
+export LDAP_SEARCH_BASE="OU=People,dc=yourcompany,dc=com"
+export DOMAIN=YOURDOMAIN
+export USERNAME=your_username  # Use your own username here..
+export FULL_USERNAME="${DOMAIN}\\${USERNAME}"
+read -s PASSWORD  # avoids putting your password in shell history
 
 # Note: You use your username/password above, but below we will change what we are looking for to find info on others:
 
-export EMAIL_TO_SEARCH_FOR=evelyn.collen@sa.gov.au
+export EMAIL_TO_SEARCH_FOR=someone@yourcompany.com
 ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})"
 ```
 
 The "(key=value)" at the end is a search term (and search only returns 1 user in this case). This should display information about user and groups. Be sure to note **sAMAccountName** (```| grep sAMAccountName```) - this is what you use to login to VariantGrid:
 
 ```
-export EMAIL_TO_SEARCH_FOR=evelyn.collen@sa.gov.au
 ldapsearch -x -LLL -h ${AUTH_SERVER} -D ${FULL_USERNAME} -w ${PASSWORD} -b"${LDAP_SEARCH_BASE}" "(mail=${EMAIL_TO_SEARCH_FOR})" | grep sAMAccountName
-sAMAccountName: impecol
+sAMAccountName: someuser
 ```
 
 ## How Django LDAP works ## 

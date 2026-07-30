@@ -18,7 +18,7 @@ pg_dump snpdb | gzip > /mnt/database_dumps/vg-dump-$(date --iso).sql.gz
 sudo su postgres
 # Create database as per 
 echo "drop database snpdb;" | psql
-psql < ${vg_dir}/dbscripts/pgsql_database_create.sql
+psql < ${VARIANTGRID_DIR}/scripts/dbscripts/pgsql_database_create.sql
 zcat /mnt/database_dumps/181023_vg_dot_com_dump.gz | psql -d snpdb
 ```
 
@@ -40,7 +40,7 @@ chown postgres /data/backup/pg_log_archive
 Major elements of the configuration of the postgresql.conf file (in /etc):
 
 ```
-wal_level = replica # use 'archive' for Postgres < v.10
+wal_level = replica
 archive_mode = on # Enables the wal files to be archived
 
 # instructs the wal archive process to copy wal files to /data/backup/pg_log_archive
@@ -59,7 +59,7 @@ cp ${VARIANTGRID_DIR}/scripts/backup/local_pg.env /data/backup/scripts
 chown postgres -r /data/backup/scripts
 ```
 
-Backup script: ```${VARIANTGRIDDIR}/scripts/backup_pg.sh```
+Backup script: ```${VARIANTGRID_DIR}/scripts/backup/backup_pg.sh```
 
 * The script has an environment file (local_pg.env) which sets the location of the backup files, the archived wal files and the IP address of the server to be backed up (local so 127.0.0.1)
 * The first step taken by the script is to copy the archived wal files into a timestamped folder and archive them as tar.gz. 
@@ -90,26 +90,39 @@ crontab -l;cat ${VARIANTGRID_DIR}/scripts/backup/crontab_command.txt | crontab -
 
 ### Restore Process
 
+> **Postgres 12+ note:** `recovery.conf` was **removed in PostgreSQL 12**. Recovery settings now go in
+> `postgresql.conf` (or a file it includes), and you signal recovery by creating an empty
+> `recovery.signal` file in the data directory. Instructions below use the current form — if you're
+> following an older runbook that writes `recovery.conf`, Postgres 12+ will refuse to start.
+
 ```
+export PG_VERSION=16  # your major version
+export PGDATA=/var/lib/postgresql/${PG_VERSION}/main
+
 # base db files
-tar xvf /data/backup/db_file_backup/[timestamp]/base.tar -C /var/lib/postgresql/10/main
+tar xvf /data/backup/db_file_backup/[timestamp]/base.tar -C ${PGDATA}
 # wal files
-tar xvf /data/backup/db_file_backup/[timestamp]/pg_wal.tar -C /var/lib/postgresql/10/main
+tar xvf /data/backup/db_file_backup/[timestamp]/pg_wal.tar -C ${PGDATA}
 ```
 
 This restores the database to the time that the main backup was taken
 
-To restore wal files to the last archive point:
-
-create a recovery.conf file in the main folder of the postgresql applications
+To restore wal files to the last archive point, add to `postgresql.conf`:
 
 ```
-nano /data/postgresql/recovery.conf
-# in this file place the following line:
-restore_command = ‘cp /data/backup/pg_log_archive/%f %p’
+restore_command = 'cp /data/backup/pg_log_archive/%f %p'
 ```
 
-Starting up postgresql will then automatically restore the database to the last archive point. The application will apply each write ahead log in order until all are applied. If any are missing since the last checkpoint then the restore will fail.
+then create the signal file and start postgres:
+
+```
+sudo -u postgres touch ${PGDATA}/recovery.signal
+systemctl start postgresql
+```
+
+Postgres will apply each write ahead log in order until all are applied. If any are missing since the
+last checkpoint then the restore will fail. When recovery finishes, Postgres removes `recovery.signal`
+itself and comes up read/write.
 
 To restore to a point in time you need to find the correct archive of wal files. As these are collected and backed up at the same time as the next backup, they are in a tar.gz file with the next timestamp on it.
 
@@ -119,14 +132,16 @@ To restore the archived wal files:
 tar xvf /data/backup/pg_log_archive/[timestamp+1]/wal_backup.tar
 ```
 
-create a recovery.conf file in the main folder of the postgresql applications
+then in `postgresql.conf`:
+
 ```
-nano /data/postgresql/recovery.conf
-# in this file place the following lines:
-restore_command = ‘cp /data/backup/pg_log_archive/[timestamp+1]/%f %p’
-recovery_target_time = ‘2018-08-06 17:15:00 ACST’
+restore_command = 'cp /data/backup/pg_log_archive/[timestamp+1]/%f %p'
+recovery_target_time = '2018-08-06 17:15:00 ACST'
 ```
 
-Start the Database application and it will apply the write ahead logs up until the requested time, or until the logs end. Again if there are gaps in the logs then the restore process will fail.
+Create `recovery.signal` and start Postgres — it will apply the write ahead logs up until the requested
+time, or until the logs end. Again if there are gaps in the logs then the restore process will fail.
+
+(Note the quotes above must be plain ASCII `'` — curly quotes will fail to parse.)
 
 

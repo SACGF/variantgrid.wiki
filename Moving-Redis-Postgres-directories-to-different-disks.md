@@ -61,7 +61,8 @@ sudo bash
 
 # as root
 service postgresql stop
-cd /var/lib/postgresql/9.4
+export PG_VERSION=16  # your major version - ls /var/lib/postgresql to check
+cd /var/lib/postgresql/${PG_VERSION}
 cp -aRv main /mnt/postgresql
 mv main main.OLD
 su postgres

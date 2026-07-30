@@ -33,15 +33,23 @@ Each app/URL is looked up as a key in the settings dictionary, so you can make i
 
 ### Urls
 
-Instead of ```path``` and ```re_path```, use ```perm_path``` and ```re_perm_path```
+In your app's `urls.py`, import `path` and `re_perm_path` from `variantgrid.perm_path` instead of from
+Django. Our `path` shadows Django's `django.urls.conf.path` deliberately, so existing `path(...)` calls
+get the permission behaviour with no change at the call site:
 
+```python
+from variantgrid.perm_path import path, re_perm_path
+
+urlpatterns = [
+    path('classifications', views.classifications, name='classifications'),
+    re_perm_path(r'api/classifications/dbsnp/(?P<dbsnp_string>rs[a-zA-Z0-9\-]+)', views_rest.VariantClassificationForDbSNPView.as_view()),
+]
 ```
-    perm_path('classifications', views.classifications, name='classifications'),
-    re_perm_path('api/classifications/dbsnp/(?P<dbsnp_string>rs[a-zA-Z0-9\-]+)', views_rest.VariantClassificationForDbSNPView.as_view()),
 
-```
-
-These look in the settings, and if the url is not enabled (```URLS_NAME_REGISTER[name] == False```) then it sets the view for that URL route ```defaults.permission_denied```  (```urls.urlpatterns``` errors on None)
+These look in the settings, and if the url is not enabled (```URLS_NAME_REGISTER[name] == False```)
+then the view is wrapped in `library.django_utils.require_superuser` — so it's inaccessible to normal
+users, but an admin can still reach it for debugging. A route with no `name` can't be looked up in
+`URLS_NAME_REGISTER`, so it is always registered and logs a warning.
 
 ### Templates
 

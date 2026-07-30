@@ -27,3 +27,20 @@ We can handle these rare cases by shifting variants classified as pathogenic out
 This is easily done as you perform the import, but is slightly difficult when you classify a variant afterwards. In that case, you have to move the genotype info for that variant from the "common" partition to the "uncommon" one for each VCF that contains it.
 
 We don't have to worry about moving a variant from "uncommon" back to common if the classification is withdrawn, as the population filters are still applied, and the overhead will be tiny.
+
+### Implementation
+
+The threshold and data files are configured per build in `settings.VCF_IMPORT_COMMON_FILTERS`
+(`gnomad_af_min` is 0.05 for GRCh37, GRCh38 and T2T-CHM13v2.0), and the gnomAD AF is attached during
+import as the `VCF_IMPORT_COMMON_FILTER_INFO` INFO field.
+
+`snpdb.CohortGenotypeCommonFilterVersion` records the filter actually used to build a partition:
+
+* `gnomad_version` and `additional_gnomad_versions` — this is **provenance of the data on disk**, fixed
+  when the partition was built, not config. A variant only lives in the "common" partition if it is
+  AF > `gnomad_af_min` in **all** of those versions (ie the intersection), so a common partition stays
+  valid across a gnomAD upgrade.
+* `gnomad_af_min` — the threshold used
+* `clinical_significance_max` — the classification level that pulls a variant back out of "common"
+
+Utilities are in `snpdb/common_variants.py`. See also [[Data partitioning]] and [[Genotype Queries]].

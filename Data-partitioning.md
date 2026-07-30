@@ -4,9 +4,24 @@ This makes queries much faster (the optimiser jumpst to the partition instead of
 
 ### Postgres implementation
 
-We use [PostgreSQL partitioning via inheritance](https://www.postgresql.org/docs/10/ddl-partitioning.html#DDL-PARTITIONING-IMPLEMENTATION-INHERITANCE) which means we have to explicitly manage creating and inserting data into partitions. 
+Two partitioning approaches coexist in the codebase.
 
-Declarative Partitioning manages data insertion according to constraints, and was introduced in Postgres 10 but didn't support foreign keys (which we need). Postgres 12 (2019) added support for FKs in declarative partitions so we should investigate moving to them.
+**1. Inheritance (`RelatedModelsPartitionModel`)** — the original approach, still used for the big
+genotype/annotation tables. See
+[PostgreSQL partitioning via inheritance](https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITIONING-IMPLEMENTATION-INHERITANCE).
+This means we have to explicitly manage creating and inserting data into partitions
+(`library/django_utils/django_partition.py` issues `CREATE TABLE ... INHERITS (...)`).
+
+Declarative Partitioning manages data insertion according to constraints, but when we started it didn't
+support foreign keys (which we need). Postgres 12 added FK support, so new code can use it.
+
+**2. Declarative (`psqlextra`)** — via
+[django-postgres-extra](https://django-postgres-extra.readthedocs.io/)'s `PostgresPartitionedModel` /
+`PostgresPartitioningMethod`, with `psqlextra.backend` as the DB engine. Used in
+`ontology/models/models_ontology.py` and `annotation/models/models.py`.
+
+Prefer declarative partitioning for new models. The inheritance machinery below still applies to
+anything using `RelatedModelsPartitionModel`.
 
 ### Data insertion
 
@@ -18,7 +33,7 @@ The model that the partition is constrained by (not the model in the partition) 
 
 To get the performance benefits, the SQL query planner / optimiser must know the data is only in a partition (otherwise it looks in the whole table)
 
-The cleanest way to do this is via Django's [FilteredRelation](https://docs.djangoproject.com/en/2.0/ref/models/querysets/#filteredrelation-objects) which allows you to modify the ```JOIN ON``` with another constraint (ie the same one as the partition). When adding filters, you need to refer to the annotation instead of the normal relation to use this partition, otherwise it will add another join to the whole table.
+The cleanest way to do this is via Django's [FilteredRelation](https://docs.djangoproject.com/en/stable/ref/models/querysets/#filteredrelation-objects) which allows you to modify the ```JOIN ON``` with another constraint (ie the same one as the partition). When adding filters, you need to refer to the annotation instead of the normal relation to use this partition, otherwise it will add another join to the whole table.
 
 Unfortunately, you can't use a FilteredRelation to span relations (join across multiple tables) and thus it can't be used eg for some analysis queries which join with anything other than Variant (eg ```EnsemblGeneAnnotation``` which joins via ```variantannotation__gene```)
 

@@ -34,13 +34,16 @@ We aim to integrate with existing mapping & variant calling pipelines, LIMS and 
 * Django
 * Postgres
 * Celery - for async worker jobs
-* Redis - cache and distributed key/value store
+* RabbitMQ - Celery broker
+* Redis - cache and Celery result backend
 
 We make a number of technical trade-offs:
 
 * System designed for 10-100k samples, mostly exomes
 * Multi-sample analysis is done on samples from same VCF (ie we do not store bams or gVCFs)
 * Optimise for bioinformatician productivity vs raw performance
+
+Supported genome builds: **GRCh37**, **GRCh38** and **T2T-CHM13v2.0**.
 
 See also:
 
@@ -52,44 +55,50 @@ Variants from different VCFs are linked to a single database record. VCF sample 
 
 * [[Variants and Alleles]] - database design
 * [[Genotype Queries]]
+* [[Cohort Genotype Common Filters]] - splitting common/uncommon variants for performance
 * [[VCF import]]
+* [[VCF chromosome / contig names]]
 * [[Liftover]] - converting between genome builds
 
 ## Patients
 
-* [[Patients]]
-* [[Patient Phenotypes]]
+Patient and phenotype management is handled in the "patients" app. See the
+[user guide](https://variantgrid.readthedocs.io/en/latest/) for how patients, samples and phenotypes fit
+together.
 
 ## Annotation
 
 * [[VEP]] - Ensembl Variant Effect Predictor (used for variant annotation)
-* [[Variant Annotation]]
-* [[Annotation Column Versions]]
+* [[Variant Annotation]] - annotation versions, range locks, annotation runs
+* [[Annotation Column Versions]] - which columns exist at which version, and how to upgrade
+* [[Variant Annotation - adding new columns]]
+* [[External Annotation]] - run VEP off-VM & reuse annotated VCFs between clones
 
 ## Genes
 
-* [[Genes and Transcripts]] - How to work across RefSeq/Ensembl, multiple genome builds etc
-* [[Gene and Transcript version data]]
+* [[HGVS cDNA and genomic coordinate conversion]] - how we resolve HGVS across RefSeq/Ensembl and builds
+* [[Gene and Transcript Version Data]] - installing transcript data via cdot
+* [[Generating Transcript Version Data]]
+* [[Transcript Versions and Python HGVS library discussion]]
 
 ## Analysis
 
 Users can make custom variant filters graphically by constructing a directed acyclic graph of [[Analysis Nodes]] which represent sources or filters of variants. 
 
-These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/3.1/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
+These filters work entirely in SQL (abstracted via [Django Q objects](https://docs.djangoproject.com/en/stable/ref/models/querysets/#django.db.models.Q)) and so can be combined easily using logical operators and work in real time.
 
 * [[Analysis Grid Columns]]
 * [[Analysis Nodes]]
-* [[Node Editors]]
 
 ## Classification
 
 See https://shariant.readthedocs.io
 
-* [[Classification Import]]
+* [[Classification Import]] - resolving submitted HGVS/coordinates to variants and alleles
 
-Future work:
-
-* [Issue #75: Somatic classification](https://github.com/SACGF/variantgrid/issues/75)
+Germline and somatic classifications are separated by allele origin bucket
+(`AlleleOriginBucket`: Germline / Somatic / Unknown), which flows through to grouping, discordance and
+ClinVar export.
 
 ## ClinVar-Export
 
@@ -97,11 +106,9 @@ Future work:
 
 ## Sequencing Data
 
-Sequencing and QC is handled in the "seqauto" app.
-
-Future work:
-
-[Issue #76: SeqAuto API](https://github.com/SACGF/variantgrid/issues/76) - Code was written for a diagnostic intranet, runs jobs to crawl disks to load QC files and import VCFs. Move this code into scripts which call APIs.
+Sequencing and QC is handled in the "seqauto" app. It crawls disks to load QC files and import VCFs, and
+exposes DRF ViewSets (`seqauto/views_rest.py`) for sequencing runs, enrichment kits, sequencers and
+coverage.
 
 ## Misc
 
@@ -111,6 +118,7 @@ Future work:
 
 * [[Users]] - adding / managing etc
 * [[Users, permissions and groups]] - Per object permissions (via Django Guardian)
+* [[User / Lab Assignment]] - how lab membership works
 * [[LDAP Setup]] - Use Windows Active Directory logins on an intranet
 * [[Keycloak Setup]]
 * [[Keycloak Integration]]
@@ -125,11 +133,14 @@ Future work:
 * [[Web CSS Style Guide]]
 * [[Customising appearance]] - how to change the appearance across different deployments
 
-
 ## Install
 
 * [[Install]] from source/scratch
-* [[Clone a VM]] (AWS, VirtualBox, NECTAR, NCBI instances)
+* [[Install Python venv]]
+* [[Install VEP]] / [[Install Annotation]] / [[Install bcftools liftover]]
+* [[Install from database dump]]
+* [[Install system services]] - on a server
+* [[Run VariantGrid]]
 
 ## Configuration
 
@@ -141,4 +152,5 @@ Future work:
 * [[Upgrading]] - how to upgrade a server
 * [[Database backup and restore]]
 * [[Developer Setup and Tips]]
-* [[Troubleshooting]]
+* [[Troubleshooting]] / [[VEP Troubleshooting]]
+* [[Raising Issues]]
