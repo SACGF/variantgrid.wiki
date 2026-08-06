@@ -57,6 +57,55 @@ Keep secret settings (users/passwords/API keys) out of source control, and load 
 ```get_secret()```. It checks **environment variables first**, then falls back to
 ```/etc/variantgrid/settings_config.json```, using dotted paths for nested keys:
 
+### Setting up /etc/variantgrid/settings_config.json
+
+`config/settings_config.json` in the repo is the template — copy it into place and lock it down, as it
+holds your database password:
+
+```
+sudo mkdir -p /etc/variantgrid
+sudo cp config/settings_config.json /etc/variantgrid/
+# Server: give it to the user that runs VariantGrid (web + Celery workers both read it)
+sudo chown variantgrid /etc/variantgrid/settings_config.json
+sudo chmod 600 /etc/variantgrid/settings_config.json
+```
+
+On a fresh install the values worth checking before you start anything are:
+
+* **`DB`** — must match the database you created with `scripts/dbscripts/pgsql_database_create.sql`
+  (which makes user `snpdb` with password `snpdb`). If you changed the password there, change it here.
+  `psql --user snpdb -d snpdb -W` is the test that the two agree — see [[Install]].
+* **`CELERY.broker_url`** — the default `amqp://guest:guest@localhost` is RabbitMQ's guest account,
+  which only works from localhost. Separate worker machines need a real RabbitMQ user here.
+* **`ENTREZ.email`** / **`api_key`** — NCBI asks for a contact email for citation lookups, and the API
+  key raises the rate limit.
+* **`CLINGEN_ALLELE_REGISTRY`** — allele registration and [[Liftover]] via ClinGen. The template ships
+  the shared VariantGrid login.
+* Anything you're not using can stay `null` — this is **JSON**, so `null` / `true` / `false`, not
+  Python's `None` / `True` / `False`.
+
+A file that doesn't parse is not an error you'll see at startup — the load failure is logged at INFO
+and every key silently falls back to the built-in defaults in
+`variantgrid/settings/components/secret_settings.py` (`_default_settings`). After editing:
+
+```
+python3 -m json.tool /etc/variantgrid/settings_config.json > /dev/null && echo OK
+```
+
+To see what a running deployment actually resolved a key to:
+
+```
+python3 manage.py shell -c 'from variantgrid.settings.components.secret_settings import get_secret; print(get_secret("DB.name"))'
+```
+
+A key with no default and no entry raises `ValueError` naming the key and the file it looked in, so
+missing config fails loudly with the fix in the message.
+
+To keep the file somewhere else (eg a container mount), set the `SETTINGS_CONFIG` environment
+variable to its path.
+
+### Reading secrets in code
+
 ```python
 # get_secret / get_secrets come from default_settings' wildcard import, so no extra import needed
 OIDC_RP_CLIENT_SECRET = get_secret('OIDC.client_secret')
@@ -65,8 +114,7 @@ OIDC_RP_CLIENT_SECRET = get_secret('OIDC.client_secret')
 There's also `get_secrets(prefix, leafs)` for pulling several keys under one prefix at once. Both take
 `mandatory=False` if a missing value is acceptable.
 
-```config/settings_config.json``` in the repo is a template with all the sections stubbed out — copy it
-to ```/etc/variantgrid``` and fill in what you use. Sections currently include:
+### Sections in the template
 
 * `DB` — host / name / user / password
 * `CELERY` — `broker_url`
@@ -80,13 +128,12 @@ to ```/etc/variantgrid``` and fill in what you use. Sections currently include:
 * `SYNC` — Shariant / variantgrid.com sync credentials, and AWS S3 keys
 * `SAPATH` — SA Pathology specific integrations
 
-Values you don't use can stay `null`. Note this is **JSON**, so it's `null` / `true` / `false`, not
-Python's `None` / `True` / `False`.
+Sections you add as needed (documented in the docstring in `secret_settings.py`) include `OIDC`
+(client secret, see [[Keycloak Integration]]), `KEYCLOAK` (admin API credentials) and `AWS.SES`
+(email sending).
 
 Don't paste real tokens into this wiki or anywhere else public — read them from
 `settings_config.json`.
-
-See `variantgrid/settings/components/secret_settings.py` for further options.
 
 ## See also
 

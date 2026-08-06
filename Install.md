@@ -23,7 +23,9 @@ Variantgrid will have many of its settings in a file, typically looked for at
 This will include database passwords and other sensitive information that shouldn't be in source control.
 
 `config/settings_config.json` in the repo is a template you can copy as a starting point (the "Code"
-step below does this) — see [[Settings]] for what each section does.
+step below does this). Which values a fresh install needs to change, the file permissions to set, and
+how to check it parses are in [[Settings]] — the database section in particular has to match the
+database you create below.
 
 ### Server
 
@@ -48,7 +50,12 @@ sudo variantgrid/scripts/install/ubuntu_install_dependencies.sh
 # Copy secret settings file
 sudo mkdir /etc/variantgrid
 sudo cp variantgrid/config/settings_config.json /etc/variantgrid
+# Server: the user running VG (web + Celery) reads this, and it holds the DB password
+sudo chown variantgrid /etc/variantgrid/settings_config.json
+sudo chmod 600 /etc/variantgrid/settings_config.json
 ```
+
+Now edit `/etc/variantgrid/settings_config.json` — see [[Settings]] for what to fill in.
 
 Now create the virtual environment and install the Python requirements — see [[Install Python venv]].
 Every `python3 manage.py ...` command below assumes you have activated it, and is run from the
@@ -134,6 +141,9 @@ Especially for production use, you'll need to adjust the [[Settings]]
 For MacOS see [[Install on MacOS]]
 
 ### Required Components
+
+Both of these write into `/data/annotation` (`settings.ANNOTATION_BASE_DIR`), which needs to exist and
+be owned by the user you run VariantGrid as before you start — see [[Install Annotation]].
 
 * [[Install VEP]] - variant annotation
 * [[Install bcftools liftover]]

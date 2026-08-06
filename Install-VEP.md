@@ -1,10 +1,25 @@
 # Installing VEP
 
-### NOTE:
+### Which version to install
 
-VEP is regularly upgraded, and the versions used below are just an example.
+VEP is regularly upgraded, so treat the version numbers below as an example and check
+`settings.ANNOTATION_VEP_VERSION` (currently `"116"`) for what your checkout expects.
 
-If you used a DB dump - see [[Install-from-database-dump]] - make sure you use the VEP version of the dump, otherwise you will have to re-annotate all of the variants.
+The packaged settings are always the **latest** annotation — currently VEP 116 with
+`columns_version` 5. VEP version, columns version and the annotation data files on disk move as a set,
+so pick one of:
+
+* **Latest** — install VEP 116, download the current annotation data, and write no annotation
+  settings. This is what you want for a new install, and what you upgrade to for new columns
+  (see [[Annotation Column Versions]] for what each version added).
+* **Match a database dump** — if you restored [[Install from database dump]], install the VEP version
+  the dump was annotated with and pin your settings back to its `columns_version`, otherwise every
+  variant needs re-annotating, which is the work the dump was meant to save.
+* **Match an existing shared annotation drive** — installs sharing a drive may be on different
+  versions, which is why `ANNOTATION_VEP_VERSION` is in the path.
+
+Whichever you choose, `ANNOTATION_VEP_VERSION` and `columns_version` have to agree — the version
+history and the `pin_annotation_to_columns_version_N()` helpers are in [[Annotation Column Versions]].
 
 ### Requirements
 
@@ -72,13 +87,12 @@ VEP itself is the same either way — it's the **cache** that is consortium spec
 `settings.ANNOTATION[build]["annotation_consortium"]`. The packaged default is `"RefSeq"` (what
 Shariant and SA Pathology use); research deployments that set it to `"Ensembl"` need the Ensembl cache.
 
-Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
+Because systems use shared drives, and may be on different versions, we make sure to have the
+VEP_VERSION explicitly in the path — `ANNOTATION_VEP_VERSION` is what builds
+`ANNOTATION_VEP_CODE_DIR` / `ANNOTATION_VEP_PLUGINS_DIR`.
 
-The version you install has to be the one your deployment expects — `settings.ANNOTATION_VEP_VERSION`
-(`"116"` in `annotation_settings.py`), which is what builds `ANNOTATION_VEP_CODE_DIR` /
-`ANNOTATION_VEP_PLUGINS_DIR`. Check it before installing, and if you want a different version, set
-`ANNOTATION_VEP_VERSION` in your env settings file along with the matching `columns_version` — see
-[[Annotation Column Versions]].
+Everything below lives under `/data/annotation`, so create it and give it to the user you run VEP and
+VariantGrid as before you start — see [[Install Annotation]].
 
 ```bash
 export VEP_VERSION=116  # Match settings.ANNOTATION_VEP_VERSION
@@ -117,14 +131,16 @@ If you have access to the servers, copy from:
 
 ```sacgf.ersa.edu.au:/data/sacgf/reference/VEP``` or a server ```/data/annotation/VEP```
 
-Otherwise the plugin/custom data files are downloaded by:
+Otherwise the plugin/custom data files are served as static files on variantgrid.com, mirroring the
+`/data/annotation` layout, and downloaded by:
 
 ```
 python3 manage.py download_annotation_data
 ```
 
 which works out the file list from your settings, so it always asks for the versions your
-`columns_version` actually wants — see [[Install Annotation]].
+`columns_version` actually wants. See [[Install Annotation]] for the URL layout, the `--dry-run` /
+`--bash-script` options and the md5sum manifests for verifying file contents.
 
 The VEP cache is not part of that, and is the minimum you need. Download the one matching your VEP
 version and consortium, eg:
@@ -138,17 +154,15 @@ wget https://ftp.ensembl.org/pub/release-${VEP_VERSION}/variation/indexed_vep_ca
 
 Drop `_refseq` from the filename for the Ensembl cache.
 
-The data files for gnomAD are very large (500G GRCh37 and 800G for GRCh38) so we download them per-chromosome, pre-process them to shrink them down to around 4G each. See the ```gnomad_data.py``` script.
-
-Plugin data is created as per instructions on [VEP Plugin page](https://ensembl.org/info/docs/tools/vep/script/vep_plugins.html?redirect=no).
-
-The scripts I ran are stored in ```plugin_data.sh```
-
 ### Setup Annotation Data
 
-The annotation data has to be laid out to match ```default_settings.ANNOTATION``` variable.
+The annotation data has to be laid out to match the ```ANNOTATION``` setting. The easiest way to get
+it going is to preserve the structure used on our servers, and then overwrite
+```ANNOTATION_VEP_BASE_DIR```, as `vep_config` entries are relative to that dir.
 
-The easiest way is to get it going is to preserve the structure on our existing servers and the config, and then overwrite the ```ANNOTATION_VEP_BASE_DIR``` variable, as all VEP annotations are relative to this dir.
+The data files we host are pre-processed rather than raw — eg gnomAD ships at 500G (GRCh37) / 800G
+(GRCh38) and is stripped per-chromosome down to around 4G each. See
+[[Generating Annotation Data]] for how each file is produced, if you need to build a release yourself.
 
 ### Testing
 
@@ -170,6 +184,8 @@ plugin data (eg a dbNSFP `.tbi`) shows up as `WARNING: Failed to instantiate plu
 ### See also
 
 * [[VEP Troubleshooting]]
-* [[Install Annotation]]
+* [[Install Annotation]] - downloading + verifying the annotation data
 * [[Annotation Column Versions]] - which VEP version goes with which columns_version
+* [[Generating Annotation Data]] - how the data files are produced
+* [[VEP]] - implementation details (RefSeq vs Ensembl, pathogenicity prediction)
 

@@ -72,6 +72,7 @@ together.
 * [[Variant Annotation]] - annotation versions, range locks, annotation runs
 * [[Annotation Column Versions]] - which columns exist at which version, and how to upgrade
 * [[Variant Annotation - adding new columns]]
+* [[Generating Annotation Data]] - producing the gnomAD/dbNSFP/conservation data files we host
 * [[External Annotation]] - run VEP off-VM & reuse annotated VCFs between clones
 
 ## Genes
