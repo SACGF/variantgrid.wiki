@@ -14,17 +14,57 @@ make a `homo_sapiens` or `homo_sapiens_refseq` dir)
 
 ### Download VEP annotation data
 
-This is the extra data for the plugins
-
-The script below downloads data from the internet if it is public, or variantgrid.com if it is not
+This is the reference genomes, liftover chains, and the extra data for the plugins/custom annotations.
 
 ```
-${VARIANTGRID_DIR}/annotation/annotation_data/vep_download_37_and_38.sh
+python3 manage.py download_annotation_data
 ```
 
-See also [[VEP annotation data manual download]]
+It works out what's missing from your settings (every `vep_config` entry for each enabled build, plus
+the fastas and chains), and downloads it from variantgrid.com. Because the list comes from settings, it
+always fetches the file versions your `columns_version` wants — you don't have to keep a download list
+in sync by hand.
 
-You can verify this with ```python3 manage.py vep_data_check```
+Useful options:
+
+```
+python3 manage.py download_annotation_data --dry-run       # list what's missing, download nothing
+python3 manage.py download_annotation_data --force         # re-download even if present
+python3 manage.py download_annotation_data --bash-script downloads.sh  # write the wgets out to run elsewhere
+```
+
+Verify with:
+
+```
+python3 manage.py vep_data_check
+```
+
+A `vep_config` entry of `None` means "not applicable for this build" and is skipped, so it isn't an
+error. If you want a different release of a data file to the packaged one, see
+[[VEP annotation data manual download]].
+
+The shell scripts under `annotation/annotation_data/` (`vep_download_37_and_38.sh` and the per-build
+scripts it calls) are a record of where the public data — conservation bigwigs, TOPMED, UK10K,
+MaxEntScan, reference fastas — comes from originally. `download_annotation_data` is what you run to
+install it.
+
+### Reference genomes
+
+Each build has **two** fastas, and they aren't interchangeable:
+
+* `ANNOTATION[build]["reference_fasta"]` — an NCBI fasta whose sequences are named by contig accession
+  (eg `GCF_000001405.25_GRCh37.p13_genomic.fna.gz`). This is what VEP and cdot use.
+* `ANNOTATION[build]["liftover"]["fasta"]` — sequences named by chromosome (eg
+  `Homo_sapiens.GRCh37.75.dna.primary_assembly.fa.gz`), to match the contig names in the liftover chain
+  files. Only needed when `LIFTOVER_BCFTOOLS_ENABLED` — `bcftools +liftover` has no `--rename-chrs`
+  equivalent, so using the accession-named fasta here would mean rewriting the chains instead.
+
+`download_annotation_data` gets the `reference_fasta` for every enabled build, and the liftover fasta
+and chains as well when `LIFTOVER_BCFTOOLS_ENABLED`. The public sources are NCBI
+(`ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/all_assembly_versions/`) and
+Ensembl (`ftp.ensembl.org/pub/`) — if you fetch them by hand they must be **bgzipped** (not gzipped)
+and indexed with `samtools faidx`, as
+[VEP requires](https://asia.ensembl.org/info/docs/tools/vep/script/vep_cache.html#fasta).
 
 ### Genes / Transcripts
 

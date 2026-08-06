@@ -51,7 +51,8 @@ sudo cp variantgrid/config/settings_config.json /etc/variantgrid
 ```
 
 Now create the virtual environment and install the Python requirements — see [[Install Python venv]].
-Every `python3 manage.py ...` command below assumes you have activated it.
+Every `python3 manage.py ...` command below assumes you have activated it, and is run from the
+VariantGrid install dir — as your own user for development, or as the `variantgrid` user on a server.
 
 If you are deploying to a server, create settings in "env" directory:
 
@@ -77,20 +78,27 @@ cp variantgrid/settings/env/_settings_template.py variantgrid/settings/env_devel
 sudo su postgres -c "psql < variantgrid/scripts/dbscripts/pgsql_database_create.sql"
 ```
 
-From a default Ubuntu 24 install you will need to edit:
-
-Change `/etc/postgresql/${postgres_version}/main/postgresql.conf`
-
-```
-# Uncomment line below
-listen_addresses = 'localhost'         # what IP address(es) to listen on;
-```
+From a default Ubuntu install you will need to edit the Postgres config. Take a copy of each file
+before you change it.
 
 Modify file `/etc/postgresql/${postgres_version}/main/pg_hba.conf`
 
+Postgres defaults to `peer` authentication for local connections, which authenticates you as the
+system user of the same name. VariantGrid connects as the `snpdb` database user with a password, so
+change the `local` line (around line 123) from `peer`:
+
 ```
-# change local/all/all to be a hash not 'peer' - so you can use passwords to login
+# change local/all/all to be scram-sha-256 not 'peer' - so you can use passwords to login
 local   all             all                                     scram-sha-256
+```
+
+`/etc/postgresql/${postgres_version}/main/postgresql.conf` only needs editing if something outside
+this machine connects to the database — eg Celery workers on a separate box. A single-machine install
+can leave it alone:
+
+```
+# Uncomment line below (and widen the address if you need remote connections)
+listen_addresses = 'localhost'         # what IP address(es) to listen on;
 ```
 
 Then for changes to take effect:
@@ -105,17 +113,20 @@ To test - you should be able to connect to postgresql via the user/password in `
 psql --user snpdb -d snpdb -W
 ```
 
-At this point, you can either restore a DB from a dump (see below) or run 
+At this point, you can either restore a DB from a dump — do that now, see
+[[Install from database dump]] — or start from the empty database you just created.
+
+Either way, bring the schema up to date next:
 
 ```
 python3 manage.py migrate
 ```
 
-then run:
+Migrations have to be applied before anything else touches the database — `createsuperuser` will fail
+against a database with unapplied migrations.
 
 ```
 python3 manage.py createsuperuser
-./scripts/upgrade.sh # Then run "auto", then afterwards any manual jobs
 ```
 
 Especially for production use, you'll need to adjust the [[Settings]]
@@ -133,6 +144,48 @@ For MacOS see [[Install on MacOS]]
 * [[Install system services]] - On a server
 * [[Run VariantGrid]] - Start the services and connect
 * [[Install Annotation]] - Download / install annotation data
+
+### Finishing the install with the upgrader
+
+Once VEP and the annotation data are in place, run the upgrader — it applies the standard steps and
+lists any one-off tasks this version needs:
+
+```
+./scripts/upgrade.sh
+```
+
+With no argument you get the interactive menu:
+
+* **a** — the standard steps: `git pull`, `migrate`, `collectstatic_js_reverse`, `collectstatic`,
+  `deployment_check`, `deployed`
+* **am** — auto-run all outstanding `manage.py` steps that aren't waiting on a gate
+* Numbered entries under **`****** SPECIAL STEPS ******`** — the one-off tasks for this version. Each
+  runs on its own; when it finishes the menu is redrawn with the remaining tasks renumbered, so the
+  next one to run is again **1**.
+
+Run **a** first. The last standard step is `deployment_check --die-if-invalid`, which validates VEP,
+annotation data files, cdot transcripts and tool versions — so it fails until [[Install VEP]] and
+[[Install Annotation]] are done. If a standard step fails, fix the cause before moving on to the
+special steps rather than working around it.
+
+Then run the special steps, either one at a time from the menu, or all at once:
+
+```
+./scripts/upgrade.sh --auto-manage
+```
+
+See [[Upgrading]] for the full description of the upgrade tool.
+
+### Configuring your installation
+
+The defaults give you a single-genome-build (GRCh37) research install with every app visible. From
+here:
+
+* [[Settings]] — enable GRCh38, choose RefSeq vs Ensembl, point at your annotation dirs, secret settings
+* [[URL / Menu configuration]] — hide apps/URLs you don't use
+* [[Customising appearance]] — templates, CSS, logos
+* [[Users]] and [[Users, permissions and groups]] — create users and share data between them
+* [[User / Lab Assignment]] — labs/organisations, needed for [[Classification Import]]
 
 ### Optional Components
 

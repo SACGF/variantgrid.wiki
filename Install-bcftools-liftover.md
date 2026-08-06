@@ -19,7 +19,11 @@ Note sudo make install can sometimes just list out the instructions you need to 
 
 ### Install liftover plugin
 
-We need the dev version that has ``` --write-reject ``` (TODO: update this once it's a full release see [issue](https://github.com/freeseek/score/issues/10) )
+We need a build that has ``` --write-reject ``` (see [issue](https://github.com/freeseek/score/issues/10)).
+
+The zip is named for the bcftools version and a build date, and older ones are removed as new builds go
+up — get the current URL from the [score page](https://software.broadinstitute.org/software/score/),
+and match the `score_<bcftools version>-` prefix to the bcftools you installed above:
 
 ```
 sudo apt install unzip
@@ -27,8 +31,9 @@ sudo bash
 
 mkdir -p /usr/share/bcftools/plugins
 cd /usr/share/bcftools/plugins
-wget https://software.broadinstitute.org/software/score/score_1.22-20250819.zip
-unzip score_1.22-20250819.zip
+export SCORE_ZIP=score_1.22-20250819.zip  # Check the page above for the current file
+wget https://software.broadinstitute.org/software/score/${SCORE_ZIP}
+unzip ${SCORE_ZIP}
 ```
 
 The plugin dir must match `settings.LIFTOVER_BCFTOOLS_PLUGIN_DIR` (default

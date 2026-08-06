@@ -15,7 +15,7 @@ sudo apt-get install -y tabix mysql-server mysql-client libmysqlclient-dev perlb
 If you don't plan on using PerlBrew - and want to use system Perl (not reccomended) then:
 
 ```
-apt-get install cpanminus
+sudo apt-get install cpanminus
 ```
 
 ### Perlbrew
@@ -47,20 +47,41 @@ cpanm Archive::Zip Archive::Extract DBD::mysql DBI Set::IntervalTree PerlIO::gzi
 
 [Follow these instructions for BigWig support](https://ensembl.org/info/docs/tools/vep/script/vep_download.html?redirect=no#bigfile)
 
+Build the kent library as per the instructions above, then install the Perl module into the same Perl
+you'll run VEP with:
+
 ```
 # download and build kent library as per instructions above
 cpanm Bio::DB::BigFile --force # Enter kent src here (or have KENT_SRC set from install)
 ```
 
+The Ensembl page suggests `cpanm -l $HOME/cpanm Bio::DB::BigFile`, which installs into a private
+directory. Install it into your Perlbrew Perl (as above) instead, so it is found automatically. If you
+do use `-l`, then `PERL5LIB` must include `$HOME/cpanm/lib/perl5` **everywhere VEP runs** — your shell,
+Celery workers, and `scripts/perlbrew_runner.sh` — or the BigWig-based conservation columns fail at
+annotation time rather than at install time.
+
+GD is the other module that often needs `cpanm GD --force` — its test suite fails on a TIFF test file
+while the module itself works.
+
 ### VEP
 
 See [VEP Download/Install](https://ensembl.org/info/docs/tools/vep/script/vep_download.html?redirect=no)
-We use Ensembl at the moment (SA Path will use RefSeq) in research.
+
+VEP itself is the same either way — it's the **cache** that is consortium specific, and it has to match
+`settings.ANNOTATION[build]["annotation_consortium"]`. The packaged default is `"RefSeq"` (what
+Shariant and SA Pathology use); research deployments that set it to `"Ensembl"` need the Ensembl cache.
 
 Because systems use shared drives, and may be on different versions, we make sure to have the VEP_VERSION explicitly in the path
 
+The version you install has to be the one your deployment expects — `settings.ANNOTATION_VEP_VERSION`
+(`"116"` in `annotation_settings.py`), which is what builds `ANNOTATION_VEP_CODE_DIR` /
+`ANNOTATION_VEP_PLUGINS_DIR`. Check it before installing, and if you want a different version, set
+`ANNOTATION_VEP_VERSION` in your env settings file along with the matching `columns_version` — see
+[[Annotation Column Versions]].
+
 ```bash
-export VEP_VERSION=116
+export VEP_VERSION=116  # Match settings.ANNOTATION_VEP_VERSION
 export VEP_VERSION_BASE_DIR=/data/annotation/VEP/vep_code/${VEP_VERSION}
 export PLUGINS_DIR=${VEP_VERSION_BASE_DIR}/plugins
 mkdir -p ${PLUGINS_DIR}
@@ -70,15 +91,24 @@ cd ensembl-vep
 git checkout release/${VEP_VERSION}
 # Install program/libraries
 export VEP_CACHE=/data/annotation/VEP/vep_cache
-# Do "a" and "p" as separate operations as if tests fails plugins won't be installed
-perl INSTALL.pl --AUTO a --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
+# Do "p" and "a" as separate operations as if tests fail plugins won't be installed
 perl INSTALL.pl --AUTO p --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
+perl INSTALL.pl --AUTO a --PLUGINS all --CACHEDIR ${VEP_CACHE} --PLUGINSDIR ${PLUGINS_DIR}
 ```
+
+Run `INSTALL.pl` from inside the `ensembl-vep` dir (as above) so it finds the modules it just
+installed.
+
+The `a` (API) step finishes by running the checked-out test suite, which needs test caches you don't
+have yet — so expect a run of `ERROR: No cache found for homo_sapiens, version <N>` messages ending in
+`Warning: Tests failed, VEP may not run correctly`. The install itself is still good; verify it with
+the [Testing](#testing) commands below rather than by the test output. Add `--NO_TEST` to skip them.
+
 ### VEP Plugins
 
-Get the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha):
+Get the [Grantham VEP Plugin](https://dev.ensembl.narkive.com/UWbCHyUA/ensembl-dev-vep-grantham-amino-acid-distance#post5) (thanks to Duarte Molha) - it goes in the plugins dir with the rest:
 ```
-wget https://raw.githubusercontent.com/SACGF/variantgrid/refs/heads/master/annotation/annotation_data/generate_annotation/Grantham.pm
+wget -P ${PLUGINS_DIR} https://raw.githubusercontent.com/SACGF/variantgrid/refs/heads/master/annotation/annotation_data/generate_annotation/Grantham.pm
 ```
 
 ### Downloading Annotation Data
@@ -87,11 +117,17 @@ If you have access to the servers, copy from:
 
 ```sacgf.ersa.edu.au:/data/sacgf/reference/VEP``` or a server ```/data/annotation/VEP```
 
-There are download scripts in the VariantGrid git repo under ```annotation/annotation_data/```
-(```vep_download_37_and_38.sh```, ```vep_all_builds_download.sh``` and the per-build
-```vep_grch3*_data_download*.sh```) — see [[Install Annotation]].
+Otherwise the plugin/custom data files are downloaded by:
 
-The minimum you need is the VEP cache for your VEP version and consortium, eg:
+```
+python3 manage.py download_annotation_data
+```
+
+which works out the file list from your settings, so it always asks for the versions your
+`columns_version` actually wants — see [[Install Annotation]].
+
+The VEP cache is not part of that, and is the minimum you need. Download the one matching your VEP
+version and consortium, eg:
 
 ```
 echo "VEP Cache"
@@ -120,6 +156,16 @@ The easiest way is to get it going is to preserve the structure on our existing 
 python3 manage.py vep_version --genome-build=GRCh37
 python3 manage.py vep_data_check
 ```
+
+`vep_version` runs VEP the same way the annotation pipeline does, so it is also the check that your
+Perl environment is right. If it can't find modules, the Perl it ran isn't the one you installed into:
+set `settings.ANNOTATION_VEP_PERLBREW_RUNNER_SCRIPT` (see `scripts/perlbrew_runner.sh`, which switches
+Perlbrew version before exec'ing VEP) so every caller — including Celery workers — gets the same
+environment.
+
+`vep_data_check` reports the annotation data files that are missing or in the wrong place. Missing
+plugin data (eg a dbNSFP `.tbi`) shows up as `WARNING: Failed to instantiate plugin ...` from
+`vep_version` too — see [[Install Annotation]] to download it.
 
 ### See also
 

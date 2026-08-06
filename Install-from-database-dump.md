@@ -22,11 +22,18 @@ You need to have created a database - see [Install](https://github.com/SACGF/var
 
 ### Restoring dump
 
+The dump's objects are owned by the `snpdb` user, so restore as that user (this needs the password
+login set up in [Install](https://github.com/SACGF/variantgrid/wiki/Install#database) — `-W` prompts
+for the password from `/etc/variantgrid/settings_config.json`):
+
 ```
-# You need to run this as postgres user to have permissions
 wget https://variantgrid.com/download/vg_test_dump-2024-08-06.sql.gz
-zcat vg_test_dump-2024-08-06.sql.gz | psql -d snpdb
+zcat vg_test_dump-2024-08-06.sql.gz | psql --user snpdb -d snpdb -W
 ```
+
+Restore into a freshly created, empty database — before running `python3 manage.py migrate`, as the
+dump brings its own schema and migration history with it. Once it's loaded, run `migrate` to bring the
+schema up to the version of the code you have checked out.
 
 
 ### Annotation Versions

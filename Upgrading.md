@@ -38,21 +38,37 @@ uv pip install -r requirements.txt
 ## Upgrade Tool
 
 We have an upgrade utility script in `./scripts/upgrade.sh`, which is a thin wrapper around
-`scripts/migrator/migrator.py`. It takes the task to run as its argument — `auto` runs the standard
-built-in steps:
+`scripts/migrator/migrator.py`:
 
 ```
-./scripts/upgrade.sh auto
+./scripts/upgrade.sh                # interactive menu
+./scripts/upgrade.sh --quick        # run the standard steps, quit if nothing else is outstanding
+./scripts/upgrade.sh --auto-manage  # run all outstanding, unblocked manage.py steps
+./scripts/upgrade.sh --help
 ```
 
-The built-in steps are:
+The standard steps (menu option **a**) are:
 * git pull
-* collectstatic
 * migrate
+* collectstatic_js_reverse
+* collectstatic
+* deployment_check --die-if-invalid
+* deployed (records the deploy in Rollbar)
 
-In addition, if there are manual migration steps required they will be listed, and you run them after
-`auto`. Manual steps are either "manage" (as in `python manage.py somecommand`) or "other" (prompt the
-user with text to perform a step).
+A failed step stops the run — the following steps don't get attempted.
+
+In addition, if there are manual migration steps required they are listed under
+`****** SPECIAL STEPS ******` in the menu, numbered from 1, and you run them after the standard steps.
+Each runs on its own and the menu is then redrawn with the remaining tasks renumbered, so the next one
+to run is again **1**. Menu option **am** (or `--auto-manage`) ploughs through all of them that are
+runnable, stopping on the first failure. Manual steps are either "manage" (as in
+`python manage.py somecommand`) or "other" (prompt the user with text to perform a step).
+
+Steps can be tagged in the menu:
+
+* `[BLOCKED]` — waiting on a gate; satisfy it with `python3 manage.py manual_gate --satisfy <gate>`
+  (`python3 manage.py manual_gate` lists gate status). Selecting it from the menu still runs it.
+* `[OBSOLETE]` — the command no longer exists in this codebase; selecting it offers to mark it complete.
 
 To create these manual steps, in a migration script:
 
