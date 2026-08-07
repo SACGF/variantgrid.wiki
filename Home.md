@@ -136,11 +136,12 @@ coverage.
 
 ## Install
 
-* [[Install]] from source/scratch
+* [[Install (Developer)]] - on your own machine
+* [[Install (Server)]] - deployed, running as services
+* [[Install]] - the steps shared by both
 * [[Install Python venv]]
 * [[Install VEP]] / [[Install Annotation]] / [[Install bcftools liftover]]
 * [[Install from database dump]]
-* [[Install system services]] - on a server
 * [[Run VariantGrid]]
 
 ## Configuration

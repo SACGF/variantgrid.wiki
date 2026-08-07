@@ -1,6 +1,6 @@
 ### Previously Required Steps
 
-* [[Install]]
+* [[Install (Developer)]] or [[Install (Server)]]
 * [[Run VariantGrid]]
 
 ### Annotation directory and permissions
@@ -25,7 +25,7 @@ component settings computed them at import time, so setting the base alone chang
 `vep_config` entries are relative to `ANNOTATION_VEP_BASE_DIR` so they follow automatically.
 
 The same user has to be able to read it wherever VEP runs — including the Celery
-`annotation_workers`, which on a server are the `variantgrid` user (see [[Install system services]]).
+`annotation_workers`, which on a server are the `variantgrid` user (see [[Install (Server)]]).
 
 ### Download VEP cache
 

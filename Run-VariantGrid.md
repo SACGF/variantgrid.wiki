@@ -1,4 +1,4 @@
-If you are running a server or VM, we recommend [[Install system services]] so components will automatically start with the system.
+If you are running a server or VM, we recommend the services set up in [[Install (Server)]] so components will automatically start with the system.
 
 ### Starting as a developer
 
@@ -32,7 +32,7 @@ celery --app variantgrid beat --loglevel=INFO
 
 The queues and what routes to them are defined in
 `variantgrid/settings/components/celery_settings.py`. On a server each queue gets its own worker process
-— see [[Install system services]].
+— see [[Install (Server)]].
 
 ### Checking it's working
 

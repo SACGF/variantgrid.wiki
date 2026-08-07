@@ -7,8 +7,9 @@
 
 # Getting started
 
-Follow [[Install]], but put your settings in `variantgrid/settings/env_developers/` rather than
-`variantgrid/settings/env/` so they stay out of source control — see [[Settings]].
+Follow [[Install (Developer)]] — it clones as your own account, keeps your settings out of source
+control in `variantgrid/settings/env_developers/`, and skips the service user and system services a
+deployed server needs.
 
 Run the dev server with:
 

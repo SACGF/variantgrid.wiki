@@ -2,7 +2,7 @@ Notes on running VariantGrid from a cloned VM / image, rather than installing fr
 
 We don't currently publish prebuilt images for AWS, Nectar or NCI. To get going quickly instead:
 
-* [[Install]] from source, then
+* [[Install (Server)]] from source, then
 * [[Install from database dump]] to skip migrations and initial annotation
 
 ## Cloning your own VM
@@ -17,9 +17,9 @@ Also check:
 * `/etc/variantgrid/settings_config.json` — DB credentials, and any secrets that should differ between
   the clone and the original
 * `/etc/variantgrid/variantgrid.env` — `VG_INSTALL_DIR` if the install path differs
-  (see [[Install system services]])
+  (see [[Install (Server)]])
 * `ALLOWED_HOSTS` / `WEB_HOSTNAME` / `WEB_IP` in the settings file
-* nginx `server_name` (see [[Install system services]])
+* nginx `server_name` (see [[Install (Server)]])
 * Any sync credentials — you don't want a test clone syncing to production
   (`SYNC` in settings_config.json)
 
