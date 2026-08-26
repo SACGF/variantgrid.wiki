@@ -70,6 +70,7 @@ Both of these write into `/data/annotation` (`settings.ANNOTATION_BASE_DIR`), wh
 be owned by the user you run VariantGrid as before you start — see [[Install Annotation]].
 
 * [[Install VEP]] - variant annotation
+* [[Install AnnotSV]] - structural variant annotation (optional - only for deployments importing SVs)
 * [[Install bcftools liftover]]
 
 ### Finishing the install with the upgrader

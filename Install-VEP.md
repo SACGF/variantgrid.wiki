@@ -184,6 +184,7 @@ plugin data (eg a dbNSFP `.tbi`) shows up as `WARNING: Failed to instantiate plu
 ### See also
 
 * [[VEP Troubleshooting]]
+* [[Install AnnotSV]] - structural variant annotation (optional)
 * [[Install Annotation]] - downloading + verifying the annotation data
 * [[Annotation Column Versions]] - which VEP version goes with which columns_version
 * [[Generating Annotation Data]] - how the data files are produced

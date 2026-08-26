@@ -141,7 +141,7 @@ coverage.
 * [[Install (Server)]] - deployed, running as services
 * [[Install]] - the steps shared by both
 * [[Install Python venv]]
-* [[Install VEP]] / [[Install Annotation]] / [[Install bcftools liftover]]
+* [[Install VEP]] / [[Install AnnotSV]] / [[Install Annotation]] / [[Install bcftools liftover]]
 * [[Install from database dump]]
 * [[Run VariantGrid]]
 
