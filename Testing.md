@@ -34,6 +34,9 @@ Helpers for building test data live in:
 * `annotation/tests/test_data/` — VEP-annotated VCFs per columns version, used by
   `annotation.tests.test_annotation_vcf` (see [[Variant Annotation - adding new columns]])
 
+For filling a dev database so the stats pages have something to render — as opposed to fixtures for a
+test — see [[Fake Data]].
+
 ### Linting
 
 See [[Developer Setup and Tips]].

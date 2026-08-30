@@ -22,6 +22,7 @@ The wiki is for technical documentation. See also [user guide](https://variantgr
 * [Maintenance](#maintenance)
 * [[Coding Style]]
 * [[Testing]]
+* [[Fake Data]]
 
 ## Scope
 
@@ -155,5 +156,6 @@ coverage.
 * [[Upgrading]] - how to upgrade a server
 * [[Database backup and restore]]
 * [[Developer Setup and Tips]]
+* [[Fake Data]] - populate a dev database so the stats pages have something to show
 * [[Troubleshooting]] / [[VEP Troubleshooting]]
 * [[Raising Issues]]
