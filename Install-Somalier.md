@@ -29,8 +29,16 @@ writing the `AD` pair in the site's allele order
 (`snpdb/variants_to_vcf.py:_somalier_alleles_flipped`), verified against 0.2.12 and 0.3.4.
 
 If that issue is fixed, the compensation becomes the bug: relatedness will invert and every pair will
-look unrelated. Read the issue before upgrading somalier, and delete the workaround in the same
-change.
+look unrelated. You don't have to remember this. `python3 manage.py deployment_check` genotypes hom-ref
+calls of both allele orders through the installed binary and fails with the setting to change:
+
+```
+20 hom-ref calls came back as 10 hom-ref / 10 hom-alt on GRCh38 - this somalier and
+SOMALIER["compensate_allele_order"] (True) disagree ... Set SOMALIER["compensate_allele_order"] = False
+in this deployment's settings and re-run 'somalier_existing_vcfs --clear' to rebuild the extracts
+```
+
+So upgrading somalier is a settings change plus a backfill, not a code change.
 
 ### Annotation data
 
