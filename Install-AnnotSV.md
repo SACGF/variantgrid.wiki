@@ -69,8 +69,8 @@ so install with `PREFIX=/data/annotation/AnnotSV`:
 ```bash
 su variantgrid  # or whatever user you run VG as
 cd /data/annotation
-git clone --branch v3.5.10-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src  # see "Why our fork"
-cd AnnotSV_src
+git clone --branch v3.5.10-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src_v3.5.10-vg1  # see "Why our fork"
+cd AnnotSV_src_v3.5.10-vg1
 make PREFIX=/data/annotation/AnnotSV install
 ```
 
@@ -146,21 +146,30 @@ tag rather than the upstream release.
 
 ### Switching an existing install to the fork
 
-A deployment already running stock AnnotSV gets a manual step in the upgrade (`annotation` migration 0020) asking
-for this. Install the fork tag for the version you already run, over the top - only the code changes, the
-annotations bundle stays:
+A deployment already running stock AnnotSV gets a manual step in the upgrade ("Install AnnotSV from our fork
+(#2841)"), whose note has the commands filled in for that server. **Only AnnotSV's code is replaced:** `make install`
+leaves the annotations bundle (`share/AnnotSV/Annotations_Human`, Exomiser) alone, so nothing is downloaded again
+apart from AnnotSV's small `variantconvert` helper.
+
+On the machine that runs AnnotSV (the annotation workers), as the owner of the install:
 
 ```bash
-/data/annotation/AnnotSV/bin/AnnotSV -version   # eg AnnotSV 3.5.8 -> v3.5.8-vg1
-git clone --branch v3.5.8-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src
-cd AnnotSV_src
+/data/annotation/AnnotSV/bin/AnnotSV -version   # eg "AnnotSV 3.5.8" -> tag v3.5.8-vg1 (table above)
+git clone --branch v3.5.8-vg1 https://github.com/davmlaw/AnnotSV.git /data/annotation/AnnotSV_src_v3.5.8-vg1
+cd /data/annotation/AnnotSV_src_v3.5.8-vg1
 make PREFIX=/data/annotation/AnnotSV install
 ```
 
-As `-version` is unchanged, there is no pipeline version to register or promote, and no restart: each run starts
-a new AnnotSV process. Retry any AnnotSV runs that failed for memory (exit -9, no stderr) on the annotation runs
-page. Retrying a run removes the files its failed attempt left in
-`annotation_dump/annotsv_<run>`; directories left by retries before this upgrade have to be removed by hand.
+The clone gets its own directory, so it doesn't collide with an `AnnotSV_src` cloned from upstream.
+
+* **Same version:** `-version` is unchanged, so there is no pipeline version to register and no restart (each run
+  starts a new AnnotSV process).
+* **A version with no fork tag** (eg 3.5.9): install the latest tag instead, then register and promote it as for any
+  upgrade (`create_new_annotation_pipeline_version --pipeline-type=A`, [Upgrading AnnotSV](#upgrading-annotsv)).
+
+Check that `python3 manage.py deployment_check` no longer warns about the AnnotSV fork, mark the manual step done,
+then retry the AnnotSV runs that failed for memory (exit -9, no stderr) on the annotation runs page. A retry removes
+everything earlier attempts left in that run's `annotation_dump/annotsv_<run>` directory, often several GB.
 
 ### See also
 
