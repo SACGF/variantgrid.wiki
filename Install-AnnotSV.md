@@ -11,7 +11,8 @@ range after the structural variant VEP run has written their `VariantAnnotation`
 Unlike VEP, the AnnotSV version is not pinned in settings or baked into the install path. VariantGrid
 reads the binary version live (`AnnotSV -version`) and registers it, together with the annotations
 bundle version you declare in `settings.ANNOTATION_ANNOTSV_BUNDLE_VERSION`, as an
-`AnnotationPipelineVersion` — so just install the latest release. Two version-driven things to know:
+`AnnotationPipelineVersion`. Install it from **our fork** (below), at the tag for the latest upstream release
+the fork carries. Version-driven things to know:
 
 * **CHM13 / T2T** support arrived in AnnotSV 3.5 (Annotations_Human 3.5 bundle). On an older AnnotSV,
   drop the `CHM13` entry from `ANNOTATION_ANNOTSV_GENOME_BUILD` in your env settings file.
@@ -19,6 +20,26 @@ bundle version you declare in `settings.ANNOTATION_ANNOTSV_BUNDLE_VERSION`, as a
   you installed in `ANNOTATION_ANNOTSV_BUNDLE_VERSION` (eg `"3.5"` for `Annotations_Human_3.5.tar.gz`).
   It becomes `AnnotationPipelineVersion.data_version`, so rolling the bundle is registered and promoted
   the same way as rolling the binary — see [Upgrading AnnotSV](#upgrading-annotsv) below.
+
+### Why our fork
+
+Stock AnnotSV's regulatory elements step holds every SV / regulatory element intersection in memory before
+throwing most of it away. A range with many large SVs (hundreds over 10 Mb, as CNV callers produce) needs many GB
+and is killed for memory on every retry. [SACGF/variantgrid#2841](https://github.com/SACGF/variantgrid/issues/2841)
+has the detail; it is reported upstream as [lgmgeo/AnnotSV#358](https://github.com/lgmgeo/AnnotSV/issues/358).
+
+[davmlaw/AnnotSV](https://github.com/davmlaw/AnnotSV) is upstream plus a rewrite of that one step. Its output is
+byte-identical to stock (tested across GRCh37, GRCh38 and CHM13, RefSeq and Ensembl), and on dense SV ranges peak
+memory drops from about 7 GB to under 2 GB. Each tag is `v<upstream version>-vg<N>` and reports upstream's version
+from `AnnotSV -version`:
+
+| Upstream | Fork tag |
+|---|---|
+| 3.5.8 | `v3.5.8-vg1` |
+| 3.5.10 | `v3.5.10-vg1` |
+
+We will go back to upstream AnnotSV once a release fixes the step. `manage.py deployment_check` warns while the
+installed AnnotSV is not the fork.
 
 ### Requirements
 
@@ -48,9 +69,8 @@ so install with `PREFIX=/data/annotation/AnnotSV`:
 ```bash
 su variantgrid  # or whatever user you run VG as
 cd /data/annotation
-git clone https://github.com/lgmgeo/AnnotSV.git AnnotSV_src
+git clone --branch v3.5.10-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src  # see "Why our fork"
 cd AnnotSV_src
-git checkout v3.5.10  # latest release tag
 make PREFIX=/data/annotation/AnnotSV install
 ```
 
@@ -120,6 +140,27 @@ Install the new binary and/or bundle (over the top, or into a fresh PREFIX and p
 `AnnotationPipelineVersion` is registered as NEW; promote it on the annotation runs page
 (`/annotation/variant_annotation_runs`), which is what makes the scheduler re-annotate every range
 with it. VEP's annotation version is untouched — rolling AnnotSV never triggers a VEP re-annotation.
+
+While we carry the fork, a new upstream release means a new fork tag for it (see "Why our fork"); install that
+tag rather than the upstream release.
+
+### Switching an existing install to the fork
+
+A deployment already running stock AnnotSV gets a manual step in the upgrade (`annotation` migration 0020) asking
+for this. Install the fork tag for the version you already run, over the top - only the code changes, the
+annotations bundle stays:
+
+```bash
+/data/annotation/AnnotSV/bin/AnnotSV -version   # eg AnnotSV 3.5.8 -> v3.5.8-vg1
+git clone --branch v3.5.8-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src
+cd AnnotSV_src
+make PREFIX=/data/annotation/AnnotSV install
+```
+
+As `-version` is unchanged, there is no pipeline version to register or promote, and no restart: each run starts
+a new AnnotSV process. Retry any AnnotSV runs that failed for memory (exit -9, no stderr) on the annotation runs
+page. Retrying a run removes the files its failed attempt left in
+`annotation_dump/annotsv_<run>`; directories left by retries before this upgrade have to be removed by hand.
 
 ### See also
 
