@@ -23,23 +23,37 @@ the fork carries. Version-driven things to know:
 
 ### Why our fork
 
-Stock AnnotSV's regulatory elements step holds every SV / regulatory element intersection in memory before
-throwing most of it away. A range with many large SVs (hundreds over 10 Mb, as CNV callers produce) needs many GB
-and is killed for memory on every retry. [SACGF/variantgrid#2841](https://github.com/SACGF/variantgrid/issues/2841)
-has the detail; it is reported upstream as [lgmgeo/AnnotSV#358](https://github.com/lgmgeo/AnnotSV/issues/358).
+Stock AnnotSV holds every SV / regulatory element intersection in memory before throwing most of it away, and
+holds every split (per-gene) line until the output is written, even with `-annotationMode full`. A range with many
+large SVs (hundreds over 10 Mb, as CNV callers produce) needs many GB and is killed for memory on every retry.
+[SACGF/variantgrid#2841](https://github.com/SACGF/variantgrid/issues/2841) has the detail; they are reported upstream
+as [lgmgeo/AnnotSV#358](https://github.com/lgmgeo/AnnotSV/issues/358) and
+[lgmgeo/AnnotSV#359](https://github.com/lgmgeo/AnnotSV/issues/359).
 
-[davmlaw/AnnotSV](https://github.com/davmlaw/AnnotSV) is upstream plus a rewrite of that one step. Its output is
-byte-identical to stock (tested across GRCh37, GRCh38 and CHM13, RefSeq and Ensembl), and on dense SV ranges peak
-memory drops from about 7 GB to under 2 GB. Each tag is `v<upstream version>-vg<N>` and reports upstream's version
-from `AnnotSV -version`:
+It also never applies ACMG criteria 4O (loss) and 2C/2F (gain) from partially overlapping benign SVs, so a deletion or
+duplication with the genes of a common benign CNV is classed 3 (VUS) rather than 1 (benign)
+([lgmgeo/AnnotSV#360](https://github.com/lgmgeo/AnnotSV/issues/360)).
 
-| Upstream | Fork tag |
-|---|---|
-| 3.5.8 | `v3.5.8-vg1` |
-| 3.5.10 | `v3.5.10-vg1` |
+[davmlaw/AnnotSV](https://github.com/davmlaw/AnnotSV) is upstream plus a fix for each. The memory fixes give
+byte-identical output (tested across GRCh37, GRCh38 and CHM13, 3.5.8 and 3.5.10); the ranking fix is a correctness fix that
+changes the ACMG class of those SVs, so the fork reports its own version from `AnnotSV -version` (eg `3.5.8-vg4`), and
+installing it is a new pipeline version whose promotion re-annotates every range. The `-vg<N>` suffix changes only
+when the output does: a performance-only fork tag keeps it and needs no re-annotation. On 6,878 SVs with 1,674 over 10 Mb (GRCh38), peak
+memory is 3.4 GB; stock AnnotSV passed 36 GB on the same VCF (CHM13) before it was killed. VariantGrid runs it with `-annotationMode full`, as it imports only the full
+lines. Each tag is `v<upstream version>-vg<N>`:
 
-We will go back to upstream AnnotSV once a release fixes the step. `manage.py deployment_check` warns while the
-installed AnnotSV is not the fork.
+| Upstream | Fork tag | `AnnotSV -version` |
+|---|---|---|
+| 3.5.8 | `v3.5.8-vg4` | 3.5.8-vg4 |
+| 3.5.10 | `v3.5.10-vg4` | 3.5.10-vg4 |
+
+We will go back to upstream AnnotSV once a release fixes both. `manage.py deployment_check` warns while the
+installed AnnotSV is not the current fork.
+
+AnnotSV runs on the `heavy_workers` celery queue (`ANNOTATION_ANNOTSV_WORKER_QUEUE`), so its `--concurrency` (2)
+caps how many run at once. Run `celeryd_heavy_workers` on the machine that has AnnotSV installed
+(`sudo systemctl enable --now celeryd_heavy_workers`): without it no AnnotSV run is dispatched, and
+`deployment_check` warns.
 
 ### Requirements
 
@@ -69,8 +83,8 @@ so install with `PREFIX=/data/annotation/AnnotSV`:
 ```bash
 su variantgrid  # or whatever user you run VG as
 cd /data/annotation
-git clone --branch v3.5.10-vg1 https://github.com/davmlaw/AnnotSV.git AnnotSV_src_v3.5.10-vg1  # see "Why our fork"
-cd AnnotSV_src_v3.5.10-vg1
+git clone --branch v3.5.10-vg4 https://github.com/davmlaw/AnnotSV.git AnnotSV_src_v3.5.10-vg4  # see "Why our fork"
+cd AnnotSV_src_v3.5.10-vg4
 make PREFIX=/data/annotation/AnnotSV install
 ```
 
@@ -146,30 +160,38 @@ tag rather than the upstream release.
 
 ### Switching an existing install to the fork
 
-A deployment already running stock AnnotSV gets a manual step in the upgrade ("Install AnnotSV from our fork
-(#2841)"), whose note has the commands filled in for that server. **Only AnnotSV's code is replaced:** `make install`
-leaves the annotations bundle (`share/AnnotSV/Annotations_Human`, Exomiser) alone, so nothing is downloaded again
-apart from AnnotSV's small `variantconvert` helper.
+A deployment running stock AnnotSV, or an older fork tag, gets a manual step in the upgrade ("Install AnnotSV from
+our fork (#2841)" or "Install the AnnotSV fork's vg4 tag ..."). Its note has the commands filled in for that server,
+and `manage.py deployment_check` prints the same. **Only AnnotSV's code is replaced:** `make install` leaves the
+annotations bundle (`share/AnnotSV/Annotations_Human`, Exomiser) alone, so nothing is downloaded again apart from
+AnnotSV's small `variantconvert` helper.
 
-On the machine that runs AnnotSV (the annotation workers), as the owner of the install:
+Run it on the machine that runs AnnotSV, as the owner of the install. That is often not the VariantGrid user, so use
+`sudo -u <owner>`. It backs up the code it replaces inside the install, clones the tag into a temporary directory and
+installs from there (`make install` copies files and leaves no link to the clone):
 
 ```bash
-/data/annotation/AnnotSV/bin/AnnotSV -version   # eg "AnnotSV 3.5.8" -> tag v3.5.8-vg1 (table above)
-git clone --branch v3.5.8-vg1 https://github.com/davmlaw/AnnotSV.git /data/annotation/AnnotSV_src_v3.5.8-vg1
-cd /data/annotation/AnnotSV_src_v3.5.8-vg1
-make PREFIX=/data/annotation/AnnotSV install
+/data/annotation/AnnotSV/bin/AnnotSV -version   # eg "AnnotSV 3.5.8" -> tag v3.5.8-vg4 (table above)
+sudo -u <owner> bash -c 'set -e; cd /data/annotation/AnnotSV
+  tar czf code_backup_before_v3.5.8-vg4.tgz $(ls -d bin etc Makefile share/bash share/doc share/python3 share/tcl* 2>/dev/null)
+  src=$(mktemp -d); git clone --quiet --branch v3.5.8-vg4 https://github.com/davmlaw/AnnotSV.git $src
+  make -C $src PREFIX=/data/annotation/AnnotSV install; rm -rf $src'
+# roll back: sudo -u <owner> tar xzf /data/annotation/AnnotSV/code_backup_before_v3.5.8-vg4.tgz -C /data/annotation/AnnotSV
 ```
 
-The clone gets its own directory, so it doesn't collide with an `AnnotSV_src` cloned from upstream.
+`make install` prints "variantconvert not installed" (pip refusing the system Python) and "Annotations need to be
+installed". Both are harmless: VariantGrid reads AnnotSV's TSV, and the bundle is already there.
 
-* **Same version:** `-version` is unchanged, so there is no pipeline version to register and no restart (each run
-  starts a new AnnotSV process).
-* **A version with no fork tag** (eg 3.5.9): install the latest tag instead, then register and promote it as for any
-  upgrade (`create_new_annotation_pipeline_version --pipeline-type=A`, [Upgrading AnnotSV](#upgrading-annotsv)).
+The fork's `-version` differs from what was installed, so AnnotSV runs are refused until you register and promote it
+as for any upgrade (`create_new_annotation_pipeline_version --pipeline-type=A`, then promote on the annotation runs
+page, [Upgrading AnnotSV](#upgrading-annotsv)). Promoting re-runs AnnotSV on every range, which re-scores every SV
+with the fixed ranking. There is no restart (each run starts a new AnnotSV process). A version with no fork tag
+(eg 3.5.9) installs the latest tag instead, the same way.
 
-Check that `python3 manage.py deployment_check` no longer warns about the AnnotSV fork, mark the manual step done,
-then retry the AnnotSV runs that failed for memory (exit -9, no stderr) on the annotation runs page. A retry removes
-everything earlier attempts left in that run's `annotation_dump/annotsv_<run>` directory, often several GB.
+Check that `python3 manage.py deployment_check` no longer warns about the AnnotSV fork or its worker queue, mark the
+manual step done, then register and promote the new pipeline version. The runs that failed for memory belong to the
+old version; promoting creates fresh runs for every range. Their old scratch in `annotation_dump/annotsv_<run>`
+(often several GB) goes when those runs are retried or deleted.
 
 ### See also
 
